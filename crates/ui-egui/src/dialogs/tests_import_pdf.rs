@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! The Import PDF dialog: opening and placing multi-page and password-protected PDFs.
 
 use serde_json::json;
@@ -167,7 +167,7 @@ fn placing_a_pdf_page_asks_for_the_page_and_crop_box() {
     assert_eq!(placed(&app).1.width(), 80.0);
 }
 
-/// A saved `.ai` with several artboards carries its Most Vector document: opening it restores that
+/// A saved `.ai` with several artboards carries its A.CBRN! Vector document: opening it restores that
 /// document (artboards, layers) instead of asking which pages to import.
 #[test]
 fn opening_a_saved_ai_with_several_artboards_restores_it_without_asking() {
@@ -188,7 +188,7 @@ fn opening_a_saved_ai_with_several_artboards_restores_it_without_asking() {
     assert!(doc.layers.iter().any(|l| l.name.as_deref() == Some("Front")), "layers come back");
 }
 
-/// A PDF without a Most Vector document still asks, and placing a saved `.ai` still asks for the page.
+/// A PDF without a A.CBRN! Vector document still asks, and placing a saved `.ai` still asks for the page.
 #[test]
 fn placing_a_saved_ai_still_asks_for_the_page() {
     let mut app = app();

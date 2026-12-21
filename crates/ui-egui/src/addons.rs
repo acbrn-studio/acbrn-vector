@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! The module defines Most Vector's built-in add-on menus and panels. Object › Plug-ins lists their tools and commands.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! The module defines A.CBRN! Vector's built-in add-on menus and panels. Object › Plug-ins lists their tools and commands.
 
 pub mod arrange;
 pub mod cleanup;

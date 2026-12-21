@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Save Brush Library: a name and where it goes: the user library folder (listed under Window →
-//! Brush Libraries → User Defined) or a `.mostvector` file picked in a save dialog (a download on
+//! Brush Libraries → User Defined) or a `.acbrnvector` file picked in a save dialog (a download on
 //! the web). OK runs `brush.saveLibrary`.
 //!
 //! Fields: `name`, `user` (save to the user library folder), `selectedOnly` and `names` (the

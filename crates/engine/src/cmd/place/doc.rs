@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Placing a Word 97-2003 document (`.doc`): its main text set as area type with the character and
-//! paragraph formatting Most Vector has, read as \[MS-DOC\] describes the Word Binary File Format
+//! paragraph formatting A.CBRN! Vector has, read as \[MS-DOC\] describes the Word Binary File Format
 //! (<https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/262caa01-60a5-479e-b710-1e966936a524>)
 //! from the compound file \[MS-CFB\] describes
 //! (<https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-cfb/53989ce4-7b05-4f8d-829b-d08d6148375b>).
@@ -209,7 +209,7 @@ impl Fib {
         if field(2)? < 0x00C1 {
             return Err(bad(
                 cmd,
-                "the Word document was saved by Word 6.0 or Word 95, which Most Vector doesn't read; save it as a Word 97-2003 document",
+                "the Word document was saved by Word 6.0 or Word 95, which A.CBRN! Vector doesn't read; save it as a Word 97-2003 document",
             ));
         }
         let flags = field(10)?;
@@ -221,7 +221,7 @@ impl Fib {
         if flags & 0x0004 != 0 {
             return Err(bad(
                 cmd,
-                "the Word document was last saved with fast save, which Most Vector doesn't read; save it again with fast save turned off",
+                "the Word document was last saved with fast save, which A.CBRN! Vector doesn't read; save it again with fast save turned off",
             ));
         }
         // csw (14 16-bit values) and cslw (22 32-bit values) are fixed.

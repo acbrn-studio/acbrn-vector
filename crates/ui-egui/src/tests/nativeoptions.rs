@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Most Vector Options after Save As: each artboard to a separate file (All or a range), Include
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! A.CBRN! Vector Options after Save As: each artboard to a separate file (All or a range), Include
 //! Linked Files, Embed ICC Profiles, Create PDF-Compatible File, Use Compression and Preview; the
 //! web's Save As dialog shows them too.
 
@@ -26,7 +26,7 @@ fn three_boards(app: &mut crate::VectorcraftApp) {
 
 #[test]
 fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
-    let (mut app, written) = app("/tmp/doc.mostvector");
+    let (mut app, written) = app("/tmp/doc.acbrnvector");
     three_boards(&mut app);
     let r = app.run("file.saveAs", Value::Null).unwrap();
     assert_eq!(r["pending"], "saveOptions");
@@ -48,9 +48,9 @@ fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
     app.ui.dialog.as_mut().unwrap().fields.insert("range".into(), json!("2-3"));
     let r = dialogs::confirm(&mut app).unwrap();
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["/tmp/doc.mostvector", "/tmp/doc-B.mostvector", "/tmp/doc-C.mostvector"], "{r}");
+    assert_eq!(names, ["/tmp/doc.acbrnvector", "/tmp/doc-B.acbrnvector", "/tmp/doc-C.acbrnvector"], "{r}");
     let st = app.session.active().unwrap();
-    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.mostvector"), false));
+    assert_eq!((st.path.as_deref(), st.is_dirty()), (Some("/tmp/doc.acbrnvector"), false));
     // Save writes them again with the same options, without asking.
     app.run("shape.ellipse", json!({"x": 50, "y": 40, "width": 10, "height": 10})).unwrap();
     app.run("file.save", Value::Null).unwrap();
@@ -67,7 +67,7 @@ fn save_as_native_asks_for_its_options_and_writes_every_artboard() {
 
 #[test]
 fn save_a_copy_and_save_dont_ask_and_options_reach_the_file() {
-    let (mut app, written) = app("/tmp/plain.mostvector");
+    let (mut app, written) = app("/tmp/plain.acbrnvector");
     // Save of an untitled document goes straight to the file, as before.
     app.run("file.save", Value::Null).unwrap();
     assert!(app.ui.dialog.is_none());
@@ -103,5 +103,5 @@ fn the_web_save_as_dialog_shows_the_native_options() {
     d.fields.insert("separateArtboards".into(), json!(true));
     dialogs::confirm(&mut app).unwrap();
     let names: Vec<String> = written.borrow().iter().map(|(p, _)| p.clone()).collect();
-    assert_eq!(names, ["Untitled-1.mostvector", "Untitled-1-Artboard-1.mostvector", "Untitled-1-B.mostvector", "Untitled-1-C.mostvector"]);
+    assert_eq!(names, ["Untitled-1.acbrnvector", "Untitled-1-Artboard-1.acbrnvector", "Untitled-1-B.acbrnvector", "Untitled-1-C.acbrnvector"]);
 }

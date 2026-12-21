@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use std::io::Cursor;
 
 use serde_json::{Value, json};
@@ -59,7 +59,7 @@ fn opens_every_readable_format() {
     let svgz = vectorcraft_svg::compress(&svg);
 
     for (name, bytes, format) in [
-        ("a.mostvector", native.clone(), "vectorcraft"),
+        ("a.acbrnvector", native.clone(), "vectorcraft"),
         ("a.drawcraft", native, "vectorcraft"),
         ("a.svg", svg.into_bytes(), "svg"),
         ("a.svgz", svgz, "svgz"),
@@ -346,7 +346,7 @@ fn content_beats_a_wrong_extension() {
 fn templates_open_untitled() {
     let mut s = session(100.0, 100.0, 1);
     let dir = tmp_dir("tpl");
-    let path = dir.join("t.mostvector").to_string_lossy().to_string();
+    let path = dir.join("t.acbrnvector").to_string_lossy().to_string();
     // A template under a native file name still opens untitled.
     std::fs::write(&path, b64(&s.execute("file.saveAsTemplate", &json!({})).unwrap())).unwrap();
     let r = s.execute("document.open", &json!({"path": path})).unwrap();
@@ -402,7 +402,7 @@ fn export_extensions_name_every_writable_format() {
     assert_eq!(
         exts,
         [
-            "mostvector",
+            "acbrnvector",
             "svg",
             "svgz",
             "pdf",
@@ -532,9 +532,9 @@ fn pdf_export_honours_artboard_and_range() {
 fn export_without_path_returns_bytes_and_never_retargets() {
     let mut s = session(100.0, 100.0, 1);
     let dir = tmp_dir("retarget");
-    let doc_path = dir.join("doc.mostvector").to_string_lossy().to_string();
+    let doc_path = dir.join("doc.acbrnvector").to_string_lossy().to_string();
     s.execute("document.save", &json!({"path": doc_path})).unwrap();
-    let copy = dir.join("copy.mostvector").to_string_lossy().to_string();
+    let copy = dir.join("copy.acbrnvector").to_string_lossy().to_string();
     let r = s.execute("document.export", &json!({"path": copy})).unwrap();
     assert_eq!(r["format"], "vectorcraft");
     assert!(vectorcraft_format::sniff(&std::fs::read(&copy).unwrap()));
@@ -608,7 +608,7 @@ fn export_for_screens_one_page_per_pdf_unique_names() {
     assert_eq!(image::load_from_memory(&b64(&r["files"][0])).unwrap().width(), 50);
     // A native row: each artboard as a document of its own to edit.
     let r = s.execute("document.exportForScreens", &json!({"range": "1", "formats": [{"format": "vectorcraft"}]})).unwrap();
-    assert!(r["files"][0]["name"].as_str().unwrap().ends_with(".mostvector"), "{r}");
+    assert!(r["files"][0]["name"].as_str().unwrap().ends_with(".acbrnvector"), "{r}");
     let _ = std::fs::remove_dir_all(dir);
 }
 
@@ -679,7 +679,7 @@ fn a_native_save_streams_the_bytes_the_encoder_makes() {
     let d = tmp_dir("stream");
     let mut s = session(200.0, 100.0, 1);
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
-    for (name, compress) in [("a.mostvector", false), ("b.mostvector", true), ("c.vctemplate", true)] {
+    for (name, compress) in [("a.acbrnvector", false), ("b.acbrnvector", true), ("c.vctemplate", true)] {
         let path = d.join(name).to_string_lossy().to_string();
         let p = json!({"path": path, "compress": compress});
         let r = s.execute("file.saveCopy", &p).unwrap();
@@ -692,7 +692,7 @@ fn a_native_save_streams_the_bytes_the_encoder_makes() {
         assert_eq!(vectorcraft_format::load(&written).unwrap().template, name.ends_with("vctemplate"));
     }
     // A writer that fails: the save fails with its error.
-    let plan = save_plan(&s, SaveMode::Copy, &json!({"path": "/x/y.mostvector"})).unwrap();
+    let plan = save_plan(&s, SaveMode::Copy, &json!({"path": "/x/y.acbrnvector"})).unwrap();
     let job = save_job(&mut s, plan).unwrap();
     let e = job
         .write_streamed(&mut |_, fill| {
@@ -712,7 +712,7 @@ fn a_save_refuses_disagreeing_options_and_names_unread_native_ones() {
     let d = tmp_dir("save-options");
     let mut s = session(200.0, 100.0, 1);
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
-    let path = d.join("both.mostvector").to_string_lossy().to_string();
+    let path = d.join("both.acbrnvector").to_string_lossy().to_string();
     for cmd in ["document.save", "file.saveAs", "file.saveCopy", "file.saveAsTemplate"] {
         let e = s.execute(cmd, &json!({"path": path, "compress": true, "options": {"compress": false}})).unwrap_err().to_string();
         assert!(e.contains("`compress: true` and `options.compress: false` disagree") && e.contains(&format!("`{cmd}`")), "{cmd}: {e}");
@@ -759,7 +759,7 @@ fn a_save_refuses_disagreeing_options_and_names_unread_native_ones() {
         let w: Vec<&str> = r["warnings"].as_array().unwrap().iter().filter_map(Value::as_str).collect();
         assert!(w.iter().any(|w| w.starts_with("`precision` was not used:")), "{name}: {w:?}");
     }
-    for name in ["p.mostvector", "p.vctemplate"] {
+    for name in ["p.acbrnvector", "p.vctemplate"] {
         let r = s.execute("file.saveCopy", &json!({"path": d.join(name).to_string_lossy(), "precision": 2})).unwrap();
         assert_eq!(r["warnings"], json!([]), "{name}: {r}");
     }
@@ -795,7 +795,7 @@ fn a_save_that_fails_while_streaming_leaves_the_file_as_it_was() {
         s.execute("shape.rectangle", &json!({"x": i % 100 * 20, "y": i / 100 * 20, "width": 10, "height": 10})).unwrap();
     }
     for compress in [false, true] {
-        let path = d.join("a.mostvector").to_string_lossy().to_string();
+        let path = d.join("a.acbrnvector").to_string_lossy().to_string();
         s.execute("file.saveCopy", &json!({"path": path, "compress": compress})).unwrap();
         let before = std::fs::read(&path).unwrap();
         s.execute("shape.ellipse", &json!({"x": 0, "y": 0, "width": 50, "height": 50})).unwrap();
@@ -816,25 +816,25 @@ fn a_failed_save_does_not_stamp_the_documents_dates() {
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
     let before = s.doc().unwrap().doc.metadata.clone();
     let dirty = s.doc().unwrap().is_dirty();
-    let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": "/x/y.mostvector", "modified": 12345})).unwrap();
+    let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": "/x/y.acbrnvector", "modified": 12345})).unwrap();
     let e = save_with(&mut s, plan, |_, _| Err(EngineError::Other("disk full".into()))).unwrap_err();
     assert_eq!(e.to_string(), "disk full");
     let st = s.doc().unwrap();
     assert_eq!(st.doc.metadata, before);
     assert_eq!(st.is_dirty(), dirty);
     // Options the encoder refuses: the same.
-    assert!(s.execute("file.saveAs", &json!({"path": "/x/y.mostvector", "version": 99, "modified": 12345})).is_err());
+    assert!(s.execute("file.saveAs", &json!({"path": "/x/y.acbrnvector", "version": 99, "modified": 12345})).is_err());
     let st = s.doc().unwrap();
     assert_eq!(st.doc.metadata, before);
     assert_eq!(st.is_dirty(), dirty);
-    let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": "/x/y.mostvector", "modified": 12345})).unwrap();
+    let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": "/x/y.acbrnvector", "modified": 12345})).unwrap();
     save_with(&mut s, plan, |_, _| Ok(())).unwrap();
     let st = s.doc().unwrap();
     assert_eq!(st.doc.metadata.modified, Some(12345));
     assert!(!st.is_dirty());
     // Edited while the file is written (Background Save): the dates go on once it is, and the
     // edit keeps the document modified.
-    let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": "/x/z.mostvector", "modified": 777})).unwrap();
+    let plan = save_plan(&s, SaveMode::SaveAs, &json!({"path": "/x/z.acbrnvector", "modified": 777})).unwrap();
     let job = save_job(&mut s, plan).unwrap();
     let uid = s.doc().unwrap().uid;
     assert_eq!(s.doc().unwrap().doc.metadata.modified, Some(12345));
@@ -843,7 +843,7 @@ fn a_failed_save_does_not_stamp_the_documents_dates() {
     job.complete(&mut s, uid);
     let st = s.doc().unwrap();
     assert_eq!(st.doc.metadata.modified, Some(777));
-    assert_eq!(st.path.as_deref(), Some("/x/z.mostvector"));
+    assert_eq!(st.path.as_deref(), Some("/x/z.acbrnvector"));
     assert!(st.is_dirty());
     // Undoing the edit is back at what the file holds.
     s.execute("edit.undo", &json!({})).unwrap();

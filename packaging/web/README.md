@@ -1,14 +1,14 @@
-<!-- Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
-# Hosting Most Vector for the web
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
+# Hosting A.CBRN! Vector for the web
 
-`most-vector-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
-static site in `most-vector-web-<version>/`:
+`acbrn-vector-web-<version>.zip` (from the GitHub release, or `packaging/web/package.sh`) holds a
+static site in `acbrn-vector-web-<version>/`:
 
 | File | What it is |
 |---|---|
 | `index.html` | The page. It loads everything through relative URLs. |
-| `most-vector-web-<hash>.js` | wasm-bindgen glue (generated, ES module) |
-| `most-vector-web-<hash>_bg.wasm` | The app, about 13 MB, or 5 MB with compression |
+| `acbrn-vector-web-<hash>.js` | wasm-bindgen glue (generated, ES module) |
+| `acbrn-vector-web-<hash>_bg.wasm` | The app, about 13 MB, or 5 MB with compression |
 | `_headers`, `.htaccess` | Sample header rules for Netlify/Cloudflare Pages and Apache |
 
 There is no server-side code. Upload the folder's contents anywhere that serves static files.
@@ -17,7 +17,7 @@ There is no server-side code. Upload the folder's contents anywhere that serves 
 
 All URLs in `index.html` are relative (`public_url = "./"` in `apps/vectorcraft-web/Trunk.toml`),
 so the site works at a domain root (`https://example.com/`), under a prefix
-(`https://example.com/tools/most-vector/`) and from a CDN bucket. The asset names carry a content
+(`https://example.com/tools/acbrn-vector/`) and from a CDN bucket. The asset names carry a content
 hash, so they can be cached forever. Only `index.html` needs revalidation.
 
 ## Required server settings
@@ -32,7 +32,7 @@ hash, so they can be cached forever. Only `index.html` needs revalidation.
   `.js` files, and `no-cache` on `index.html`.
 - **HTTPS:** WebGPU (and the clipboard) only work in a secure context, which means `https://`
   or `http://localhost`. Over plain HTTP elsewhere, the app falls back to WebGL2.
-- **No special isolation headers:** Most Vector doesn't use `SharedArrayBuffer`, so it doesn't
+- **No special isolation headers:** A.CBRN! Vector doesn't use `SharedArrayBuffer`, so it doesn't
   need `Cross-Origin-Opener-Policy` or `Cross-Origin-Embedder-Policy`. If your site already sends
   COEP `require-corp`, also send `Cross-Origin-Resource-Policy: same-origin` (or `cross-origin`
   when the files live on a CDN) on the app's files.
@@ -40,7 +40,7 @@ hash, so they can be cached forever. Only `index.html` needs revalidation.
 nginx example:
 
 ```nginx
-location /most-vector/ {
+location /acbrn-vector/ {
     types { application/wasm wasm; text/javascript js; text/html html; }
     gzip on;
     gzip_types application/wasm text/javascript text/html;
@@ -68,8 +68,8 @@ the other families load in the background and appear in the font menus as they a
 
 ```html
 <iframe
-  src="https://example.com/most-vector/"
-  title="Most Vector vector illustration app"
+  src="https://example.com/acbrn-vector/"
+  title="A.CBRN! Vector vector illustration app"
   style="width: 100%; height: 720px; border: 0;"
   allow="fullscreen; clipboard-read; clipboard-write"
   allowfullscreen>
@@ -89,7 +89,7 @@ the other families load in the background and appear in the font menus as they a
 
 ## Renderer selection and fallback flags
 
-Most Vector renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
+A.CBRN! Vector renders with wgpu. It uses **WebGPU** when the browser has it and falls back to
 **WebGL2** on its own. URL query flags override this, and they work on the iframe `src` too:
 
 | Flag | Effect |
@@ -98,6 +98,6 @@ Most Vector renders with wgpu. It uses **WebGPU** when the browser has it and fa
 | `?webgl` | Force the WebGL2 backend (useful when a WebGPU driver misbehaves) |
 | `?cpu` | Force the CPU canvas path (slowest, most compatible) |
 
-For example: `<iframe src="https://example.com/most-vector/?webgl" ...>`.
+For example: `<iframe src="https://example.com/acbrn-vector/?webgl" ...>`.
 
 A browser with neither WebGPU nor WebGL2 gets a message in place of the app.

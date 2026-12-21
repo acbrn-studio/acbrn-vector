@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
 # Affinity 3 `.af`: source audit and validation boundaries
 
 Audit date: 2026-10-09. This audit focuses on the unified `.af` document format,
@@ -90,7 +90,7 @@ art, Affinity version, platform, import settings, profile, resolution, fonts,
 export preset and each expected semantic loss. Keep an original `.af`, a native
 Affinity-rendered PNG per board at full resolution, an Affinity-exported PSD and
 a human-readable object/layout inventory. Do not run Photoshop or another Adobe
-application to generate or validate the comparison. A PSD written by Most Vector
+application to generate or validate the comparison. A PSD written by A.CBRN! Vector
 after import tests our writer/round trip; it is not an independent Affinity oracle.
 
 Compare board dimensions and names, object counts/ordering/visibility, text and
@@ -134,13 +134,13 @@ reporting results: there is no evidence for universal `.af` compatibility.
 The pinned corpus contains 51 documents, including 33 current `.af` files with
 34 artboards. Native model signatures freeze retained geometry, paints, masks,
 images, text runs, fonts, bounds and warnings. Every current board is saved and
-reloaded in `.mostvector`, then exported through SVG, PDF and PSD. SVG/PDF
+reloaded in `.acbrnvector`, then exported through SVG, PDF and PSD. SVG/PDF
 dimensions and reimport are checked; a test-only decoder written from the public
-PSD specification compares merged pixels and alpha with Most Vector's PNG output.
+PSD specification compares merged pixels and alpha with A.CBRN! Vector's PNG output.
 These export checks establish internal consistency, not independent Affinity fidelity.
 
-A headless Most Vector MCP session also opens the real two-board `.af`, saves
-and reopens `.mostvector` with the complete saved model unchanged, exports both
+A headless A.CBRN! Vector MCP session also opens the real two-board `.af`, saves
+and reopens `.acbrnvector` with the complete saved model unchanged, exports both
 boards as SVG/PSD, then reopens and exports the two-page PDF again with embedded
 editing data disabled, exercising the PDF reader rather than native restoration. The normal
 save command adds creation/modification metadata for the new native file.
@@ -150,6 +150,6 @@ in the Affinity 3 artboard probe match exactly; the embedded JPEG probe has a me
 difference of 0.50/255. Per-file ceilings preserve measured regression limits;
 unsupported text layout and effects are tested structurally and through warnings.
 
-No check reopens Most Vector's output in Affinity yet, and no `.af` export is
+No check reopens A.CBRN! Vector's output in Affinity yet, and no `.af` export is
 claimed by this change: the independent reopen procedure above needs Affinity on a
 supported desktop.

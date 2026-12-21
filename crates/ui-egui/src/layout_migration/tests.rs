@@ -1,9 +1,9 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::*;
 use craft_ui::docking::Side;
 use serde_json::json;
 
-/// `ui.json` as Most Vector 0.16 (8bf090b25) saved it after: Swatches moved below Layers;
+/// `ui.json` as A.CBRN! Vector 0.16 (8bf090b25) saved it after: Swatches moved below Layers;
 /// Color, then Stroke onto it, floated; Gradient floated with Transparency below it (a set);
 /// Align floated and collapsed; Pathfinder floated with Transform below it, the set docked as
 /// column 1; Libraries docked on the icon column; Symbols moved beside Swatches, then closed

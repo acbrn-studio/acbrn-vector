@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! `logging/setLevel` and the `notifications/message` it turns on.
 //!
-//! Most Vector's crates log through the `log` facade, and until now nothing installed a logger, so
+//! A.CBRN! Vector's crates log through the `log` facade, and until now nothing installed a logger, so
 //! every `log::debug!` went nowhere. This module is the sink for them: a `log` logger that turns
 //! records into MCP `notifications/message`, filtered to the level the client asked for.
 //!

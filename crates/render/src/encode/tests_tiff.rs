@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! TIFF export: byte order, LZW, colour models and samples, resolution, profile, strips.
 
 use std::io::Cursor;
@@ -47,7 +47,7 @@ fn byte_order_writes_an_ii_or_mm_header() {
         assert_eq!(&file[..4], magic);
         let rgb: Vec<u8> = px.chunks(4).flat_map(|p| &p[..3]).copied().collect();
         assert_eq!(pixels(&file), rgb, "{order:?}");
-        assert_eq!(decoder(&file).get_tag_ascii_string(Tag::Software).unwrap(), "Most Vector");
+        assert_eq!(decoder(&file).get_tag_ascii_string(Tag::Software).unwrap(), "A.CBRN! Vector");
     }
     for (s, o) in [("little", ByteOrder::Little), ("MM", ByteOrder::Big), ("mac", ByteOrder::Big), ("ii", ByteOrder::Little), ("big", ByteOrder::Big)]
     {

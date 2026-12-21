@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Software updates, background check at startup, and startup prompt modal.
 
 use serde_json::Value;
@@ -119,7 +119,7 @@ pub(crate) fn show(app: &mut VectorcraftApp, ctx: &egui::Context) {
     #[cfg(target_arch = "wasm32")]
     if app.updates_rt.manual_window_open {
         let mut open = true;
-        egui::Window::new(tl!("Most Vector Updates"))
+        egui::Window::new(tl!("A.CBRN! Vector Updates"))
             .open(&mut open)
             .collapsible(false)
             .resizable(false)
@@ -167,8 +167,8 @@ mod tests {
         let release = craft_update::Release {
             tag: "v99.0.0".into(),
             version: craft_update::parse_version("99.0.0"),
-            name: "Most Vector 99.0.0".into(),
-            html_url: "https://github.com/mapachstudio/most-vector/releases/tag/v99.0.0".into(),
+            name: "A.CBRN! Vector 99.0.0".into(),
+            html_url: "https://github.com/acbrn-studio/acbrn-vector/releases/tag/v99.0.0".into(),
             ..Default::default()
         };
         app.updates_rt.updater.offer(release);

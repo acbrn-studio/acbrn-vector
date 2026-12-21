@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Type tool state-machine tests (the engine side is covered in vectorcraft-engine's
 //! `tests_textedit`).
 
@@ -1231,10 +1231,10 @@ fn area_type_drag_measure_labels_honor_preference() {
 fn layout_cache_follows_fonts_added_later() {
     // Other tests can load system fonts; this assertion needs its own process-wide database.
     #[cfg(not(target_arch = "wasm32"))]
-    if std::env::var("MOST_VECTOR_FONT_CACHE_TEST_CHILD").as_deref() != Ok("1") {
+    if std::env::var("ACBRN_VECTOR_FONT_CACHE_TEST_CHILD").as_deref() != Ok("1") {
         let output = std::process::Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "text::tests::layout_cache_follows_fonts_added_later", "--nocapture", "--test-threads=1"])
-            .env("MOST_VECTOR_FONT_CACHE_TEST_CHILD", "1")
+            .env("ACBRN_VECTOR_FONT_CACHE_TEST_CHILD", "1")
             .output()
             .unwrap();
         let stdout = String::from_utf8_lossy(&output.stdout);

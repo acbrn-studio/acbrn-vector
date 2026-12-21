@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -73,8 +73,8 @@ fn save_as_svg_opens_svg_options_then_writes_svg() {
     // The save panel offers every save format, the document's own first.
     let pick = &picks.borrow()[0];
     let labels: Vec<&str> = pick.filters.iter().map(|f| f.0.as_str()).collect();
-    assert_eq!(labels, ["Most Vector", "Most Vector Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
-    assert_eq!(pick.name, "Untitled-1.mostvector");
+    assert_eq!(labels, ["A.CBRN! Vector", "A.CBRN! Vector Template", "PDF", "SVG", "SVG Compressed", "PDF-compatible .ai", "EPS"]);
+    assert_eq!(pick.name, "Untitled-1.acbrnvector");
     let d = dialog(&app);
     assert_eq!((d.kind.as_str(), d.str("path").as_str(), d.str("mode").as_str()), ("svgOptions", "art.svg", "save"));
     assert!(written.borrow().is_empty(), "nothing is written before OK");
@@ -215,11 +215,11 @@ fn the_enter_that_closed_the_save_panel_does_not_confirm_the_options() {
 
 #[test]
 fn save_a_copy_and_template_suggest_their_names() {
-    let (mut app, written, picks) = desktop("copy.mostvector");
+    let (mut app, written, picks) = desktop("copy.acbrnvector");
     let folder = vectorcraft_testkit::temp_dir("save-template-dialog");
     app.session.prefs.templates_folder = folder.to_string_lossy().into_owned();
     app.run("file.saveCopy", json!({})).unwrap();
-    assert_eq!(picks.borrow()[0].name, "Untitled-1 copy.mostvector");
+    assert_eq!(picks.borrow()[0].name, "Untitled-1 copy.acbrnvector");
     assert!(app.ui.dialog.is_none(), "the native format has no options");
     assert!(vectorcraft_format::sniff(&written.borrow()[0].1));
     assert!(app.session.active().unwrap().path.is_none() && app.session.active().unwrap().is_dirty());
@@ -229,7 +229,7 @@ fn save_a_copy_and_template_suggest_their_names() {
     assert_eq!(pick.folder.as_deref().map(std::path::Path::new), Some(folder.as_path()));
     assert_eq!(
         pick.filters,
-        crate::FilePick::filters([("Most Vector Template", &["vctemplate"][..]), ("PDF-compatible .ait template", &["ait"][..])])
+        crate::FilePick::filters([("A.CBRN! Vector Template", &["vctemplate"][..]), ("PDF-compatible .ait template", &["ait"][..])])
     );
     assert_eq!(written.borrow()[1].0, "copy.vctemplate", "the picked name, its extension replaced with the template's");
 }
@@ -248,7 +248,7 @@ fn save_as_template_writes_ait_when_it_is_picked() {
     let (mut app, written) = web();
     app.run("file.saveAsTemplate", json!({})).unwrap();
     assert_eq!((heading(dialog(&app)).as_str(), dialog(&app).str("format").as_str()), ("Save as Template", "template"));
-    assert_eq!(template_labels(), ["Most Vector Template", "PDF-compatible .ait template"]);
+    assert_eq!(template_labels(), ["A.CBRN! Vector Template", "PDF-compatible .ait template"]);
     frame(&mut app, false);
     let mut d = app.ui.dialog.take().unwrap();
     switch_format(&mut app, &mut d, "ait");
@@ -285,7 +285,7 @@ fn the_native_options_have_no_precision_row() {
 /// replaced with the template's, as Save As replaces the extension of a format it doesn't write.
 #[test]
 fn save_as_template_replaces_a_save_formats_extension() {
-    for (picked, saved) in [("card.pdf", "card.vctemplate"), ("card.mostvector", "card.vctemplate"), ("card.svg", "card.vctemplate")] {
+    for (picked, saved) in [("card.pdf", "card.vctemplate"), ("card.acbrnvector", "card.vctemplate"), ("card.svg", "card.vctemplate")] {
         let (mut app, written, _) = desktop(picked);
         app.session.prefs.templates_folder = vectorcraft_testkit::temp_dir("save-template-ext").to_string_lossy().into_owned();
         app.run("file.saveAsTemplate", json!({})).unwrap();
@@ -300,7 +300,7 @@ fn web_save_as_names_the_file_and_picks_the_format() {
     let (mut app, written) = web();
     app.run("file.saveAs", json!({})).unwrap();
     let d = dialog(&app);
-    assert_eq!((heading(d).as_str(), d.str("path").as_str(), d.str("format").as_str()), ("Save As", "Untitled-1.mostvector", "vectorcraft"));
+    assert_eq!((heading(d).as_str(), d.str("path").as_str(), d.str("format").as_str()), ("Save As", "Untitled-1.acbrnvector", "vectorcraft"));
     frame(&mut app, false);
     let mut d = app.ui.dialog.take().unwrap();
     switch_format(&mut app, &mut d, "pdf");
@@ -361,18 +361,18 @@ fn eps_save_as_keeps_page_options_and_writes_eps_without_export_only_switches() 
     assert_eq!(app.session.active().unwrap().format, "eps");
 }
 
-/// #4931: a native file's Version is a menu of the versions Most Vector writes, the current one
+/// #4931: a native file's Version is a menu of the versions A.CBRN! Vector writes, the current one
 /// first and chosen, each named by the releases that read it. An older version without
 /// compression saves plain, whatever Use Compression held.
 #[test]
 fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
     let listed: Vec<u32> = NATIVE_VERSIONS.iter().map(|(n, _)| *n).collect();
     let writable: Vec<u32> = (vectorcraft_format::MIN_VERSION..=vectorcraft_format::VERSION).rev().collect();
-    assert_eq!(listed, writable, "every version Most Vector writes, newest first");
-    let (mut app, written, _) = desktop("art.mostvector");
+    assert_eq!(listed, writable, "every version A.CBRN! Vector writes, newest first");
+    let (mut app, written, _) = desktop("art.acbrnvector");
     assert_eq!(app.run("file.saveAs", json!({})).unwrap()["pending"], KIND);
     let text = crate::tests_labels::painted_text(&mut app, |app, ui| super::super::show(app, ui.ctx()));
-    assert!(text.contains("Most Vector 0.8 and later (version 4)"), "{text}");
+    assert!(text.contains("A.CBRN! Vector 0.8 and later (version 4)"), "{text}");
     assert_eq!(native_version_of(dialog(&app)), vectorcraft_format::VERSION);
     let d = app.ui.dialog.as_mut().unwrap();
     d.fields.insert("version".into(), json!(2));
@@ -389,7 +389,7 @@ fn native_version_is_a_menu_of_the_versions_vectorcraft_writes() {
 /// so in the "Can't save" alert, in the reason's words without the command's, and writes nothing.
 #[test]
 fn a_refused_save_says_so_in_an_alert() {
-    let (mut app, written, _) = desktop("art.mostvector");
+    let (mut app, written, _) = desktop("art.acbrnvector");
     assert_eq!(app.run("file.saveAs", json!({})).unwrap()["pending"], KIND);
     app.ui.dialog.as_mut().unwrap().fields.insert("version".into(), json!(55));
     frame(&mut app, false);
@@ -397,7 +397,7 @@ fn a_refused_save_says_so_in_an_alert() {
     let d = dialog(&app);
     assert_eq!(
         (d.kind.as_str(), d.str("message").as_str(), d.str("detail").as_str()),
-        (crate::dialogs::confirm::MESSAGE, "Can't save “art.mostvector”.", "can't save version 55: Most Vector writes versions 1 to 4")
+        (crate::dialogs::confirm::MESSAGE, "Can't save “art.acbrnvector”.", "can't save version 55: A.CBRN! Vector writes versions 1 to 4")
     );
     assert!(written.borrow().is_empty());
     let st = app.session.active().unwrap();

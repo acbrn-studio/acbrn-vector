@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Encapsulated PostScript: a hand-written EPS writer, PostScript Level 2 and 3.
 //!
 //! [`export`] writes the visible art of a document as one EPS file: a DSC header with the
@@ -251,10 +251,14 @@ pub fn export(doc: &Document, opts: &EpsOptions, preview: Option<&Raster>, thumb
     Ok(EpsOutput { bytes, warnings })
 }
 
-/// Comment lines that start a data section the file carries (`%Most Vector_BeginData: <name>`)
+/// Comment lines that start a data section the file carries (`%A.CBRN! Vector_BeginData: <name>`)
 /// and end it; between them, ASCII85 lines after `% `.
-const BEGIN_DATA: &str = "%Most Vector_BeginData: ";
-const END_DATA: &str = "%Most Vector_EndData";
+const BEGIN_DATA: &str = "%A.CBRN! Vector_BeginData: ";
+const END_DATA: &str = "%A.CBRN! Vector_EndData";
+/// The same markers as files exported before the A.CBRN! rename (2026-12-21) wrote them.
+/// Kept only for READING, so those EPS files still open as editable documents.
+const BEGIN_DATA_ANTERIOR: &str = "%Most Vector_BeginData: ";
+const END_DATA_ANTERIOR: &str = "%Most Vector_EndData";
 /// The data sections.
 const NATIVE: &str = "native";
 const THUMBNAIL: &str = "thumbnail";
@@ -265,7 +269,7 @@ const MAX_NATIVE: u64 = 1 << 30;
 /// language level, data, and the spot colours `custom` with their CMYK equivalents.
 pub(crate) fn comments(s: &mut String, title: &str, created: Option<i64>, level: Level, custom: &[(String, [f32; 4])]) {
     use std::fmt::Write;
-    let _ = writeln!(s, "%%Creator: Most Vector {}", env!("CARGO_PKG_VERSION"));
+    let _ = writeln!(s, "%%Creator: A.CBRN! Vector {}", env!("CARGO_PKG_VERSION"));
     let _ = writeln!(s, "%%Title: {}", ps::string(title));
     if let Some(t) = created {
         let [y, mo, d, h, mi, se] = vectorcraft_doc::metadata::civil(t);
@@ -336,10 +340,12 @@ fn data_section(s: &mut String, name: &str, bytes: &[u8]) {
 fn read_data(ps: &[u8], name: &str) -> Option<Vec<u8>> {
     let text = String::from_utf8_lossy(ps);
     let mut lines = text.lines();
-    lines.find(|l| l.strip_prefix(BEGIN_DATA).is_some_and(|n| n.trim() == name))?;
+    lines.find(|l| {
+        l.strip_prefix(BEGIN_DATA).or_else(|| l.strip_prefix(BEGIN_DATA_ANTERIOR)).is_some_and(|n| n.trim() == name)
+    })?;
     let mut encoded = String::new();
     for l in lines {
-        if l.starts_with(END_DATA) {
+        if l.starts_with(END_DATA) || l.starts_with(END_DATA_ANTERIOR) {
             return ps::ascii85_decode(&encoded);
         }
         encoded.push_str(l.strip_prefix('%').unwrap_or(l));
@@ -415,8 +421,8 @@ pub fn native(bytes: &[u8]) -> Option<Vec<u8>> {
 
 /// Does the EPS file carry a native document (readable or not)?
 pub fn has_native(bytes: &[u8]) -> bool {
-    let marker = format!("{BEGIN_DATA}{NATIVE}");
-    sections(bytes).is_some_and(|(ps, _)| ps.windows(marker.len()).any(|w| w == marker.as_bytes()))
+    let markers = [format!("{BEGIN_DATA}{NATIVE}"), format!("{BEGIN_DATA_ANTERIOR}{NATIVE}")];
+    sections(bytes).is_some_and(|(ps, _)| markers.iter().any(|m| ps.windows(m.len()).any(|w| w == m.as_bytes())))
 }
 
 /// The PNG thumbnail an EPS file written by [`export`] carries, if any.

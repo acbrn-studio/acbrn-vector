@@ -1,10 +1,10 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 [package]
 name = "vectorcraft-trace"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Most Vector Image Trace: raster to vector tracing (quantize, boundary follow, polygon, Bezier fit)"
+description = "A.CBRN! Vector Image Trace: raster to vector tracing (quantize, boundary follow, polygon, Bezier fit)"
 
 [lints]
 workspace = true

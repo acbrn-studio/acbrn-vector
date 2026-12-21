@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 #[cfg(all(target_os = "macos", feature = "accessibility", feature = "wgpu"))]
 use super::gpu;
 use super::prefs::{save_prefs, save_prefs_soon};
@@ -100,9 +100,9 @@ impl App {
             // eframe can't give a window a new device: the user saves and starts again.
             self.graphics_lost = self.app.graphics_lost(&why);
             self.app.status(if self.graphics_lost {
-                "The graphics device was lost: unsaved changes are kept for Data Recovery. Save your documents and restart Most Vector"
+                "The graphics device was lost: unsaved changes are kept for Data Recovery. Save your documents and restart A.CBRN! Vector"
             } else {
-                "The graphics device was lost: save your documents and restart Most Vector"
+                "The graphics device was lost: save your documents and restart A.CBRN! Vector"
             });
         }
         if self.graphics_lost && ctx.input(|i| i.viewport().close_requested()) {
@@ -168,7 +168,7 @@ pub(crate) fn bring_window_forward(ctx: &egui::Context) {
 pub(crate) fn open_files(app: &mut VectorcraftApp, files: Vec<String>) {
     for f in files {
         if let Err(e) = vectorcraft_ui_egui::io::open_reporting(app, &f) {
-            eprintln!("most-vector: {f}: {e}");
+            eprintln!("acbrn-vector: {f}: {e}");
         }
     }
 }

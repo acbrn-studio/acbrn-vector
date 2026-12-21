@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! The editing data reader on synthetic data, written from the format as `read` documents it.
 
 use std::sync::Arc;
@@ -288,11 +288,11 @@ fn object_tags_without_an_object_before_them_tag_nothing() {
     }
     for bad in ["(x) (y) XT\n", "/id 3 XT\n", "XT\n"] {
         let err = read(stream7(&layer7("L", &format!("{a}f\n{bad}"))).as_bytes()).unwrap_err();
-        assert!(err.contains("operators Most Vector doesn't know"), "{bad}: {err}");
+        assert!(err.contains("operators A.CBRN! Vector doesn't know"), "{bad}: {err}");
     }
     // Outside any layer too.
     let err = read(stream7(&format!("(x) (y) XT\n{}", layer7("L", &format!("{a}f\n")))).as_bytes()).unwrap_err();
-    assert!(err.contains("operators Most Vector doesn't know"), "{err}");
+    assert!(err.contains("operators A.CBRN! Vector doesn't know"), "{err}");
 }
 
 /// A clipping path's tags are its own, not those of the copy that paints its fill, and a clip
@@ -2075,7 +2075,7 @@ fn ai_variable_library_state() {
     let (vars, _) = read_library(&sample_variable_sets("none", &[]));
     assert!(!vars.locked);
     assert_eq!(vars.active_dataset.as_deref(), Some("ds_two"));
-    // A lock Most Vector doesn't know reads as unlocked, with a note.
+    // A lock A.CBRN! Vector doesn't know reads as unlocked, with a note.
     let (vars, notes) = read_library(&sample_variable_sets("everything", &[]));
     assert!(!vars.locked);
     assert_eq!(notes, [partly_read(1)]);
@@ -2136,7 +2136,7 @@ fn ai_variable_library_edge_cases() {
         var("  ", "textcontent"),
         var(&"n".repeat(256), "textcontent"),
         xml_node(1, "variable", XmlValue::Str(""), &[("varName", XmlValue::Bool(true))], &[]),
-        // A trait Most Vector doesn't know: unknown kind.
+        // A trait A.CBRN! Vector doesn't know: unknown kind.
         var("Fancy", "sparkle"),
         var("Shown", "visibility"),
         var("File", "fileref"),
@@ -2444,11 +2444,11 @@ fn images_with_alpha_channels() {
     assert!(art(&r.doc).is_empty() && r.warnings.iter().any(|w| w.contains("cut short")));
 }
 
-/// Editing data `data` opens without its one image and with the warning "an image Most Vector can't read was left out" once.
+/// Editing data `data` opens without its one image and with the warning "an image A.CBRN! Vector can't read was left out" once.
 fn image_left_out_with_a_warning(data: &[u8]) {
     let r = read(data).unwrap();
     assert!(art(&r.doc).is_empty(), "{:#?}", art(&r.doc));
-    let left_out = r.warnings.iter().filter(|w| *w == "an image Most Vector can't read was left out").count();
+    let left_out = r.warnings.iter().filter(|w| *w == "an image A.CBRN! Vector can't read was left out").count();
     assert_eq!(left_out, 1, "{:?}", r.warnings);
 }
 
@@ -2595,7 +2595,7 @@ fn a_version_7_linked_image_without_its_file_name_is_left_out_with_a_warning() {
         let a = art(&r.doc);
         assert_eq!(a.len(), body.matches(" XI\n").count(), "{what}: {:?}", r.warnings);
         assert!(a.iter().all(|n| matches!(&n.kind, NodeKind::Image(im) if im.link.is_none())), "{what}: the embedded images only");
-        let left_out = r.warnings.iter().filter(|w| *w == "an image Most Vector can't read was left out").count();
+        let left_out = r.warnings.iter().filter(|w| *w == "an image A.CBRN! Vector can't read was left out").count();
         assert_eq!(left_out, 1, "{what}: {:?}", r.warnings);
         assert!(!r.warnings.iter().any(|w| w == read::LINKED_PLACEHOLDERS), "{what}: {:?}", r.warnings);
     }
@@ -3627,7 +3627,7 @@ fn legacy_area_type_reads_up_to_its_limit_of_linked_areas() {
 }
 
 /// The warning when linked areas are left out.
-const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past Most Vector's limits were left out";
+const LINKED_AREAS_LEFT_OUT: &str = "linked type areas past A.CBRN! Vector's limits were left out";
 
 /// The frames of linked areas times the characters of their story are kept to the reader's
 /// allowance of characters: a story of more than half of it gets one frame, and of a third, two.
@@ -4603,7 +4603,7 @@ fn an_undefined_highlight_is_a_gradient_without_one() {
 #[test]
 fn an_undefined_number_anywhere_else_is_still_an_operator_the_reader_doesnt_know() {
     let err = read(stream(&layer(&format!("{RED}-- 5 m\n0 10 L\n10 10 L\nf\n"))).as_bytes()).unwrap_err();
-    assert!(err.contains("operators Most Vector doesn't know (`--`)"), "{err}");
+    assert!(err.contains("operators A.CBRN! Vector doesn't know (`--`)"), "{err}");
 }
 
 #[test]
@@ -5305,7 +5305,7 @@ fn with_red_stroke(styles: &str) -> String {
 #[test]
 fn twist_and_a_scaling_transform_are_read_only_where_their_outline_is_known() {
     // GUARDS: Twist was read on curves, strokes and groups, and Transform scaling a stroked object,
-    // where the outline Most Vector draws hasn't been checked.
+    // where the outline A.CBRN! Vector draws hasn't been checked.
     let object = |hidden: &str| {
         format!("0 Ae\nu\n{RED}{}f\nU\n%_Bb\n%_{}f\n%_0 BB\n1 (Bent) XW\n", rect_path(16.0, 16.0, 64.0, 54.0), hidden.replace('\n', "\n%_"))
     };
@@ -5543,7 +5543,7 @@ fn envelope_content() -> String {
 }
 
 /// What envelope `kind` draws of [`envelope_content`]: the rectangle's edges, many points to a
-/// side, mapped as Most Vector maps them, as a red path in art space.
+/// side, mapped as A.CBRN! Vector maps them, as a red path in art space.
 fn drawn_content(kind: &vectorcraft_doc::live::EnvelopeKind) -> String {
     let rect = Rect::new(40.0, 20.0, 160.0, 80.0);
     let map = vectorcraft_doc::live::envelope_mapper(kind, rect);
@@ -6956,7 +6956,7 @@ fn a_files_brushes_come_in_with_their_values_in_the_panels_order() {
     let lib = vectorcraft_brush::library(&r.doc);
     let names: Vec<&str> = lib.iter().map(|b| b.name.as_str()).collect();
     assert_eq!(names, ["Mop", "Nib", "Spray", "Ribbon"], "{:?}", r.warnings);
-    assert!(r.warnings.iter().any(|w| w == "brushes Most Vector can't read yet were left out of the Brushes panel (1)"), "{:?}", r.warnings);
+    assert!(r.warnings.iter().any(|w| w == "brushes A.CBRN! Vector can't read yet were left out of the Brushes panel (1)"), "{:?}", r.warnings);
     use vectorcraft_brush::{BrushKind, Variation};
     let BrushKind::Calligraphic(c) = brush_named(&lib, "Nib") else { panic!("calligraphic") };
     assert_eq!((c.angle, c.roundness, c.size), (-10.0, 50.0, 4.0));
@@ -7069,7 +7069,7 @@ fn a_brush_that_cant_be_read_leaves_the_layers_and_other_brushes() {
     assert!(r.warnings.iter().any(|w| w.ends_with("Brushes panel (6)")), "{:?}", r.warnings);
 }
 
-/// Files with brush objects and no brushes Most Vector reads get an empty list, not the defaults.
+/// Files with brush objects and no brushes A.CBRN! Vector reads get an empty list, not the defaults.
 #[test]
 fn a_file_whose_brushes_are_all_left_out_has_none() {
     let r = read_ok(&format!("{}{}", plugin_object(PATTERN_BRUSH, "Fence", FENCE), layer("")));
@@ -7293,7 +7293,7 @@ fn a_graphs_settings_paint_nothing_and_its_drawn_art_paints_as_usual() {
 fn graph_operators_outside_a_graph_are_unknown() {
     for stray in ["Gs\n", "Go\n", "1 2 Gc\n"] {
         let err = read(stream7(&layer7("L", &format!("{}{stray}", rect_path(0.0, 0.0, 5.0, 5.0)))).as_bytes()).unwrap_err();
-        assert!(err.contains("operators Most Vector doesn't know"), "{stray}: {err}");
+        assert!(err.contains("operators A.CBRN! Vector doesn't know"), "{stray}: {err}");
     }
     for (stray, op) in [("%_2 0 0 0 Go\n", "`Go`"), ("%_GS\n", "`GS`"), ("%_1 2 Gc\n", "`Gc`")] {
         let r = read(stream7(&layer7("L", &format!("{}f\n{stray}", rect_path(0.0, 0.0, 5.0, 5.0)))).as_bytes()).unwrap();

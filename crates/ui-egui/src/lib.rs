@@ -1,12 +1,12 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Most Vector's egui frontend: an Illustrator-style UI over `vectorcraft-engine`.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! A.CBRN! Vector's egui frontend: an Illustrator-style UI over `vectorcraft-engine`.
 //!
 //! The UI is thin: every action goes through [`VectorcraftApp::run`], which dispatches UI commands
 //! (view/window) here and everything else to the engine. The same entry point serves menus,
 //! shortcuts, the ⌘K palette and the control channel ([`control`]).
 #![forbid(unsafe_code)]
 
-/// Most Vector as craft-update knows it, with its 128 px icon and accent colour: the update
+/// A.CBRN! Vector as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
@@ -14,22 +14,22 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     //
     // Aquel descriptor es el SUYO: su nombre, «by ArtCraft» y, sobre todo,
     // `repo: "storytold/vectorcraft"`, que su propia documentación define como «el
-    // único repositorio del que se descargan releases». Con eso, Most Vector
+    // único repositorio del que se descargan releases». Con eso, A.CBRN! Vector
     // consultaba las versiones de ellos, enseñaba su marca en el aviso de
     // actualización y se ofrecía a instalar su binario encima del nuestro.
     // Visto al abrir el .dmg que compiló el CI, no leyendo código: los
     // textos venían de la respuesta del servidor.
-    id: "most-vector",
-    name: "Most Vector",
+    id: "acbrn-vector",
+    name: "A.CBRN! Vector",
     tagline: "Vector illustration",
-    repo: "mapachstudio/most-vector",
+    repo: "acbrn-studio/acbrn-vector",
     // Sin nombres anteriores: los artefactos de la obra original no son
     // nuestros y no se deben reclamar como versiones previas de esto.
     former_ids: &[],
     former_names: &[],
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.grupomostmexico.mostvector.png")),
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.acbrn.vector.png")),
     accent: Some([0xEA, 0x58, 0x0C]),
-    developer: "Grupo MOST",
+    developer: "A.CBRN! Creative Studio",
 };
 
 /// Translate a UI string literal into the language the UI is drawn in (see [`i18n`]).

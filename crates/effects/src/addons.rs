@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Effects of Most Vector's built-in add-ons, one module per add-on.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! Effects of A.CBRN! Vector's built-in add-ons, one module per add-on.
 //!
 //! - [`color`]: Color Effects' live Exposure, Desaturate and Invert Colors, colour adjustments
 //!   evaluated with the others ([`crate::adjust`]).

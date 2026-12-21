@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::region::Region;
 use super::{
     Affine, BezPath, Breakpoint, Burasagari, EPS, FirstBaseline, FontDb, HyphenationOptions, Kinsoku, LeadingModel, SGlyph, hyphen_glyph,
@@ -399,7 +399,7 @@ pub(super) fn hangs(g: &SGlyph) -> bool {
 /// `g` starts or ends a line. Quotation marks, hyphens, full stops and commas hang whole, and
 /// asterisks, tildes, ellipses, en and em dashes, colons and semicolons hang by half (the amounts
 /// published for Roman Hanging Punctuation). A, V, W, Y, v, w and y hang by a tenth of their
-/// advance, Most Vector's own amount for their slanted sides. Other characters, East Asian
+/// advance, A.CBRN! Vector's own amount for their slanted sides. Other characters, East Asian
 /// punctuation (which burasagari hangs) and inline graphics don't hang.
 pub(super) fn optical_share(g: &SGlyph) -> f64 {
     if g.inline.is_some() || g.tcy.is_some() {

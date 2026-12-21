@@ -1,14 +1,14 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 [package]
 name = "vectorcraft-cli"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "Most Vector command line: MCP server (stdio) and headless batch runs"
+description = "A.CBRN! Vector command line: MCP server (stdio) and headless batch runs"
 
 [[bin]]
-name = "most-vector-cli"
+name = "acbrn-vector-cli"
 path = "src/main.rs"
 
 [lints]

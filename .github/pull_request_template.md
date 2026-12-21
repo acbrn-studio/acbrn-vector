@@ -12,6 +12,6 @@
 - [ ] No panics in shipped code: no `unwrap()`, `expect()`, `panic!`, `unreachable!`, `todo!` or
       `unimplemented!` outside tests, and no unchecked indexing on data from files, parameters or
       messages. Errors are returned as `Result` and shown to the user
-      ([why and how](https://github.com/mapachstudio/most-vector/blob/main/docs/development.md#robustness-vectorcraft-never-crashes)).
-- [ ] Clean-room: nothing copied from Adobe products or GPL/AGPL code ([AGENTS.md](https://github.com/mapachstudio/most-vector/blob/main/AGENTS.md)).
+      ([why and how](https://github.com/acbrn-studio/acbrn-vector/blob/main/docs/development.md#robustness-vectorcraft-never-crashes)).
+- [ ] Clean-room: nothing copied from Adobe products or GPL/AGPL code ([AGENTS.md](https://github.com/acbrn-studio/acbrn-vector/blob/main/AGENTS.md)).
 - [ ] Every new asset has a row in `ASSETS.md`.

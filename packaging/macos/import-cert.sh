@@ -18,10 +18,10 @@ if [[ -z "${APPLE_CERTIFICATE:-}" ]]; then
 fi
 
 TMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
-KEYCHAIN="$TMP/most-vector-signing.keychain-db"
+KEYCHAIN="$TMP/acbrn-vector-signing.keychain-db"
 # A fresh private directory, so a pre-made symlink in a shared $TMP cannot redirect the secret.
-CERT_DIR="$(mktemp -d "$TMP/most-vector-signing.XXXXXX")"
-CERT="$CERT_DIR/most-vector-signing.p12"
+CERT_DIR="$(mktemp -d "$TMP/acbrn-vector-signing.XXXXXX")"
+CERT="$CERT_DIR/acbrn-vector-signing.p12"
 KC_PASS="${KEYCHAIN_PASSWORD:-$(openssl rand -hex 24)}"
 
 trap 'rm -rf "$CERT_DIR"' EXIT

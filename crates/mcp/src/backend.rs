@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Where MCP tool calls end up: a control-channel method call.
 
 use std::io::{BufReader, Write};
@@ -18,7 +18,7 @@ pub trait Backend {
     fn describe(&self) -> String;
 }
 
-/// A running Most Vector app, reached through its loopback control port.
+/// A running A.CBRN! Vector app, reached through its loopback control port.
 pub struct Remote {
     addr: String,
     conn: Option<(BufReader<TcpStream>, TcpStream)>,
@@ -147,7 +147,7 @@ impl Backend for Remote {
     fn call(&mut self, method: &str, params: Value) -> Result<Value, String> {
         self.prepare_connection().map_err(|e| {
             self.conn = None;
-            format!("Most Vector app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr)
+            format!("A.CBRN! Vector app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr)
         })?;
         let id = self.next_id;
         self.next_id += 1;
@@ -160,14 +160,14 @@ impl Backend for Remote {
             })
             .map_err(|e| {
                 self.conn = None;
-                format!("Most Vector app at {}: `{method}` failed: {e}; operation may have completed; inspect state before retrying", self.addr)
+                format!("A.CBRN! Vector app at {}: `{method}` failed: {e}; operation may have completed; inspect state before retrying", self.addr)
             })?;
         if v.get("id").is_none() && v.get("ok").and_then(Value::as_bool) == Some(false) {
             // The app's refusals carry no id (too many connections, a line it would not read):
             // it ran nothing and closes the connection, so the next call starts a fresh one.
             self.conn = None;
             let why = v.get("error").and_then(Value::as_str).unwrap_or("unknown error");
-            return Err(format!("Most Vector app at {} refused `{method}`: {why}; nothing was run", self.addr));
+            return Err(format!("A.CBRN! Vector app at {} refused `{method}`: {why}; nothing was run", self.addr));
         }
         if v.get("id") != Some(&json!(id)) {
             // Not the answer to this call: the stream is desynchronised (or the endpoint faulty),
@@ -175,7 +175,7 @@ impl Backend for Remote {
             // still have completed, as with any reply that never arrived whole (#1728).
             self.conn = None;
             return Err(format!(
-                "Most Vector app at {}: reply id mismatch (expected {id}); connection dropped; operation may have completed; inspect state before retrying",
+                "A.CBRN! Vector app at {}: reply id mismatch (expected {id}); connection dropped; operation may have completed; inspect state before retrying",
                 self.addr
             ));
         }

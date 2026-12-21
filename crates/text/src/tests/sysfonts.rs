@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Installed system fonts: found by family name by every lookup, whatever ran before it (#130).
 
 use std::path::{Path, PathBuf};
@@ -764,7 +764,7 @@ fn font_files_are_told_by_their_extension() {
     }
 }
 
-/// Most Vector's own Fonts folder joins the scan once set, even before it exists; only the first
+/// A.CBRN! Vector's own Fonts folder joins the scan once set, even before it exists; only the first
 /// folder set counts.
 #[test]
 fn the_app_font_folder_is_read_by_the_scan() {

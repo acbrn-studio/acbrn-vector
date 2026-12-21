@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Opening a PDF whose pages share one large content stream, with an editing file naming a page
 //! hash, keeps a working set that doesn't grow with the page count. One test in its own process,
 //! so the allocator's peak is this test's.
@@ -65,7 +65,7 @@ fn pages_sharing_one_stream_are_hashed_without_keeping_a_copy_each() {
         "<< /Type /Catalog /Pages 2 0 R /Names << /EmbeddedFiles 3 0 R >> >>".to_string(),
         format!("<< /Type /Pages /Kids [{}] /Count {PAGES} >>", (0..PAGES).map(|i| format!("{} 0 R ", i + 7)).collect::<String>()),
         "<< /Names [(a) 4 0 R] >>".to_string(),
-        format!("<< /Type /Filespec /UF ({EDITING_FILE}) /Desc (Most Vector editing data; page hash 0000000000000000) /EF << /F 5 0 R >> >>"),
+        format!("<< /Type /Filespec /UF ({EDITING_FILE}) /Desc (A.CBRN! Vector editing data; page hash 0000000000000000) /EF << /F 5 0 R >> >>"),
         "<< /Length 5 >>\nstream\nhello\nendstream".to_string(),
         format!("<< /Length {STREAM} >>\nstream\n{}\nendstream", "q ".repeat(STREAM / 2)),
     ];

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! `action.batch`: play an action's commands on every file in a folder, or on every data set
 //! of the open document (the Actions panel menu's Batch…).
 //!
@@ -797,17 +797,17 @@ mod tests {
     #[test]
     fn batch_data_set_naming_choices_and_omitted_default() {
         for (i, (naming, want)) in [
-            (Some("fileNumber"), ["source001.mostvector", "source002.mostvector"]),
-            (Some("fileDataSetName"), ["source_Alpha.mostvector", "source_Beta.mostvector"]),
-            (Some("dataSetName"), ["Alpha.mostvector", "Beta.mostvector"]),
-            (None, ["source_Alpha.mostvector", "source_Beta.mostvector"]),
+            (Some("fileNumber"), ["source001.acbrnvector", "source002.acbrnvector"]),
+            (Some("fileDataSetName"), ["source_Alpha.acbrnvector", "source_Beta.acbrnvector"]),
+            (Some("dataSetName"), ["Alpha.acbrnvector", "Beta.acbrnvector"]),
+            (None, ["source_Alpha.acbrnvector", "source_Beta.acbrnvector"]),
         ]
         .into_iter()
         .enumerate()
         {
             let dest = tmp(&format!("choice-{i}"));
             let mut s = with_data_sets(&["Alpha", "Beta"]);
-            let saved = tmp(&format!("saved-{i}")).join("source.mostvector");
+            let saved = tmp(&format!("saved-{i}")).join("source.acbrnvector");
             s.execute("document.save", &json!({"path": saved.to_string_lossy()})).unwrap();
             let r = named_batch(&mut s, &dest, naming);
             assert_eq!(r["failed"], 0, "{r}");
@@ -839,10 +839,10 @@ mod tests {
         let dest = tmp("unsaved-number");
         let mut s = with_data_sets(&["Alpha"]);
         assert_eq!(named_batch(&mut s, &dest, Some("fileNumber"))["failed"], 0);
-        assert_eq!(file_names(&dest), ["Untitled001.mostvector"]);
+        assert_eq!(file_names(&dest), ["Untitled001.acbrnvector"]);
         let dest = tmp("unsaved-name");
         assert_eq!(named_batch(&mut s, &dest, Some("fileDataSetName"))["failed"], 0);
-        assert_eq!(file_names(&dest), ["Untitled_Alpha.mostvector"]);
+        assert_eq!(file_names(&dest), ["Untitled_Alpha.acbrnvector"]);
         let run = Run {
             label: "Test",
             steps: &[],
@@ -863,14 +863,14 @@ mod tests {
         let mut s = with_data_sets(&["a:b", "a-b"]);
         let r = named_batch(&mut s, &clear, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&clear), ["a-b-2.mostvector", "a-b.mostvector"]);
+        assert_eq!(file_names(&clear), ["a-b-2.acbrnvector", "a-b.acbrnvector"]);
         let dest = tmp("choice-collision");
-        std::fs::write(dest.join("a-b.mostvector"), b"keep").unwrap();
+        std::fs::write(dest.join("a-b.acbrnvector"), b"keep").unwrap();
         let mut s = with_data_sets(&["a:b", "a-b"]);
         let r = named_batch(&mut s, &dest, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(std::fs::read(dest.join("a-b.mostvector")).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["a-b-2.mostvector", "a-b-3.mostvector", "a-b.mostvector"]);
+        assert_eq!(std::fs::read(dest.join("a-b.acbrnvector")).unwrap(), b"keep");
+        assert_eq!(file_names(&dest), ["a-b-2.acbrnvector", "a-b-3.acbrnvector", "a-b.acbrnvector"]);
     }
 
     #[test]
@@ -879,7 +879,7 @@ mod tests {
         let mut s = with_data_sets(&["CON"]);
         let r = named_batch(&mut s, &dest, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["CON-.mostvector"]);
+        assert_eq!(file_names(&dest), ["CON-.acbrnvector"]);
     }
 
     #[test]
@@ -931,9 +931,9 @@ mod tests {
         let dest = tmp("choice-remembered-separate-dest");
         let mut s = Session::new();
         s.execute("file.new", &json!({"width": 20, "height": 20, "artboards": 2})).unwrap();
-        s.execute("document.save", &json!({"path": source.join("source.mostvector").to_string_lossy(), "separateArtboards": true})).unwrap();
-        assert!(source.join("source-Artboard-1.mostvector").exists());
-        let existing = dest.join("Alpha-Artboard-1.mostvector");
+        s.execute("document.save", &json!({"path": source.join("source.acbrnvector").to_string_lossy(), "separateArtboards": true})).unwrap();
+        assert!(source.join("source-Artboard-1.acbrnvector").exists());
+        let existing = dest.join("Alpha-Artboard-1.acbrnvector");
         std::fs::write(&existing, b"keep").unwrap();
         s.execute("dataset.new", &json!({"name": "Alpha"})).unwrap();
         let r = s
@@ -950,7 +950,7 @@ mod tests {
         assert_eq!(std::fs::read(existing).unwrap(), b"keep");
         assert_eq!(
             file_names(&dest),
-            ["Alpha-2-Artboard-1.mostvector", "Alpha-2-Artboard-2.mostvector", "Alpha-2.mostvector", "Alpha-Artboard-1.mostvector",]
+            ["Alpha-2-Artboard-1.acbrnvector", "Alpha-2-Artboard-2.acbrnvector", "Alpha-2.acbrnvector", "Alpha-Artboard-1.acbrnvector",]
         );
     }
 
@@ -963,14 +963,14 @@ mod tests {
         s.execute(
             "document.save",
             &json!({
-                "path": source.join("source.mostvector").to_string_lossy(),
+                "path": source.join("source.acbrnvector").to_string_lossy(),
                 "separateArtboards": true
             }),
         )
         .unwrap();
-        assert!(source.join("source-Artboard-1.mostvector").exists());
+        assert!(source.join("source-Artboard-1.acbrnvector").exists());
 
-        let existing = dest.join("Alpha-Artboard-1.mostvector");
+        let existing = dest.join("Alpha-Artboard-1.acbrnvector");
         std::fs::write(&existing, b"keep").unwrap();
         s.execute("dataset.new", &json!({"name": "Alpha"})).unwrap();
         let r = s
@@ -985,7 +985,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(existing).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.mostvector", "Alpha-2.mostvector", "Alpha-Artboard-1.mostvector"]);
+        assert_eq!(file_names(&dest), ["Alpha-2-Artboard-1.acbrnvector", "Alpha-2.acbrnvector", "Alpha-Artboard-1.acbrnvector"]);
     }
 
     #[test]
@@ -1031,7 +1031,7 @@ mod tests {
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(std::fs::read(unrelated).unwrap(), b"keep");
-        assert_eq!(file_names(&dest), ["Alpha-Artboard-1.mostvector", "Alpha-Artboard-2.mostvector", "Alpha-photo.png", "Alpha.mostvector"]);
+        assert_eq!(file_names(&dest), ["Alpha-Artboard-1.acbrnvector", "Alpha-Artboard-2.acbrnvector", "Alpha-photo.png", "Alpha.acbrnvector"]);
     }
 
     #[test]
@@ -1052,8 +1052,8 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert!(dest.join("Alpha-Artboard-1.mostvector").exists());
-        assert!(dest.join("Alpha-Artboard-1-2.mostvector").exists());
+        assert!(dest.join("Alpha-Artboard-1.acbrnvector").exists());
+        assert!(dest.join("Alpha-Artboard-1-2.acbrnvector").exists());
     }
 
     #[test]
@@ -1152,7 +1152,7 @@ mod tests {
         let mut s = with_data_sets(&[".", ".."]);
         let r = named_batch(&mut s, &output, Some("dataSetName"));
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&output), ["Untitled001.mostvector", "Untitled002.mostvector"]);
+        assert_eq!(file_names(&output), ["Untitled001.acbrnvector", "Untitled002.acbrnvector"]);
     }
 
     #[test]
@@ -1209,7 +1209,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_..-y.mostvector", "Untitled_a", "Untitled_a-..-..-x.mostvector"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_..-y.acbrnvector", "Untitled_a", "Untitled_a-..-..-x.acbrnvector"], "{r}");
         assert_eq!(file_names(&root), ["out"], "nothing is written outside the destination folder");
     }
 
@@ -1231,7 +1231,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_a-b.mostvector", "Untitled_c-d.mostvector", "Untitled_e-f.mostvector"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_a-b.acbrnvector", "Untitled_c-d.acbrnvector", "Untitled_e-f.acbrnvector"], "{r}");
         // Override Export points each data set's export at the destination folder under the same name.
         let r = s
             .execute(
@@ -1269,7 +1269,7 @@ mod tests {
         assert_eq!(r["failed"], 0, "{r}");
         assert_eq!(
             file_names(&dest),
-            ["Untitled_a-b.mostvector", "Untitled_c-d-e-.mostvector", "Untitled_f-g-h.mostvector", "Untitled_i-j.mostvector"],
+            ["Untitled_a-b.acbrnvector", "Untitled_c-d-e-.acbrnvector", "Untitled_f-g-h.acbrnvector", "Untitled_i-j.acbrnvector"],
             "{r}"
         );
     }
@@ -1290,7 +1290,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(r["failed"], 0, "{r}");
-        assert_eq!(file_names(&dest), ["Untitled_A-B-3.mostvector", "Untitled_a-b-2.mostvector", "Untitled_a-b.mostvector"], "{r}");
+        assert_eq!(file_names(&dest), ["Untitled_A-B-3.acbrnvector", "Untitled_a-b-2.acbrnvector", "Untitled_a-b.acbrnvector"], "{r}");
     }
 
     #[test]

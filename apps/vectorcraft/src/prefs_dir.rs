@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Where Most Vector keeps its settings, `ui.json`, and next to it folders of the user's own
-//! (Swatches, Graphic Styles, Fonts, Data Recovery, logs). The desktop app and `most-vector-cli`
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! Where A.CBRN! Vector keeps its settings, `ui.json`, and next to it folders of the user's own
+//! (Swatches, Graphic Styles, Fonts, Data Recovery, logs). The desktop app and `acbrn-vector-cli`
 //! (which shares this file) read the same Fonts folder.
 
 use std::path::PathBuf;
@@ -16,22 +16,22 @@ pub fn prefs_path_for(name: &str, lower: &str) -> Option<PathBuf> {
     profile::prefs_path(legacy)
 }
 
-/// Have the font scans read Most Vector's own Fonts folder, next to the settings, which
+/// Have the font scans read A.CBRN! Vector's own Fonts folder, next to the settings, which
 /// `text.addFontFiles` copies font files into. The folder is set whether or not
-/// `MOST_VECTOR_NO_PREFS` is set, as the Swatches and Graphic Styles folders are.
+/// `ACBRN_VECTOR_NO_PREFS` is set, as the Swatches and Graphic Styles folders are.
 pub fn install_fonts() {
-    if let Some(dir) = prefs_path_for("Most Vector", "vectorcraft").and_then(|p| Some(p.parent()?.join("Fonts"))) {
+    if let Some(dir) = prefs_path_for("A.CBRN! Vector", "vectorcraft").and_then(|p| Some(p.parent()?.join("Fonts"))) {
         vectorcraft_text::set_app_font_dir(dir);
     }
 }
 
 /// The folder `name` next to the settings, for what the user keeps: none in a run without
-/// preferences (`MOST_VECTOR_NO_PREFS`), which keeps nothing.
+/// preferences (`ACBRN_VECTOR_NO_PREFS`), which keeps nothing.
 fn store_dir(name: &str) -> Option<PathBuf> {
-    if std::env::var_os("MOST_VECTOR_NO_PREFS").is_some() {
+    if std::env::var_os("ACBRN_VECTOR_NO_PREFS").is_some() {
         return None;
     }
-    Some(prefs_path_for("Most Vector", "vectorcraft")?.parent()?.join(name))
+    Some(prefs_path_for("A.CBRN! Vector", "vectorcraft")?.parent()?.join(name))
 }
 
 /// Register the ICC profiles `color.loadProfile` kept in the `Color Profiles` folder (#2174), and
@@ -65,7 +65,7 @@ mod tests {
     #[test]
     fn the_font_scans_read_the_fonts_folder_next_to_the_settings() {
         install_fonts();
-        let fonts = prefs_path_for("Most Vector", "vectorcraft").and_then(|p| Some(p.parent()?.join("Fonts")));
+        let fonts = prefs_path_for("A.CBRN! Vector", "vectorcraft").and_then(|p| Some(p.parent()?.join("Fonts")));
         assert!(fonts.is_some(), "a home folder to keep the settings in");
         assert_eq!(vectorcraft_text::app_font_dir().map(std::path::Path::to_path_buf), fonts);
         assert!(vectorcraft_text::system_font_dirs().contains(&fonts.unwrap_or_default()));

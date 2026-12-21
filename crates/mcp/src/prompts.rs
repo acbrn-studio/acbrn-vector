@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! MCP prompts (`prompts/list`, `prompts/get`) and `completion/complete`.
 //!
-//! A prompt is a reusable Most Vector workflow: `prompts/get` hands the model one templated user
+//! A prompt is a reusable A.CBRN! Vector workflow: `prompts/get` hands the model one templated user
 //! message, so a client can offer "make a poster" the way it offers a slash command. Every prompt's
 //! arguments double as completion sources, and the resource templates in [`crate::resources`] share
 //! the same [`Live`] catalogues, so `completion/complete` can suggest real command ids, effect ids,
@@ -157,7 +157,7 @@ pub static PROMPTS: &[PromptDef] = &[
             },
         ],
         text: "\
-Design a poster in Most Vector.
+Design a poster in A.CBRN! Vector.
 
 Brief: {brief}
 Palette: {palette}
@@ -209,7 +209,7 @@ rasterise unless the brief asks for it.",
             },
         ],
         text: "\
-Draw a set of {count} icons of {subject} in Most Vector, {detail}.
+Draw a set of {count} icons of {subject} in A.CBRN! Vector, {detail}.
 
 Coordinates are points in document space (y down, origin at the first artboard's
 top-left).
@@ -252,7 +252,7 @@ Return the ids of the icons in a grid, and leave them as separate objects on one
             },
         ],
         text: "\
-Recolour the current selection in Most Vector with {palette}, using the `{method}` recolour method.
+Recolour the current selection in A.CBRN! Vector with {palette}, using the `{method}` recolour method.
 
 Method:
 1. inspect_document to see what is selected and what colours it actually uses.
@@ -290,7 +290,7 @@ One undo step covers the whole change; gradients and linked swatches stay linked
             },
         ],
         text: "\
-Trace the image at {path} in Most Vector with the \"{preset}\" preset, then style the result
+Trace the image at {path} in A.CBRN! Vector with the \"{preset}\" preset, then style the result
 with the {effect} effect.
 
 Method:
@@ -351,7 +351,7 @@ The trace is real geometry: every traced shape stays selectable and editable.",
             },
         ],
         text: "\
-Export the document in Most Vector to {formats}, into {directory}, at {scale} pixels per
+Export the document in A.CBRN! Vector to {formats}, into {directory}, at {scale} pixels per
 point for the raster formats.
 
 Method:

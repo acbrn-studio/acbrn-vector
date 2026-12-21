@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-# Build and package Most Vector for FreeBSD:
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Build and package A.CBRN! Vector for FreeBSD:
 #
-#   $DIST/most-vector-<version>-freebsd-<arch>.tar.gz   a /usr/local-style tree:
-#       most-vector-<version>-freebsd-<arch>/{bin, share/applications, share/icons, share/mime,
-#       share/metainfo, share/doc/most-vector}
+#   $DIST/acbrn-vector-<version>-freebsd-<arch>.tar.gz   a /usr/local-style tree:
+#       acbrn-vector-<version>-freebsd-<arch>/{bin, share/applications, share/icons, share/mime,
+#       share/metainfo, share/doc/acbrn-vector}
 #
 # Install by copying the tree's contents into /usr/local, e.g.
-#   tar -xzf most-vector-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local
+#   tar -xzf acbrn-vector-*-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local
 #
 # Usage: packaging/freebsd/package.sh [--skip-build]
 #
@@ -17,7 +17,7 @@ set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"
 LINUX="$ROOT/packaging/linux"
-APP_ID=com.grupomostmexico.mostvector
+APP_ID=com.acbrn.vector
 
 SKIP_BUILD=0
 while [[ $# -gt 0 ]]; do
@@ -44,9 +44,9 @@ if [[ -n "${CARGO_BUILD_TARGET:-}" ]]; then
   esac
   BIN="$CARGO_TARGET_DIR/$CARGO_BUILD_TARGET/release"
 fi
-BASENAME="most-vector-$VERSION-freebsd-$ARCH"
+BASENAME="acbrn-vector-$VERSION-freebsd-$ARCH"
 
-echo "==> Most Vector $VERSION for FreeBSD $ARCH"
+echo "==> A.CBRN! Vector $VERSION for FreeBSD $ARCH"
 
 if [[ "$SKIP_BUILD" = 0 ]]; then
   (cd "$ROOT" && cargo build --release --locked -p vectorcraft -p vectorcraft-cli ${CARGO_BUILD_TARGET:+--target "$CARGO_BUILD_TARGET"})
@@ -57,18 +57,18 @@ rm -rf "$WORK"
 
 # ---- stage a /usr/local-style tree ---------------------------------------------------------------
 mkdir -p "$STAGE/bin" "$STAGE/share/applications" "$STAGE/share/mime/packages" "$STAGE/share/metainfo" \
-  "$STAGE/share/icons" "$STAGE/share/doc/most-vector"
-install -m 755 "$BIN/most-vector" "$BIN/most-vector-cli" "$STAGE/bin/"
-strip "$STAGE/bin/most-vector" "$STAGE/bin/most-vector-cli" 2>/dev/null || true
+  "$STAGE/share/icons" "$STAGE/share/doc/acbrn-vector"
+install -m 755 "$BIN/acbrn-vector" "$BIN/acbrn-vector-cli" "$STAGE/bin/"
+strip "$STAGE/bin/acbrn-vector" "$STAGE/bin/acbrn-vector-cli" 2>/dev/null || true
 # The desktop entry, MIME type and metainfo are the freedesktop files the Linux packages use.
 install -m 644 "$LINUX/$APP_ID.desktop" "$STAGE/share/applications/$APP_ID.desktop"
 install -m 644 "$LINUX/$APP_ID.mime.xml" "$STAGE/share/mime/packages/$APP_ID.xml"
-sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$MOST_VECTOR_BUILD_DATE/g" \
+sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$ACBRN_VECTOR_BUILD_DATE/g" \
   "$LINUX/$APP_ID.metainfo.xml.in" >"$STAGE/share/metainfo/$APP_ID.metainfo.xml"
 cp -R "$ROOT/assets/app-icon/hicolor" "$STAGE/share/icons/"
-copy_docs "$STAGE/share/doc/most-vector"
+copy_docs "$STAGE/share/doc/acbrn-vector"
 for f in NOTICE ASSETS.md; do
-  if [[ -f "$ROOT/$f" ]]; then cp "$ROOT/$f" "$STAGE/share/doc/most-vector/"; fi
+  if [[ -f "$ROOT/$f" ]]; then cp "$ROOT/$f" "$STAGE/share/doc/acbrn-vector/"; fi
 done
 
 # ---- .tar.gz -------------------------------------------------------------------------------------
@@ -76,6 +76,6 @@ tar -C "$WORK" -czf "$DIST/$BASENAME.tar.gz" "$BASENAME"
 echo "wrote $DIST/$BASENAME.tar.gz"
 
 # A cross-built binary can't run on this host.
-if [[ "$ARCH" = "$HOST_ARCH" ]]; then "$STAGE/bin/most-vector-cli" --version; fi
+if [[ "$ARCH" = "$HOST_ARCH" ]]; then "$STAGE/bin/acbrn-vector-cli" --version; fi
 echo "==> done"
 ls -lh "$DIST"

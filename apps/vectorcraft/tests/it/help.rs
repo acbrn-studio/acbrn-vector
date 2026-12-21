@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! `vectorcraft --help` prints the usage and exits before the app starts (#2110): run from a
 //! terminal, SSH or an agent's shell it used to open the window (or hang without a display).
 
@@ -7,7 +7,7 @@ use std::process::{Command, Output, Stdio};
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-const BIN: &str = env!("CARGO_BIN_EXE_most-vector");
+const BIN: &str = env!("CARGO_BIN_EXE_acbrn-vector");
 
 /// Runs the desktop binary without a display and with a control port it cannot parse, so a
 /// regression exits with that error instead of opening a window.
@@ -17,8 +17,8 @@ fn run(args: &[&str], env: &[(&str, &str)]) -> Output {
         .env_remove("DISPLAY")
         .env_remove("WAYLAND_DISPLAY")
         .env_remove("WAYLAND_SOCKET")
-        .env("MOST_VECTOR_CONTROL_PORT", "not-a-port")
-        .env("MOST_VECTOR_NO_PREFS", "1")
+        .env("ACBRN_VECTOR_CONTROL_PORT", "not-a-port")
+        .env("ACBRN_VECTOR_NO_PREFS", "1")
         .envs(env.iter().copied())
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -54,7 +54,7 @@ fn prints_usage(args: &[&str], env: &[(&str, &str)]) {
     let stdout = String::from_utf8(out.stdout).unwrap();
     assert!(out.status.success(), "{args:?}: {}", String::from_utf8_lossy(&out.stderr));
     assert!(out.stderr.is_empty(), "{args:?}: {}", String::from_utf8_lossy(&out.stderr));
-    assert!(stdout.starts_with("Usage: most-vector "), "{args:?}: {stdout}");
+    assert!(stdout.starts_with("Usage: acbrn-vector "), "{args:?}: {stdout}");
     for flag in ["--control", "--automation-read-root", "--automation-write-root", "--in-window-menus", "--version", "--help"] {
         assert!(stdout.contains(flag), "{args:?}: usage doesn't mention {flag}: {stdout}");
     }
@@ -73,5 +73,5 @@ fn help_prints_usage_and_exits_before_startup() {
 
 #[test]
 fn help_wins_over_a_bad_control_port_variable() {
-    prints_usage(&["--help"], &[("MOST_VECTOR_CONTROL_PORT", "abc")]);
+    prints_usage(&["--help"], &[("ACBRN_VECTOR_CONTROL_PORT", "abc")]);
 }

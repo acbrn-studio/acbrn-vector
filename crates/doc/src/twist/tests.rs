@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use std::sync::Arc;
 
 use serde_json::{Value, json};
@@ -177,10 +177,10 @@ fn a_version_1_style_library_has_its_twist_angles_negated() {
 
 #[test]
 fn releases_from_0_21_turned_twist_clockwise() {
-    for g in ["Most Vector 0.21.0", "Most Vector 0.21.4", "Most Vector 0.22.0-dev", "Most Vector 1.0.0"] {
+    for g in ["A.CBRN! Vector 0.21.0", "A.CBRN! Vector 0.21.4", "A.CBRN! Vector 0.22.0-dev", "A.CBRN! Vector 1.0.0"] {
         assert!(written_clockwise(Some(g)), "{g}");
     }
-    for g in ["Most Vector 0.20.0", "Most Vector 0.9.12", "DrawCraft 0.1.0", "Most Vector", "Most Vector x.y", "vectorcraft 0.21.0"] {
+    for g in ["A.CBRN! Vector 0.20.0", "A.CBRN! Vector 0.9.12", "DrawCraft 0.1.0", "A.CBRN! Vector", "A.CBRN! Vector x.y", "vectorcraft 0.21.0"] {
         assert!(!written_clockwise(Some(g)), "{g}");
     }
     assert!(!written_clockwise(None));

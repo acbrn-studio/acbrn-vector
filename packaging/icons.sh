@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-# Regenerate every app icon from assets/app-icon/most-vector.svg (the canonical artwork).
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Regenerate every app icon from assets/app-icon/acbrn-vector.svg (the canonical artwork).
 #
 # Needs: resvg (brew install resvg / cargo install resvg). On macOS, iconutil also writes the
 # .icns. The outputs are committed, so building and packaging never need these tools.
@@ -9,8 +9,8 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIR="$ROOT/assets/app-icon"
-SVG="$DIR/most-vector.svg"
-ID="com.grupomostmexico.mostvector"
+SVG="$DIR/acbrn-vector.svg"
+ID="com.acbrn.vector"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -24,9 +24,9 @@ grep -q 'viewBox="-62.136' "$MAC" || { echo "error: $SVG has no 512 viewBox" >&2
 
 render() { resvg -w "$2" -h "$2" "$1" "$3" </dev/null; }
 
-render "$SVG" 1024 "$DIR/most-vector-1024.png"
+render "$SVG" 1024 "$DIR/acbrn-vector-1024.png"
 # Runtime window/Dock icon on macOS (embedded by apps/vectorcraft/src/main.rs).
-render "$MAC" 512 "$DIR/most-vector-macos-512.png"
+render "$MAC" 512 "$DIR/acbrn-vector-macos-512.png"
 
 # Linux hicolor theme (the 256 one is also the runtime icon on Windows and Linux).
 for s in 16 24 32 48 64 128 256 512; do
@@ -34,7 +34,7 @@ for s in 16 24 32 48 64 128 256 512; do
   render "$SVG" "$s" "$DIR/hicolor/${s}x${s}/apps/$ID.png"
 done
 mkdir -p "$DIR/hicolor/scalable/apps"
-cp "$DIR/most-vector-small.svg" "$DIR/hicolor/scalable/apps/$ID.svg"
+cp "$DIR/acbrn-vector-small.svg" "$DIR/hicolor/scalable/apps/$ID.svg"
 
 # Windows .ico.
 ICO_PNGS=()
@@ -42,18 +42,18 @@ for s in 16 20 24 32 40 48 64 128 256; do
   render "$SVG" "$s" "$TMP/ico-$s.png"
   ICO_PNGS+=("$TMP/ico-$s.png")
 done
-(cd "$ROOT" && cargo run -q -p xtask -- ico "$DIR/most-vector.ico" "${ICO_PNGS[@]}")
+(cd "$ROOT" && cargo run -q -p xtask -- ico "$DIR/acbrn-vector.ico" "${ICO_PNGS[@]}")
 
 # macOS .icns.
 if command -v iconutil >/dev/null; then
-  SET="$TMP/most-vector.iconset"
+  SET="$TMP/acbrn-vector.iconset"
   mkdir -p "$SET"
   for s in 16 32 128 256 512; do
     render "$MAC" "$s" "$SET/icon_${s}x${s}.png"
     render "$MAC" $((s * 2)) "$SET/icon_${s}x${s}@2x.png"
   done
-  iconutil -c icns -o "$DIR/most-vector.icns" "$SET"
+  iconutil -c icns -o "$DIR/acbrn-vector.icns" "$SET"
 else
-  echo "warning: iconutil not found (macOS only); most-vector.icns not regenerated" >&2
+  echo "warning: iconutil not found (macOS only); acbrn-vector.icns not regenerated" >&2
 fi
 echo "icons written to $DIR"

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Icon lookup and drawing (SVGs rasterized by egui_extras, tinted with theme colours).
 
 use std::sync::OnceLock;
@@ -182,7 +182,7 @@ mod tests {
     }
 
     /// Appearance (effects) and Pathfinder both lived in the icon column; they used the same
-    /// overlapping-squares motif (mapachstudio/most-vector#2681).
+    /// overlapping-squares motif (acbrn-studio/acbrn-vector#2681).
     #[test]
     fn appearance_panel_icon_is_not_the_pathfinder_icon() {
         let appearance = String::from_utf8_lossy(include_bytes!("../../../assets/icons/dc-appearance.svg"));
@@ -216,7 +216,7 @@ mod tests {
         assert_ne!(add, delete, "plus and minus differ");
     }
 
-    /// The seven type tools each have an icon of their own, drawn for Most Vector (the vertical
+    /// The seven type tools each have an icon of their own, drawn for A.CBRN! Vector (the vertical
     /// Area and Path tools used to borrow the horizontal ones' icons).
     #[test]
     fn every_type_tool_has_its_own_icon_with_the_same_t() {
@@ -225,7 +225,7 @@ mod tests {
         let unique: std::collections::BTreeSet<_> = names.iter().collect();
         assert_eq!(unique.len(), tools.len(), "{names:?}");
         for name in &names {
-            assert!(name.starts_with("dc-"), "{name} is drawn for Most Vector");
+            assert!(name.starts_with("dc-"), "{name} is drawn for A.CBRN! Vector");
             assert!(exists(name), "{name}");
         }
     }

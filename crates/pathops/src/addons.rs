@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Geometry for Most Vector's built-in add-ons, one module per add-on, with the kernels they share.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! Geometry for A.CBRN! Vector's built-in add-ons, one module per add-on, with the kernels they share.
 //!
 //! - [`keep_shape`]: remove anchors while refitting their neighbours' handles, so the outline keeps
 //!   its shape within a tolerance (shared by every add-on that takes anchors away).
