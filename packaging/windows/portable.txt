@@ -1,15 +1,15 @@
-Most Vector portable mode
+A.CBRN! Vector portable mode
 
-While this file sits next to most-vector.exe, Most Vector keeps its preferences, swatch and
-graphic style libraries, added fonts, crash-recovery files and logs in the Most VectorData folder
-beside it, and writes nothing to %APPDATA%. Copy the whole folder to move Most Vector with its
-settings. The first time Most VectorData is created, any settings already in
-%APPDATA%\Most Vector are copied into it; the originals are left where they were.
+While this file sits next to acbrn-vector.exe, A.CBRN! Vector keeps its preferences, swatch and
+graphic style libraries, added fonts, crash-recovery files and logs in the A.CBRN! VectorData folder
+beside it, and writes nothing to %APPDATA%. Copy the whole folder to move A.CBRN! Vector with its
+settings. The first time A.CBRN! VectorData is created, any settings already in
+%APPDATA%\A.CBRN! Vector are copied into it; the originals are left where they were.
 
 Keep this folder somewhere only you can write to: whoever can write here decides your settings,
-including the plug-ins and fonts folders Most Vector loads from, and the Data Recovery copies of
+including the plug-ins and fonts folders A.CBRN! Vector loads from, and the Data Recovery copies of
 your unsaved documents are kept here too.
 
-Delete this file to use the normal per-user settings folder (%APPDATA%\Most Vector) instead.
-If Most VectorData can't be written (for example on a read-only drive), Most Vector logs a
-warning and uses %APPDATA%\Most Vector instead.
+Delete this file to use the normal per-user settings folder (%APPDATA%\A.CBRN! Vector) instead.
+If A.CBRN! VectorData can't be written (for example on a read-only drive), A.CBRN! Vector logs a
+warning and uses %APPDATA%\A.CBRN! Vector instead.

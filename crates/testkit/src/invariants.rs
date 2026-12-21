@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Structural invariants for documents and sessions, and round-trip checks.
 
 use std::collections::HashSet;
@@ -93,7 +93,7 @@ pub fn check_session(s: &Session) -> Result<(), String> {
     Ok(())
 }
 
-/// `.mostvector` save → load → the JSON of the document and of what loaded, without `images`: a
+/// `.acbrnvector` save → load → the JSON of the document and of what loaded, without `images`: a
 /// save keeps only the images in use, which must come back byte for byte.
 fn native_roundtrip(doc: &Document) -> Result<(Value, Value), String> {
     let bytes = vectorcraft_format::save(doc, false);
@@ -127,7 +127,7 @@ fn native_roundtrip(doc: &Document) -> Result<(Value, Value), String> {
     Ok((strip(doc_json(doc)), strip(doc_json(&back))))
 }
 
-/// `.mostvector` save → load must reproduce the document (numbers compared to 1e-12 relative —
+/// `.acbrnvector` save → load must reproduce the document (numbers compared to 1e-12 relative —
 /// see [`check_native_roundtrip_exact`] for the bit-exact version).
 pub fn check_native_roundtrip(doc: &Document) -> Result<(), String> {
     let (a, b) = native_roundtrip(doc)?;
@@ -137,7 +137,7 @@ pub fn check_native_roundtrip(doc: &Document) -> Result<(), String> {
     Ok(())
 }
 
-/// Bit-exact `.mostvector` round trip (every f64 must survive).
+/// Bit-exact `.acbrnvector` round trip (every f64 must survive).
 pub fn check_native_roundtrip_exact(doc: &Document) -> Result<(), String> {
     let (a, b) = native_roundtrip(doc)?;
     if a != b {

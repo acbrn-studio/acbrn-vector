@@ -1,16 +1,16 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::window;
 #[cfg(target_os = "linux")]
 use super::xwayland;
 
 /// The window, Dock, taskbar and app-switcher icon (`assets/app-icon/`, see its README). macOS gets
 /// the version with Apple's transparent margin; elsewhere the full-bleed tile. The app ID matches
-/// `packaging/linux/com.grupomostmexico.mostvector.desktop` so Wayland docks find the launcher icon.
+/// `packaging/linux/com.acbrn.vector.desktop` so Wayland docks find the launcher icon.
 fn app_icon() -> egui::IconData {
     #[cfg(target_os = "macos")]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/most-vector-macos-512.png");
+    let png: &[u8] = include_bytes!("../../../assets/app-icon/acbrn-vector-macos-512.png");
     #[cfg(not(target_os = "macos"))]
-    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.grupomostmexico.mostvector.png");
+    let png: &[u8] = include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/com.acbrn.vector.png");
     eframe::icon_data::from_png_bytes(png).unwrap_or_default()
 }
 
@@ -35,7 +35,7 @@ pub(crate) fn adapter_summary(info: &eframe::wgpu::AdapterInfo) -> String {
 /// Windows and Linux: no OS title bar; the app bar is the title bar (`vectorcraft_ui_egui::titlebar`).
 /// macOS keeps its traffic lights over the integrated title strip.
 ///
-/// Used on macOS and Windows (where Most Vector keeps today's frame regardless of the
+/// Used on macOS and Windows (where A.CBRN! Vector keeps today's frame regardless of the
 /// `craft-window` probe) and by the tests; Linux and the BSDs take the decision from the probe.
 #[cfg_attr(not(any(target_os = "macos", target_os = "windows")), allow(dead_code))]
 pub(crate) const CUSTOM_TITLEBAR: bool = !cfg!(target_os = "macos");
@@ -54,14 +54,14 @@ pub(crate) fn opted_into_system_title_bar(saved: Option<&vectorcraft_ui_egui::Ui
 /// ([`craft_window::Frame::Desktop`]) on macOS, Windows, X11 and any Wayland compositor with
 /// server-side decorations (KDE, Sway, Hyprland, COSMIC); the app draws it
 /// ([`craft_window::Frame::App`]) only where the compositor leaves it to the app (GNOME's Mutter),
-/// or when `MOST_VECTOR_TITLEBAR` overrides the probe. Most Vector draws its own title bar exactly
+/// or when `ACBRN_VECTOR_TITLEBAR` overrides the probe. A.CBRN! Vector draws its own title bar exactly
 /// when `craft-window` says the app owns the frame **and** the user has not opted into the system
 /// title bar; the preference always forces the native frame back on.
 ///
 /// macOS and Windows keep today's behavior and are decided by [`CUSTOM_TITLEBAR`] rather than the
 /// probe: `craft-window` returns `Frame::Desktop` for both (the OS always draws a frame), but
-/// Most Vector insets its content under the macOS traffic lights and draws its own caption buttons
-/// on Windows — an overdraw on an OS-decorated window that is Most Vector's choice, not
+/// A.CBRN! Vector insets its content under the macOS traffic lights and draws its own caption buttons
+/// on Windows — an overdraw on an OS-decorated window that is A.CBRN! Vector's choice, not
 /// `craft-window`'s. Only Linux and the BSDs take the decision from the probe.
 #[cfg(not(any(target_os = "macos", target_os = "windows")))]
 pub(crate) fn custom_titlebar_from(frame: &craft_window::Frame, opted_into_system: bool) -> bool {
@@ -77,20 +77,20 @@ pub(crate) fn custom_titlebar_from(_frame: &craft_window::Frame, opted_into_syst
 }
 
 /// Whether this start draws its own title bar. Probes the shared `craft-window` crate once (its
-/// override variable is `MOST_VECTOR_TITLEBAR`) and combines its decision with the saved System
+/// override variable is `ACBRN_VECTOR_TITLEBAR`) and combines its decision with the saved System
 /// Title Bar preference. Call once at startup, before [`native_options`].
 ///
 /// On Linux, Preferences › Performance › Linux Display Server › X11 opens the window through
 /// XWayland (below). A GNOME/Wayland probe would say `Frame::App` there, but the window really runs
 /// on X11, whose window manager draws the frame — so when XWayland is being forced, keep the native
-/// frame, the same as a real X11 session. An explicit `MOST_VECTOR_TITLEBAR` override still wins.
+/// frame, the same as a real X11 session. An explicit `ACBRN_VECTOR_TITLEBAR` override still wins.
 pub(crate) fn custom_titlebar(saved: Option<&vectorcraft_ui_egui::UiState>) -> bool {
     let choice = craft_window::Choice::probe(craft_window::Prefix::new("VECTORCRAFT"));
     let opted_into_system = opted_into_system_title_bar(saved);
     #[cfg(target_os = "linux")]
     {
         let pref = saved.and_then(|ui| ui.engine_prefs.get("linuxDisplayServer")).and_then(serde_json::Value::as_str);
-        // `overridden() == None` means the probe decided (no MOST_VECTOR_TITLEBAR). When the window
+        // `overridden() == None` means the probe decided (no ACBRN_VECTOR_TITLEBAR). When the window
         // will actually open on X11 (XWayland) — the user asked for it *and* the X11 libraries are
         // present, the same two conditions the launch path checks below — that run is effectively
         // X11, so keep the native frame. If the libraries are missing, startup stays on Wayland, so
@@ -106,7 +106,7 @@ pub(crate) fn custom_titlebar(saved: Option<&vectorcraft_ui_egui::UiState>) -> b
 pub(crate) fn native_options(custom_titlebar: bool) -> eframe::NativeOptions {
     eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("Most Vector")
+            .with_title("A.CBRN! Vector")
             .with_inner_size(window::DEFAULT_SIZE)
             .with_min_inner_size(window::MIN_SIZE)
             .with_drag_and_drop(true)
@@ -115,7 +115,7 @@ pub(crate) fn native_options(custom_titlebar: bool) -> eframe::NativeOptions {
             .with_titlebar_shown(false)
             .with_title_shown(false)
             .with_icon(app_icon())
-            .with_app_id("com.grupomostmexico.mostvector"),
+            .with_app_id("com.acbrn.vector"),
         ..Default::default()
     }
 }

@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Placed documents: a Most Vector document placed linked (`file.place`'s default for one read
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! Placed documents: a A.CBRN! Vector document placed linked (`file.place`'s default for one read
 //! from a file), drawn and output as vectors, saved with its preview, checked, updated and
 //! relinked when the file changes, and turned into an editable copy (Break Link, Expand). A PDF
 //! or `.ai` page places the same way.
@@ -12,7 +12,7 @@ use vectorcraft_geom::{Rect, shapes};
 use crate::tests_links::{BLUE, Folder, RED, centre_colour, near, open, save, session, write};
 use crate::*;
 
-/// A Most Vector document at `path`: one `w`×`h` artboard filled with `rgb` (and `extra` more
+/// A A.CBRN! Vector document at `path`: one `w`×`h` artboard filled with `rgb` (and `extra` more
 /// rectangles, which change the file's size).
 fn source(path: &str, w: f64, h: f64, rgb: [u8; 3], extra: usize) {
     let mut d = Document::new(w, h);
@@ -77,7 +77,7 @@ fn decode(v: &Value) -> Vec<u8> {
 
 /// Images and paths in `bytes`, a PDF, read back.
 fn pdf_contents(bytes: &[u8]) -> (usize, usize) {
-    // The page as drawn (not the Most Vector document the PDF carries).
+    // The page as drawn (not the A.CBRN! Vector document the PDF carries).
     let (doc, _) = crate::cmd::fileio::page_document(bytes, 0, &Default::default()).unwrap();
     let (mut images, mut paths) = (0, 0);
     doc.walk(|n| match n.kind {
@@ -88,7 +88,7 @@ fn pdf_contents(bytes: &[u8]) -> (usize, usize) {
     (images, paths)
 }
 
-/// The JSON of a `.mostvector` file (the data after it left out).
+/// The JSON of a `.acbrnvector` file (the data after it left out).
 fn file_json(bytes: &[u8]) -> Value {
     let end = bytes.windows(vectorcraft_format::BLOB_MAGIC.len()).position(|w| w == vectorcraft_format::BLOB_MAGIC).unwrap_or(bytes.len());
     serde_json::from_slice(&bytes[..end]).unwrap()
@@ -97,7 +97,7 @@ fn file_json(bytes: &[u8]) -> Value {
 #[test]
 fn a_document_places_linked_by_default_at_its_artboard_size() {
     let dir = Folder::new("placed-basic");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -106,7 +106,7 @@ fn a_document_places_linked_by_default_at_its_artboard_size() {
     assert_eq!(bounds(&s, id), Rect::new(150.0, 125.0, 250.0, 175.0));
     assert_eq!((p.link.path.as_str(), p.link.page), (src.as_str(), Some(1)));
     let n = s.doc().unwrap().doc.node(id).unwrap();
-    assert_eq!((n.name.as_deref(), n.kind_label()), (Some("logo.mostvector"), "Placed Document"));
+    assert_eq!((n.name.as_deref(), n.kind_label()), (Some("logo.acbrnvector"), "Placed Document"));
     assert!(near(centre_colour(&s.doc().unwrap().doc), RED));
     // It moves and scales like any object.
     s.execute("object.move", &json!({"dx": 10, "dy": 0})).unwrap();
@@ -116,7 +116,7 @@ fn a_document_places_linked_by_default_at_its_artboard_size() {
     let layer = d.layers[0].id;
     let id2 = d.alloc_id();
     d.insert(Some(layer), 0, Node::path(id2, shapes::rectangle(Rect::new(10.0, 10.0, 40.0, 30.0)), look(RED))).unwrap();
-    let small = dir.file("small.mostvector");
+    let small = dir.file("small.acbrnvector");
     write(&small, &vectorcraft_format::save_file(&d));
     let r = s.execute("file.place", &json!({"path": small, "crop": "bounding", "at": [200, 150]})).unwrap();
     let p = placed(&s, NodeId(r["ids"][0].as_u64().unwrap()));
@@ -126,11 +126,11 @@ fn a_document_places_linked_by_default_at_its_artboard_size() {
 #[test]
 fn without_link_or_a_file_a_document_places_as_an_editable_copy() {
     let dir = Folder::new("placed-copy");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let data = vectorcraft_format::base64_encode(&std::fs::read(&src).unwrap());
-    for p in [json!({"path": src, "link": false}), json!({"name": "logo.mostvector", "dataBase64": data})] {
+    for p in [json!({"path": src, "link": false}), json!({"name": "logo.acbrnvector", "dataBase64": data})] {
         let r = s.execute("file.place", &p).unwrap();
         assert_eq!(r["linked"], false, "{r}");
         let n = s.doc().unwrap().doc.node(NodeId(r["ids"][0].as_u64().unwrap())).unwrap();
@@ -142,7 +142,7 @@ fn without_link_or_a_file_a_document_places_as_an_editable_copy() {
 #[test]
 fn a_placed_document_is_vectors_in_every_output() {
     let dir = Folder::new("placed-outputs");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     place(&mut s, &src);
@@ -166,18 +166,18 @@ fn a_placed_document_is_vectors_in_every_output() {
 #[test]
 fn the_preview_is_saved_so_the_document_shows_it_without_its_file() {
     let dir = Folder::new("placed-saved");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     // Content of its own: files read are cached by content, and this one is removed.
     source(&src, 100.0, 50.0, RED, 2);
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster/poster.mostvector");
+    let doc_path = dir.file("poster/poster.acbrnvector");
     std::fs::create_dir_all(dir.file("poster")).unwrap();
     save(&mut s, &doc_path);
     let saved: Value = serde_json::from_slice(&std::fs::read(&doc_path).unwrap()).unwrap();
     let kind = &saved["document"]["layers"][0]["kind"]["children"][0]["kind"];
     assert_eq!(kind["type"], "placeddocument");
-    assert_eq!(kind["link"]["relative"], "../logo.mostvector");
+    assert_eq!(kind["link"]["relative"], "../logo.acbrnvector");
     let key = kind["key"].as_str().unwrap();
     let entry = &saved["images"][key];
     assert_eq!((entry["proxy"].as_bool(), entry["mime"].as_str()), (Some(true), Some("image/jpeg")), "the preview, as JPEG (opaque)");
@@ -206,11 +206,11 @@ fn the_preview_is_saved_so_the_document_shows_it_without_its_file() {
 fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
     for missing in [false, true] {
         let dir = Folder::new(&format!("placed-ai-editable-{missing}"));
-        let src = dir.file("logo.mostvector");
+        let src = dir.file("logo.acbrnvector");
         star_source(&src, &format!("placed-ai-editable-{missing}"));
         let mut s = session();
         let id = place(&mut s, &src);
-        let parent = dir.file("parent.mostvector");
+        let parent = dir.file("parent.acbrnvector");
         save(&mut s, &parent);
         if missing {
             std::fs::remove_file(&src).unwrap();
@@ -249,7 +249,7 @@ fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
                 assert_eq!(placed(&s, id), original, "export leaves the source intact");
                 if missing {
                     assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], 1);
-                    let replacement = dir.file("replacement.mostvector");
+                    let replacement = dir.file("replacement.acbrnvector");
                     source(&replacement, 100.0, 50.0, BLUE, 1);
                     let relinked = restored.execute("links.relink", &json!({"ids": [id.0], "path": replacement})).unwrap();
                     assert_eq!(relinked["relinked"], json!([id.0]));
@@ -263,11 +263,11 @@ fn ai_export_preserves_placed_links_while_drawing_full_art_or_previews() {
 #[test]
 fn ai_export_public_aliases_preserve_missing_placed_links() {
     let dir = Folder::new("placed-ai-public-aliases-latest");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     star_source(&src, "placed-ai-public-aliases-latest-unique");
     let mut s = session();
     let id = place(&mut s, &src);
-    let parent = dir.file("parent.mostvector");
+    let parent = dir.file("parent.acbrnvector");
     save(&mut s, &parent);
     std::fs::remove_file(&src).unwrap();
     open(&mut s, &parent);
@@ -275,7 +275,7 @@ fn ai_export_public_aliases_preserve_missing_placed_links() {
     assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
 
     for alias in
-        ["vectorcraft", ".mostvector", "VECTORCRAFT", "drawcraft", ".DRAWCRAFT", "template", "vctemplate", ".VCTEMPLATE", "ai", ".ai", "AI", ".AI"]
+        ["vectorcraft", ".acbrnvector", "VECTORCRAFT", "drawcraft", ".DRAWCRAFT", "template", "vctemplate", ".VCTEMPLATE", "ai", ".ai", "AI", ".AI"]
     {
         let canonical = cmd::fileio::format(alias).unwrap().id;
         let enc = cmd::fileio::encode_all(&s.doc().unwrap().doc, alias, &json!({"pdfCompatible": false, "includeLinked": false})).unwrap();
@@ -296,11 +296,11 @@ fn ai_export_public_aliases_preserve_missing_placed_links() {
 #[test]
 fn ai_editing_copy_warns_about_missing_placed_files() {
     let dir = Folder::new("placed-ai-editing-copy-missing");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     star_source(&src, "placed-ai-editing-copy-missing-unique");
     let mut s = session();
     place(&mut s, &src);
-    let parent = dir.file("parent.mostvector");
+    let parent = dir.file("parent.acbrnvector");
     save(&mut s, &parent);
     std::fs::remove_file(&src).unwrap();
     open(&mut s, &parent);
@@ -320,7 +320,7 @@ fn ai_editing_copy_warns_about_missing_placed_files() {
 fn native_included_links_keep_missing_placed_documents_editable() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("native-included-links-{missing}"));
-        let src = dir.file("logo.mostvector");
+        let src = dir.file("logo.acbrnvector");
         star_source(&src, &format!("native-included-links-{missing}"));
         let source_bytes = std::fs::read(&src).unwrap();
         let mut s = session();
@@ -329,7 +329,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.mostvector", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name": "parent.acbrnvector", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -355,12 +355,12 @@ fn native_included_links_keep_missing_placed_documents_editable() {
                         restored
                             .execute(
                                 "document.open",
-                                &json!({"name": "included.mostvector", "dataBase64": vectorcraft_format::base64_encode(&bytes)}),
+                                &json!({"name": "included.acbrnvector", "dataBase64": vectorcraft_format::base64_encode(&bytes)}),
                             )
                             .unwrap();
                         assert_eq!(placed(&restored, id), original);
                         assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], 1);
-                        let replacement = dir.file("replacement.mostvector");
+                        let replacement = dir.file("replacement.acbrnvector");
                         source(&replacement, 100.0, 50.0, BLUE, 1);
                         assert_eq!(
                             restored.execute("links.relink", &json!({"ids": [id.0], "path": replacement})).unwrap()["relinked"],
@@ -380,7 +380,7 @@ fn native_included_links_keep_missing_placed_documents_editable() {
 fn a_confined_export_does_not_reuse_full_art_read_for_another_caller() {
     let dir = Folder::new("placed-confined");
     let other = Folder::new("placed-confined-other");
-    let src = dir.file("src.mostvector");
+    let src = dir.file("src.acbrnvector");
     source(&src, 100.0, 50.0, BLUE, 0);
     let mut s = session();
     place(&mut s, &src);
@@ -401,11 +401,11 @@ fn a_confined_export_does_not_reuse_full_art_read_for_another_caller() {
 #[test]
 fn a_document_saved_with_previews_outputs_its_files_art() {
     let dir = Folder::new("placed-preview-output");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster.mostvector");
+    let doc_path = dir.file("poster.acbrnvector");
     save(&mut s, &doc_path);
     open(&mut s, &doc_path);
     let key = placed(&s, id).key;
@@ -425,7 +425,7 @@ fn a_document_saved_with_previews_outputs_its_files_art() {
 #[test]
 fn a_changed_file_is_modified_and_update_links_reads_it_again() {
     let dir = Folder::new("placed-update");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -435,7 +435,7 @@ fn a_changed_file_is_modified_and_update_links_reads_it_again() {
     assert_eq!((c["modified"].as_u64(), c["links"][0]["status"].as_str()), (Some(0), Some("ok")), "{c}");
     let list = s.execute("links.list", &json!({})).unwrap();
     let row = &list["links"][0];
-    assert_eq!((row["format"].as_str(), row["document"].as_bool(), row["status"].as_str()), (Some("Most Vector"), Some(true), Some("ok")), "{row}");
+    assert_eq!((row["format"].as_str(), row["document"].as_bool(), row["status"].as_str()), (Some("A.CBRN! Vector"), Some(true), Some("ok")), "{row}");
     // A blue document, wider, and a different file size.
     source(&src, 200.0, 50.0, BLUE, 1);
     assert_eq!(s.execute("links.check", &json!({})).unwrap()["links"][0]["status"], "modified");
@@ -457,11 +457,11 @@ fn a_changed_file_is_modified_and_update_links_reads_it_again() {
 #[test]
 fn update_links_on_open_reads_a_modified_file_again() {
     let dir = Folder::new("placed-open");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     place(&mut s, &src);
-    let doc_path = dir.file("poster.mostvector");
+    let doc_path = dir.file("poster.acbrnvector");
     save(&mut s, &doc_path);
     source(&src, 100.0, 50.0, BLUE, 1);
     // Ask When Modified (the default): reported, left as it was.
@@ -478,7 +478,7 @@ fn update_links_on_open_reads_a_modified_file_again() {
 #[test]
 fn relink_points_a_placed_document_at_another_file() {
     let dir = Folder::new("placed-relink");
-    let (a, b) = (dir.file("a.mostvector"), dir.file("b.mostvector"));
+    let (a, b) = (dir.file("a.acbrnvector"), dir.file("b.acbrnvector"));
     source(&a, 100.0, 50.0, RED, 0);
     source(&b, 100.0, 50.0, BLUE, 0);
     let mut s = session();
@@ -575,7 +575,7 @@ fn a_changed_pdf_is_modified_and_update_links_reads_it_again() {
     let notes = dir.file("notes.txt");
     write(&notes, b"not a page");
     let e = s.execute("links.relink", &json!({"ids": [id.0], "path": notes})).unwrap_err().to_string();
-    assert!(e.contains("isn't a Most Vector document, a PDF or a PDF-compatible .ai file"), "{e}");
+    assert!(e.contains("isn't a A.CBRN! Vector document, a PDF or a PDF-compatible .ai file"), "{e}");
     assert_eq!(placed(&s, id).link.path, other);
 }
 
@@ -586,7 +586,7 @@ fn a_linked_pdf_page_outputs_as_vectors_after_the_document_reopens() {
     pdf_source(&src, "pdf", &[RED], 3);
     let mut s = session();
     let id = place(&mut s, &src);
-    let doc_path = dir.file("poster.mostvector");
+    let doc_path = dir.file("poster.acbrnvector");
     save(&mut s, &doc_path);
     open(&mut s, &doc_path);
     let key = placed(&s, id).key;
@@ -616,7 +616,7 @@ fn saving_and_reopening_keeps_a_linked_pdf_pages_number_and_box() {
     let before = placed(&s, id);
     assert_eq!((before.link.page, before.page_box), (Some(2), vectorcraft_doc::PageBox::Media), "{before:?}");
     assert!(near(centre_colour(&s.doc().unwrap().doc), BLUE), "page 2");
-    let doc_path = dir.file("poster.mostvector");
+    let doc_path = dir.file("poster.acbrnvector");
     save(&mut s, &doc_path);
     let saved = file_json(&std::fs::read(&doc_path).unwrap());
     let kind = &saved["document"]["layers"][0]["kind"]["children"][0]["kind"];
@@ -657,7 +657,7 @@ fn a_pdf_compatible_ai_file_places_linked_like_a_pdf() {
 #[test]
 fn a_placed_document_inside_a_placed_document_outputs_from_its_own_file() {
     let dir = Folder::new("placed-nested");
-    let (logo, card) = (dir.file("logo.mostvector"), dir.file("card.mostvector"));
+    let (logo, card) = (dir.file("logo.acbrnvector"), dir.file("card.acbrnvector"));
     source(&logo, 100.0, 50.0, RED, 0);
     // The card places the logo, and is saved with the logo's preview only.
     let mut s = session();
@@ -676,7 +676,7 @@ fn a_placed_document_inside_a_placed_document_outputs_from_its_own_file() {
 #[test]
 fn documents_that_place_each_other_dont_loop() {
     let dir = Folder::new("placed-loop");
-    let (a, b) = (dir.file("a.mostvector"), dir.file("b.mostvector"));
+    let (a, b) = (dir.file("a.acbrnvector"), dir.file("b.acbrnvector"));
     source(&a, 100.0, 50.0, RED, 0);
     // B places A; A then places B.
     let mut s = session();
@@ -698,7 +698,7 @@ fn documents_that_place_each_other_dont_loop() {
 #[test]
 fn what_cant_be_placed_linked_is_an_error() {
     let dir = Folder::new("placed-errors");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let place = |s: &mut Session, p: Value| s.execute("file.place", &p).unwrap_err().to_string();
@@ -706,7 +706,7 @@ fn what_cant_be_placed_linked_is_an_error() {
     assert!(e.contains("page 2") && e.contains("1 artboard"), "{e}");
     let e = place(&mut s, json!({"path": src, "crop": "art"}));
     assert!(e.contains("crop"), "{e}");
-    let empty = dir.file("empty.mostvector");
+    let empty = dir.file("empty.acbrnvector");
     write(&empty, &vectorcraft_format::save_file(&Document::new(100.0, 50.0)));
     let e = place(&mut s, json!({"path": empty, "crop": "bounding"}));
     assert!(e.contains("no art to place"), "{e}");
@@ -721,7 +721,7 @@ fn what_cant_be_placed_linked_is_an_error() {
 #[test]
 fn a_placed_documents_resources_stay_its_own() {
     let dir = Folder::new("placed-symbols");
-    let src = dir.file("badge.mostvector");
+    let src = dir.file("badge.acbrnvector");
     star_source(&src, "star");
     let mut s = session();
     parent_star(&mut s);
@@ -745,7 +745,7 @@ fn a_placed_documents_resources_stay_its_own() {
 #[test]
 fn saved_for_older_apps_with_a_precision_the_placed_art_is_rounded_too() {
     let dir = Folder::new("placed-precision");
-    let src = dir.file("triangle.mostvector");
+    let src = dir.file("triangle.acbrnvector");
     let mut d = Document::new(100.0, 100.0);
     let layer = d.layers[0].id;
     let id = d.alloc_id();
@@ -792,7 +792,7 @@ fn saved_for_older_apps_with_a_precision_the_placed_art_is_rounded_too() {
 #[test]
 fn break_link_gives_the_editable_copy_placing_without_link_gives() {
     let dir = Folder::new("placed-break");
-    let src = dir.file("badge.mostvector");
+    let src = dir.file("badge.acbrnvector");
     star_source(&src, "break");
     let mut s = session();
     parent_star(&mut s);
@@ -822,7 +822,7 @@ fn break_link_gives_the_editable_copy_placing_without_link_gives() {
     assert!(s.doc().unwrap().doc.has_placed());
     // A file that can't be read stays linked.
     std::fs::remove_file(&src).unwrap();
-    let doc_path = dir.file("poster.mostvector");
+    let doc_path = dir.file("poster.acbrnvector");
     save(&mut s, &doc_path);
     open(&mut s, &doc_path);
     let r = s.execute("links.embed", &json!({"ids": [id.0]})).unwrap();
@@ -832,7 +832,7 @@ fn break_link_gives_the_editable_copy_placing_without_link_gives() {
 #[test]
 fn expand_turns_a_placed_document_into_editable_art_with_its_resources() {
     let dir = Folder::new("placed-expand");
-    let src = dir.file("badge.mostvector");
+    let src = dir.file("badge.acbrnvector");
     star_source(&src, "star");
     let mut s = session();
     parent_star(&mut s);
@@ -857,7 +857,7 @@ fn expand_turns_a_placed_document_into_editable_art_with_its_resources() {
 #[test]
 fn expand_expands_a_placed_document_in_a_symbol_instances_art() {
     let dir = Folder::new("placed-expand-symbol");
-    let src = dir.file("badge.mostvector");
+    let src = dir.file("badge.acbrnvector");
     star_source(&src, "star");
     let mut s = session();
     let id = place(&mut s, &src);
@@ -873,7 +873,7 @@ fn expand_expands_a_placed_document_in_a_symbol_instances_art() {
 #[test]
 fn saving_a_document_refreshes_the_open_documents_that_place_it() {
     let dir = Folder::new("placed-refresh");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -895,7 +895,7 @@ fn saving_a_document_refreshes_the_open_documents_that_place_it() {
 #[test]
 fn link_info_gives_the_artboards_size_not_pixels() {
     let dir = Folder::new("placed-info");
-    let src = dir.file("logo.mostvector");
+    let src = dir.file("logo.acbrnvector");
     source(&src, 100.0, 50.0, RED, 0);
     let mut s = session();
     let id = place(&mut s, &src);
@@ -905,7 +905,7 @@ fn link_info_gives_the_artboards_size_not_pixels() {
     assert!(i.get("pixelWidth").is_none() && i.get("ppi").is_none(), "no pixels: {i}");
     assert_eq!(
         (i["status"].as_str(), i["fileName"].as_str(), i["scale"].clone()),
-        (Some("ok"), Some("logo.mostvector"), json!([200.0, 200.0])),
+        (Some("ok"), Some("logo.acbrnvector"), json!([200.0, 200.0])),
         "{i}"
     );
 }
@@ -915,7 +915,7 @@ fn link_info_gives_the_artboards_size_not_pixels() {
 fn native_save_catalog_defaults_keep_placed_documents_editable() {
     for missing in [false, true] {
         let dir = Folder::new(if missing { "native-default-missing" } else { "native-default-linked" });
-        let src = dir.file("logo.mostvector");
+        let src = dir.file("logo.acbrnvector");
         star_source(&src, if missing { "native-default-missing" } else { "native-default-linked" });
         let mut s = session();
         let id = place(&mut s, &src);
@@ -924,14 +924,14 @@ fn native_save_catalog_defaults_keep_placed_documents_editable() {
             std::fs::remove_file(&src).unwrap();
         }
         let options = s.execute("file.formatOptions", &json!({"format": "vectorcraft"})).unwrap();
-        let saved = dir.file("default-options.mostvector");
+        let saved = dir.file("default-options.acbrnvector");
         s.execute("document.save", &json!({"path": saved, "version": options["options"]["version"]["value"]})).unwrap();
         let bytes = std::fs::read(&saved).unwrap();
         let native = vectorcraft_format::load(&bytes).unwrap();
         let mut written = original.clone();
         // Native saves record a sibling link relative to the destination as well as its
         // absolute path. This is relocation metadata, not a change to the placed object.
-        written.link.relative = Some("logo.mostvector".into());
+        written.link.relative = Some("logo.acbrnvector".into());
         assert!(matches!(&native.node(id).unwrap().kind, NodeKind::PlacedDocument(p) if **p == written), "source missing: {missing}");
         assert_eq!(file_json(&bytes)["version"], vectorcraft_format::VERSION);
         assert_eq!(placed(&s, id), original, "saving does not rewrite the live link");
@@ -947,7 +947,7 @@ fn native_save_catalog_defaults_keep_placed_documents_editable() {
 fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("pdf-editable-links-{missing}"));
-        let src = dir.file("logo.mostvector");
+        let src = dir.file("logo.acbrnvector");
         star_source(&src, &format!("pdf-editable-links-{missing}"));
         let mut s = session();
         parent_star(&mut s);
@@ -957,7 +957,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.mostvector", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name": "parent.acbrnvector", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -987,7 +987,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
             assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], usize::from(missing));
             assert_eq!(s.execute("document.json", &json!({})).unwrap(), before);
             if missing {
-                let replacement = dir.file("replacement.mostvector");
+                let replacement = dir.file("replacement.acbrnvector");
                 source(&replacement, 100.0, 50.0, BLUE, 1);
                 assert_eq!(restored.execute("links.relink", &json!({"ids":[id.0],"path":replacement})).unwrap()["relinked"], json!([id.0]));
             }
@@ -1012,7 +1012,7 @@ fn pdf_editing_keeps_placed_links_separate_from_drawn_previews() {
 fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("eps-editable-links-{missing}"));
-        let src = dir.file("logo.mostvector");
+        let src = dir.file("logo.acbrnvector");
         star_source(&src, &format!("eps-editable-links-{missing}"));
         let source_bytes = std::fs::read(&src).unwrap();
         let mut s = session();
@@ -1022,7 +1022,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name":"parent.mostvector","dataBase64":vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name":"parent.acbrnvector","dataBase64":vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1071,7 +1071,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
                 assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], usize::from(missing));
                 assert_eq!(s.execute("document.json", &json!({})).unwrap(), before);
                 if missing {
-                    let replacement = dir.file("replacement.mostvector");
+                    let replacement = dir.file("replacement.acbrnvector");
                     source(&replacement, 100.0, 50.0, BLUE, 1);
                     assert_eq!(restored.execute("links.relink", &json!({"ids":[id.0],"path":replacement})).unwrap()["relinked"], json!([id.0]));
                 }
@@ -1090,7 +1090,7 @@ fn eps_editing_keeps_placed_links_and_requested_source_bytes() {
 fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
     for missing in [true, false] {
         let dir = Folder::new(&format!("svg-editable-links-{missing}"));
-        let src = dir.file("logo.mostvector");
+        let src = dir.file("logo.acbrnvector");
         star_source(&src, &format!("svg-editable-links-{missing}"));
         let mut s = session();
         parent_star(&mut s);
@@ -1099,7 +1099,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
         if missing {
             std::fs::remove_file(&src).unwrap();
         }
-        s.execute("document.open", &json!({"name": "parent.mostvector", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
+        s.execute("document.open", &json!({"name": "parent.acbrnvector", "dataBase64": vectorcraft_format::base64_encode(&parent)})).unwrap();
         let original = placed(&s, id);
         assert!(s.doc().unwrap().doc.images[&original.key].is_proxy());
         let before = s.execute("document.json", &json!({})).unwrap();
@@ -1127,7 +1127,7 @@ fn svg_editing_keeps_placed_links_separate_from_drawn_previews() {
                 assert_eq!(restored.execute("links.check", &json!({})).unwrap()["missing"], usize::from(missing));
                 assert_eq!(s.execute("document.json", &json!({})).unwrap(), before, "source unchanged");
                 if missing {
-                    let replacement = dir.file("replacement.mostvector");
+                    let replacement = dir.file("replacement.acbrnvector");
                     source(&replacement, 100.0, 50.0, BLUE, 1);
                     assert_eq!(restored.execute("links.relink", &json!({"ids": [id.0], "path": replacement})).unwrap()["relinked"], json!([id.0]));
                     assert_eq!(placed(&restored, id).link.path, replacement);

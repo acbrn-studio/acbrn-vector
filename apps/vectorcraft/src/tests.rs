@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::*;
 
 fn ui_state_with_prefs(engine_prefs: serde_json::Value) -> vectorcraft_ui_egui::UiState {
@@ -138,16 +138,16 @@ fn the_system_title_bar_preference_keeps_the_window_decorations() {
     let on = ui_state_with_prefs(serde_json::json!({"systemTitleBar": true}));
     assert!(super::opted_into_system_title_bar(Some(&on)));
 
-    // The suite-wide mapping (Frame + preference -> whether Most Vector draws its own title
+    // The suite-wide mapping (Frame + preference -> whether A.CBRN! Vector draws its own title
     // bar). The desktop frame (macOS, Windows, X11, KDE/Wayland, …) always keeps native
-    // decorations; the app frame (GNOME/Wayland, or a `MOST_VECTOR_TITLEBAR` override) draws
+    // decorations; the app frame (GNOME/Wayland, or a `ACBRN_VECTOR_TITLEBAR` override) draws
     // our own title bar — unless the user opted into the system title bar, which forces the
     // native frame back on.
     let app = Frame::App(Layout::default());
     let desktop = Frame::Desktop;
     #[cfg(not(any(target_os = "macos", target_os = "windows")))]
     {
-        assert!(super::custom_titlebar_from(&app, false), "GNOME/Wayland: Most Vector draws its own");
+        assert!(super::custom_titlebar_from(&app, false), "GNOME/Wayland: A.CBRN! Vector draws its own");
         assert!(!super::custom_titlebar_from(&app, true), "System Title Bar preference forces native");
         assert!(!super::custom_titlebar_from(&desktop, false), "KDE/X11/…: keep the compositor's frame");
         assert!(!super::custom_titlebar_from(&desktop, true));
@@ -192,16 +192,17 @@ fn the_macos_bundle_opens_every_readable_format() {
     assert!(!plist.contains("<key>NSDocumentClass</key>"), "not an NSDocument app: AppKit would refuse the files");
     let types = plist.matches("<key>CFBundleTypeName</key>").count();
     assert!(types > 1 && plist.matches("<key>LSHandlerRank</key>").count() == types, "every document type has a rank");
-    assert_eq!(plist.matches("<string>Owner</string>").count(), 2, "only Most Vector documents and templates are owned");
+    assert_eq!(plist.matches("<string>Owner</string>").count(), 2, "only A.CBRN! Vector documents and templates are owned");
 }
 
 /// The MIME types a Linux desktop gives each extension in `OPEN_EXTS` but `UNASSOCIATED_EXTS`
-/// (one row per type): shared-mime-info's, or one that `com.grupomostmexico.mostvector.mime.xml`
+/// (one row per type): shared-mime-info's, or one that `com.acbrn.vector.mime.xml`
 /// declares.
 const LINUX_TYPES: &[(&str, &str)] = &[
-    ("mostvector", "application/x-most-vector"),
-    ("vectorcraft", "application/x-most-vector"),
-    ("drawcraft", "application/x-most-vector"),
+    ("acbrnvector", "application/x-acbrn-vector"),
+    ("mostvector", "application/x-acbrn-vector"),
+    ("vectorcraft", "application/x-acbrn-vector"),
+    ("drawcraft", "application/x-acbrn-vector"),
     ("svg", "image/svg+xml"),
     ("svgz", "image/svg+xml-compressed"),
     ("pdf", "application/pdf"),
@@ -215,7 +216,7 @@ const LINUX_TYPES: &[(&str, &str)] = &[
     ("tif", "image/tiff"),
     ("tiff", "image/tiff"),
     ("bmp", "image/bmp"),
-    ("vctemplate", "application/x-most-vector-template"),
+    ("vctemplate", "application/x-acbrn-vector-template"),
     ("dxf", "image/vnd.dxf"),
     ("emf", "image/emf"),
     ("wmf", "image/wmf"),
@@ -257,8 +258,8 @@ const LINUX_BY_CONTENT: &[(&str, &str)] = &[(
 /// have.
 #[test]
 fn the_linux_desktop_entry_opens_every_readable_format() {
-    let desktop = include_str!("../../../packaging/linux/com.grupomostmexico.mostvector.desktop");
-    let mime = include_str!("../../../packaging/linux/com.grupomostmexico.mostvector.mime.xml");
+    let desktop = include_str!("../../../packaging/linux/com.acbrn.vector.desktop");
+    let mime = include_str!("../../../packaging/linux/com.acbrn.vector.mime.xml");
     let listed: Vec<&str> =
         desktop.lines().find_map(|l| l.strip_prefix("MimeType=")).unwrap_or_default().split(';').filter(|t| !t.is_empty()).collect();
     // Each type the MIME package declares, with the extensions of its globs and its `<magic>`

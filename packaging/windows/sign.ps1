@@ -15,7 +15,7 @@
   timestamp server, ...). Optional overrides: WINDOWS_TIMESTAMP_URL, SIGNTOOL (path to signtool.exe).
 
 .EXAMPLE
-  pwsh packaging/windows/sign.ps1 dist/most-vector.exe dist/Vectorcraft.msi
+  pwsh packaging/windows/sign.ps1 dist/acbrn-vector.exe dist/Vectorcraft.msi
 #>
 param(
   [Parameter(Mandatory = $true, ValueFromRemainingArguments = $true)]
@@ -55,8 +55,8 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'Most Vector', '/du', 'https://github.com/mapachstudio/most-vector')
-$tmp = Join-Path ([IO.Path]::GetTempPath()) "most-vector-sign-$([IO.Path]::GetRandomFileName())"
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'A.CBRN! Vector', '/du', 'https://github.com/acbrn-studio/acbrn-vector')
+$tmp = Join-Path ([IO.Path]::GetTempPath()) "acbrn-vector-sign-$([IO.Path]::GetRandomFileName())"
 New-Item -ItemType Directory -Path $tmp | Out-Null
 
 try {

@@ -1,10 +1,10 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! macOS: files opened from Finder (double-click, Open With, a drop on the Dock icon) or with
-//! `open -a Most Vector file`.
+//! `open -a A.CBRN! Vector file`.
 //!
 //! macOS doesn't pass these on the command line: AppKit hands them to the application delegate's
 //! `application:openURLs:`, and when the delegate has no such method it asks `NSDocumentController`,
-//! which fails with "Most Vector cannot open files in the … format" because Most Vector isn't an
+//! which fails with "A.CBRN! Vector cannot open files in the … format" because A.CBRN! Vector isn't an
 //! `NSDocument` app. winit 0.30's delegate doesn't implement the method, so [`install`] adds it to
 //! the delegate's class when the app is about to finish launching: after winit set the delegate and
 //! before AppKit delivers the files the app was launched with. The handler queues the paths and

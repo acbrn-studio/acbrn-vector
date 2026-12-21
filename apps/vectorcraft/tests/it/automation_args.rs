@@ -1,8 +1,8 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant};
 
-const BIN: &str = env!("CARGO_BIN_EXE_most-vector");
+const BIN: &str = env!("CARGO_BIN_EXE_acbrn-vector");
 
 /// Invalid roots must exit before desktop initialization on every platform, including a CI
 /// machine with no display. A regression must fail rather than hang with a window open.
@@ -13,10 +13,10 @@ fn rejects(args: &[&str], message: &str) {
 fn rejects_with_env(args: &[&str], env: &[(&str, &str)], message: &str) {
     let mut child = Command::new(BIN)
         .args(args)
-        .env_remove("MOST_VECTOR_CONTROL_PORT")
-        .env_remove("MOST_VECTOR_AUTOMATION_READ_ROOT")
-        .env_remove("MOST_VECTOR_AUTOMATION_WRITE_ROOT")
-        .env("MOST_VECTOR_NO_PREFS", "1")
+        .env_remove("ACBRN_VECTOR_CONTROL_PORT")
+        .env_remove("ACBRN_VECTOR_AUTOMATION_READ_ROOT")
+        .env_remove("ACBRN_VECTOR_AUTOMATION_WRITE_ROOT")
+        .env("ACBRN_VECTOR_NO_PREFS", "1")
         .envs(env.iter().copied())
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -91,12 +91,12 @@ fn control_without_a_valid_port_fails_before_startup() {
     rejects(&["--control=0"], &format!("{need}, not `0`"));
     rejects(&["--control="], &format!("{need}, not ``"));
     rejects(&["--control", "7979", "--control", "7980"], "--control given twice");
-    rejects_with_env(&[], &[("MOST_VECTOR_CONTROL_PORT", "abc")], "MOST_VECTOR_CONTROL_PORT needs a port number from 1 to 65535, not `abc`");
+    rejects_with_env(&[], &[("ACBRN_VECTOR_CONTROL_PORT", "abc")], "ACBRN_VECTOR_CONTROL_PORT needs a port number from 1 to 65535, not `abc`");
 }
 
 #[test]
 fn version_wins_over_a_bad_control_port_variable() {
-    let out = Command::new(BIN).arg("--version").env("MOST_VECTOR_CONTROL_PORT", "abc").output().unwrap();
+    let out = Command::new(BIN).arg("--version").env("ACBRN_VECTOR_CONTROL_PORT", "abc").output().unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
     assert_eq!(String::from_utf8(out.stdout).unwrap(), format!("vectorcraft {}\n", env!("CARGO_PKG_VERSION")));
 }

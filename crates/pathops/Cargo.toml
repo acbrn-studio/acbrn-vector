@@ -1,10 +1,10 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 [package]
 name = "vectorcraft-pathops"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Most Vector path operations: booleans (Pathfinder), shape builder regions, offset, outline stroke, simplify"
+description = "A.CBRN! Vector path operations: booleans (Pathfinder), shape builder regions, offset, outline stroke, simplify"
 
 [lints]
 workspace = true

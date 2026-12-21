@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::{RenderContext, vello_cpu};
 
 /// A render context on the calling thread. vello_cpu's `RenderContext::new` defaults to a
@@ -40,8 +40,8 @@ pub fn default_threads() -> u16 {
         if o >= 0 {
             return o.min(64) as u16;
         }
-        if std::env::var_os("MOST_VECTOR_RENDER_THREADS").is_some() {
-            return std::env::var("MOST_VECTOR_RENDER_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+        if std::env::var_os("ACBRN_VECTOR_RENDER_THREADS").is_some() {
+            return std::env::var("ACBRN_VECTOR_RENDER_THREADS").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
         }
         let usable = USABLE_CORES.load(std::sync::atomic::Ordering::Relaxed);
         std::thread::available_parallelism().map(|n| automatic_threads(n.get(), usable)).unwrap_or(0)

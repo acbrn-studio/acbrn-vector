@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! EMF records (MS-EMF) played on a [`Player`]: the header gives the frame (the artboard) and the
 //! reference device (device pixels → millimetres), then every record in turn until EMR_EOF.
 
@@ -13,7 +13,7 @@ use crate::{Imported, Kind};
 const PT_PER_MM: f64 = 72.0 / 25.4;
 /// Most points one record may give (a hostile count can't make a huge allocation).
 const MAX_POINTS: usize = 1 << 22;
-/// Records that change nothing Most Vector keeps (background mode and colour, raster modes,
+/// Records that change nothing A.CBRN! Vector keeps (background mode and colour, raster modes,
 /// palettes, colour management, comments…).
 const IGNORED: &[u32] =
     &[1, 13, 15, 16, 18, 20, 21, 23, 25, 28, 48, 50, 51, 52, 65, 66, 70, 98, 100, 101, 104, 110, 111, 112, 113, 115, 119, 120, 121];

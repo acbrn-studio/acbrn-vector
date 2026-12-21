@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! File → Export → Save for Web (Legacy) (`saveForWeb`, Ctrl/Cmd+Alt+Shift+S): the art previewed
 //! as the web image Save writes, beside the original (Original, Optimized, 2-Up and 4-Up views,
 //! each with its file size and download time), and the settings: format (GIF, JPEG, PNG-8,
@@ -218,12 +218,12 @@ fn temp_folder() -> Result<String, String> {
     preview_folder_in(&std::env::temp_dir(), PREVIEW_KEEP)
 }
 
-/// The name of a folder that a preview made in the temporary folder, beside a `Most Vector Save
+/// The name of a folder that a preview made in the temporary folder, beside a `A.CBRN! Vector Save
 /// for Web` it couldn't use, before the process id and the count.
 #[cfg(not(target_arch = "wasm32"))]
-const BESIDE: &str = "Most Vector Save for Web ";
+const BESIDE: &str = "A.CBRN! Vector Save for Web ";
 
-/// A new folder for a browser preview in the temporary folder `tmp`: inside `Most Vector Save for
+/// A new folder for a browser preview in the temporary folder `tmp`: inside `A.CBRN! Vector Save for
 /// Web` ([`preview_folder`]), or, when that folder can't be used, directly in `tmp`, named
 /// [`BESIDE`] followed by the process id and a count. The log says why the shared folder wasn't
 /// used. Each preview first removes the folders of that name in `tmp` last changed `keep` or longer
@@ -231,7 +231,7 @@ const BESIDE: &str = "Most Vector Save for Web ";
 #[cfg(not(target_arch = "wasm32"))]
 pub(super) fn preview_folder_in(tmp: &std::path::Path, keep: std::time::Duration) -> Result<String, String> {
     remove_old(tmp, BESIDE, keep);
-    preview_folder(&tmp.join("Most Vector Save for Web"), keep).or_else(|e| {
+    preview_folder(&tmp.join("A.CBRN! Vector Save for Web"), keep).or_else(|e| {
         log::warn!("vectorcraft: Preview in Browser can't use {e}, so the preview goes to a new folder of its own");
         new_folder(tmp, BESIDE)
     })

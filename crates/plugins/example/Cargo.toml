@@ -1,13 +1,13 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 [package]
 name = "vectorcraft-plugin-desaturate"
-description = "Example Most Vector WebAssembly object filter plug-in: Desaturate"
+description = "Example A.CBRN! Vector WebAssembly object filter plug-in: Desaturate"
 version = "1.0.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 publish = false
 
-# Not a member of the Most Vector workspace: it builds for wasm32-unknown-unknown only.
+# Not a member of the A.CBRN! Vector workspace: it builds for wasm32-unknown-unknown only.
 [workspace]
 
 [lib]

@@ -1,5 +1,5 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-# The cursors Most Vector needs: one [[cursor]] per `Cursor` value (crates/tools/src/cursor.rs).
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# The cursors A.CBRN! Vector needs: one [[cursor]] per `Cursor` value (crates/tools/src/cursor.rs).
 #
 # This is the source of truth for what each cursor is for, written for whoever draws them:
 # designers never decide what a cursor is for, this file does. `cargo xtask cursors` warns about
@@ -18,7 +18,7 @@
 # Wording: plain sentences for a designer, behaviour only. `cargo xtask brands` rejects vendor
 # names here.
 
-app = "Most Vector"
+app = "A.CBRN! Vector"
 
 # ── Selection ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -379,7 +379,7 @@ id = "RotateToward"
 group = "Transform and resize"
 shown_when = ["Selection and Free Transform in the rotate zone just outside a bounding-box corner, and while rotating there. The Rotate, Gradient and Puppet Warp rotate cursors don't turn."]
 hotspot = "Below the arc, in its empty middle, as for Rotate."
-look = "The Rotate arc drawn for the top-right corner (direction 1). Most Vector turns it in 45° steps so it wraps whichever corner the pointer is at."
+look = "The Rotate arc drawn for the top-right corner (direction 1). A.CBRN! Vector turns it in 45° steps so it wraps whichever corner the pointer is at."
 
 # ── Navigation ────────────────────────────────────────────────────────────────────────────────────
 

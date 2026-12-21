@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Most Vector's built-in add-ons: extra tools beyond the standard menus, each a module of its own
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! A.CBRN! Vector's built-in add-ons: extra tools beyond the standard menus, each a module of its own
 //! with commands under `addon.<name>.*` (see `docs/mcp.md`).
 
 mod arrange;

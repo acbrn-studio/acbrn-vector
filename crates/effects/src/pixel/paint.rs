@@ -1,11 +1,11 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Effect › Artistic › Smudge Stick, Sponge and Watercolor. Original filters built from public
 //! behaviour documentation: <https://helpx.adobe.com/illustrator/using/summary-effects.html> and
 //! <https://helpx.adobe.com/photoshop-elements/using/artistic-filters.html> (Smudge Stick smudges the
 //! dark areas with short diagonal strokes and brightens the light ones, Sponge paints highly
 //! textured areas of contrasting colour, Watercolor simplifies detail with a medium brush loaded
 //! with water and saturates the colour where tones change at edges). Visual approximations, not
-//! reproductions of a proprietary algorithm; the ranges and defaults are chosen for Most Vector.
+//! reproductions of a proprietary algorithm; the ranges and defaults are chosen for A.CBRN! Vector.
 //!
 //! All three keep the object's coverage, so they paint nothing outside it. Their patterns lie in
 //! document space around the object's centre, as the Brush Strokes' and Texture filters' do.

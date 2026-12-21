@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! macOS: the font files CoreText's font manager lists, scanned with the font folders
-//! (`vectorcraft_text::set_platform_font_files`). The desktop app and `most-vector-cli` (exports,
+//! (`vectorcraft_text::set_platform_font_files`). The desktop app and `acbrn-vector-cli` (exports,
 //! MCP) both install it; the CLI shares this file.
 //!
 //! Apps and font managers can register fonts with the font manager from files in any folder,
@@ -8,7 +8,7 @@
 //! (<https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurl(_:_:_:)>).
 //! The font manager's list of available fonts holds them
 //! (<https://developer.apple.com/documentation/coretext/ctfontmanagercopyavailablefonturls()>), so
-//! Most Vector lists them as it does on Windows (`system_fonts.rs`), reading the files in place
+//! A.CBRN! Vector lists them as it does on Windows (`system_fonts.rs`), reading the files in place
 //! (#579).
 //!
 //! CoreText is a C API with no safe binding, hence the scoped `unsafe_code` allowance.

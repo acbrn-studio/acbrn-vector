@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::{Affine, Arc, Blend, BlendMode, Builder, FillRule, Kind, LayerColor, Node, NodeKind, OpacityMask, Rect, af};
 
 /// Deepest node tree mapped (the reader bounds trees well below this).
@@ -70,13 +70,13 @@ impl Builder {
             Blend::Color => BlendMode::Color,
             Blend::Luminosity => BlendMode::Luminosity,
             _ => {
-                self.warn("blend modes Most Vector doesn't have (Add, Linear Light, Vivid Light, Pin Light, Hard Mix, Subtract, Darker/Lighter Colour, Average, Negation, Reflect, Glow, Erase) import as Normal");
+                self.warn("blend modes A.CBRN! Vector doesn't have (Add, Linear Light, Vivid Light, Pin Light, Hard Mix, Subtract, Darker/Lighter Colour, Average, Negation, Reflect, Glow, Erase) import as Normal");
                 BlendMode::Normal
             }
         }
     }
 
-    /// `n` with its colour and gradient overlays baked into its paint and pixels (Most Vector has
+    /// `n` with its colour and gradient overlays baked into its paint and pixels (A.CBRN! Vector has
     /// no overlay effect).
     fn overlaid<'n>(&mut self, n: &'n af::Node) -> std::borrow::Cow<'n, af::Node> {
         // Each kind of message once, however often it is heard.
@@ -94,7 +94,7 @@ impl Builder {
         out
     }
 
-    /// One Affinity node (and its subtree) as Most Vector art; `to_doc` maps document pixels to
+    /// One Affinity node (and its subtree) as A.CBRN! Vector art; `to_doc` maps document pixels to
     /// points. `layer_level`: the node is directly in a spread or a layer, so a layer stays a layer.
     pub(super) fn node(
         &mut self,
@@ -108,19 +108,19 @@ impl Builder {
             self.warn("objects nested too deeply (left out)");
             return None;
         }
-        // Most Vector documents stay within `MAX_COORD` of the origin (renderers and exports rely
+        // A.CBRN! Vector documents stay within `MAX_COORD` of the origin (renderers and exports rely
         // on it): objects reaching beyond it are left out.
         if let Some(b) = af::kind_bounds(&n.kind) {
             let r = to_doc.transform_rect_bbox(rect_of(b));
             if ![r.x0, r.y0, r.x1, r.y1].iter().all(|v| v.is_finite() && v.abs() <= crate::MAX_COORD) {
-                self.warn("objects beyond the document range Most Vector supports (left out)");
+                self.warn("objects beyond the document range A.CBRN! Vector supports (left out)");
                 return None;
             }
         }
         // So must its vector mask, which becomes a clipping path: every control point, not just
         // the finite ones a bounding box takes.
         if n.mask.as_ref().is_some_and(|m| !path_in_range(m, to_doc)) {
-            self.warn("objects beyond the document range Most Vector supports (left out)");
+            self.warn("objects beyond the document range A.CBRN! Vector supports (left out)");
             return None;
         }
         let n = &*self.overlaid(n);
@@ -165,7 +165,7 @@ impl Builder {
                     p.appearance = appearance.into();
                     p
                 } else {
-                    // A shape clips its children: Most Vector's clipping path keeps its paint, its
+                    // A shape clips its children: A.CBRN! Vector's clipping path keeps its paint, its
                     // fill behind the clipped art and its stroke over it, as Affinity draws it.
                     let mut clip = Node::new(self.doc.alloc_id(), NodeKind::Path { path: data, rule, live: None, clipping: true, guide: false });
                     clip.appearance = appearance.into();

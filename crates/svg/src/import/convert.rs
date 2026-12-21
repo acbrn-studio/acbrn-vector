@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::{Affine, Arc, BezPath, BlendMode, Color, FillRule, GradientStop, HashMap, Node, PathData, Point, XNode, roxmltree};
 use vectorcraft_geom::path::{Anchor, AnchorKind, SubPath};
 use vectorcraft_geom::shapes::KAPPA;
@@ -144,7 +144,7 @@ pub(super) fn bezpath(p: &usvg::tiny_skia_path::Path, m: Affine) -> BezPath {
 }
 
 /// The path usvg makes of a `<circle>` or `<ellipse>` (`p`: one closed outline of arcs from the
-/// right end of the horizontal axis round through the bottom) as the ellipse Most Vector draws: four
+/// right end of the horizontal axis round through the bottom) as the ellipse A.CBRN! Vector draws: four
 /// smooth anchors on the axes in the same order, each quarter a cubic with handles [`KAPPA`] of the
 /// radii long, the ellipse export writes as `<ellipse>`. `None` when `p` is not such an outline.
 pub(super) fn drawn_ellipse(p: &usvg::tiny_skia_path::Path) -> Option<PathData> {

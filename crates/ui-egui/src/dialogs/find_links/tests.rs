@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
@@ -49,7 +49,7 @@ fn png(n: u8) -> Vec<u8> {
     out
 }
 
-/// A document linking to files `names` in `root/orig`, saved as `root/doc/doc.mostvector`; the
+/// A document linking to files `names` in `root/orig`, saved as `root/doc/doc.acbrnvector`; the
 /// files are then deleted and the document opened again → each file's bytes.
 fn opened_without(app: &mut VectorcraftApp, root: &Path, names: &[&str]) -> Vec<Vec<u8>> {
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
@@ -60,7 +60,7 @@ fn opened_without(app: &mut VectorcraftApp, root: &Path, names: &[&str]) -> Vec<
         app.run("file.place", json!({"path": path})).unwrap();
         files.push(png(n));
     }
-    let doc = at(root, "doc/doc.mostvector");
+    let doc = at(root, "doc/doc.acbrnvector");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     std::fs::remove_dir_all(root.join("orig")).unwrap();
@@ -263,14 +263,14 @@ fn copy_leaves_placed_documents_where_they_are() {
     let mut app = app_for(&root);
     app.run("file.new", json!({"width": 100, "height": 100})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
-    let badge = at(&root, "orig/badge.mostvector");
+    let badge = at(&root, "orig/badge.acbrnvector");
     std::fs::create_dir_all(badge.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": badge})).unwrap();
-    let found = at(&root, "found/badge.mostvector");
+    let found = at(&root, "found/badge.acbrnvector");
     write(&found, &std::fs::read(&badge).unwrap());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("file.place", json!({"path": badge, "link": true})).unwrap();
-    let doc = at(&root, "doc/doc.mostvector");
+    let doc = at(&root, "doc/doc.acbrnvector");
     std::fs::create_dir_all(doc.parent().unwrap()).unwrap();
     app.run("document.save", json!({"path": doc})).unwrap();
     std::fs::remove_dir_all(root.join("orig")).unwrap();
@@ -282,7 +282,7 @@ fn copy_leaves_placed_documents_where_they_are() {
     app.ui.dialog.as_mut().unwrap().fields.insert("copy".into(), json!(true));
     let r = super::super::confirm(&mut app).unwrap();
     assert_eq!((r["relinked"].as_array().unwrap().len(), &r["failed"]), (1, &json!([])), "{r}");
-    assert!(!at(&root, "doc/badge.mostvector").exists());
+    assert!(!at(&root, "doc/badge.acbrnvector").exists());
     assert_eq!(app.run("links.check", json!({})).unwrap()["links"][0]["path"], json!(found));
 }
 

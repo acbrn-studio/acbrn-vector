@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! Help → About Most Vector.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! Help → About A.CBRN! Vector.
 
 use crate::VectorcraftApp;
 use crate::theme;
@@ -10,7 +10,7 @@ pub(super) fn show(app: &mut VectorcraftApp, ctx: &egui::Context) {
         return;
     }
     let mut open = true;
-    egui::Window::new(tl!("About Most Vector"))
+    egui::Window::new(tl!("About A.CBRN! Vector"))
         .collapsible(false)
         .resizable(false)
         .open(&mut open)
@@ -53,7 +53,7 @@ fn about_tab(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
         let (r, _) = ui.allocate_exact_size(egui::vec2(44.0, 44.0), egui::Sense::hover());
         crate::brand::paint_mark(ui, r);
         ui.vertical(|ui| {
-            ui.label(egui::RichText::new("Most Vector").font(theme::semibold(22.0)));
+            ui.label(egui::RichText::new("A.CBRN! Vector").font(theme::semibold(22.0)));
             ui.label(crate::i18n::fmt(
                 tl!("Version {version} — open-source vector illustration in pure Rust."),
                 &[("version", env!("CARGO_PKG_VERSION"))],
@@ -63,7 +63,7 @@ fn about_tab(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     ui.add_space(12.0);
     ui.label(
         egui::RichText::new(tl!(
-            "Most Vector, de Grupo MOST. Basado en VectorCraft, del equipo ArtCraft y su comunidad, bajo Apache-2.0; Grupo MOST no está asociado con el equipo ArtCraft, que no patrocina ni avala este producto. Fuentes: Source Sans 3, Inter, JetBrains Mono (OFL). Iconos: Lucide (ISC) y propios."
+            "A.CBRN! Vector, de A.CBRN! Creative Studio. Basado en VectorCraft, del equipo ArtCraft y su comunidad, bajo Apache-2.0; A.CBRN! Creative Studio no está asociado con el equipo ArtCraft, que no patrocina ni avala este producto. Fuentes: Source Sans 3, Inter, JetBrains Mono (OFL). Iconos: Lucide (ISC) y propios."
         ))
         .size(11.0),
     );

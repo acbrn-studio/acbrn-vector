@@ -1,7 +1,7 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 [package]
 name = "vectorcraft-plugins"
-description = "Sandboxed WebAssembly plug-ins for Most Vector: a resource-limited wasmi host for object filters and live effects"
+description = "Sandboxed WebAssembly plug-ins for A.CBRN! Vector: a resource-limited wasmi host for object filters and live effects"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

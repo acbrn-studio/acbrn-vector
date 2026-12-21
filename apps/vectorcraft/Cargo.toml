@@ -1,11 +1,11 @@
-# Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+# Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 [package]
 name = "vectorcraft"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-default-run = "most-vector"
+default-run = "acbrn-vector"
 
 [lints]
 workspace = true
@@ -20,7 +20,7 @@ vectorcraft-engine = { workspace = true, features = ["bundled-fonts"] }
 vectorcraft-ui-egui = { workspace = true }
 vectorcraft-text = { workspace = true }
 # Shared across the Craft suite: decides who draws the window frame per desktop (compositor vs app)
-# so Most Vector matches the rest on Linux. `egui` adds `craft_window::decorate`. See #217.
+# so A.CBRN! Vector matches the rest on Linux. `egui` adds `craft_window::decorate`. See #217.
 craft-window = { workspace = true }
 eframe = { workspace = true, features = ["clipboard", "default_fonts", "wayland", "x11"] }
 egui = { workspace = true }
@@ -58,7 +58,7 @@ pollster = "1"
 # Win32_System_Threading has `GetProcessAffinityMask`, which src/windows_cores.rs uses to count the
 # cores the process may run on. Win32_UI_Input_KeyboardAndMouse has `GetKeyState`, which
 # src/caps_lock.rs uses to read whether Caps Lock is on. Win32_System_Registry has `RegGetValueW`,
-# which src/host_services.rs uses to read the path Most Image registers under App Paths.
+# which src/host_services.rs uses to read the path A.CBRN! Image registers under App Paths.
 windows = { version = "0.62", features = ["Win32_Graphics_DirectWrite", "Win32_Graphics_Gdi", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Input_Pointer", "Win32_UI_WindowsAndMessaging"] }
 # The renderer's worker count follows those cores (src/windows_cores.rs).
 vectorcraft-render = { workspace = true }
@@ -116,7 +116,7 @@ wayland-backend = { version = "0.3", features = ["client_system"] }
 zbus = "=5.19.0"
 
 [build-dependencies]
-# Icon + VERSIONINFO for most-vector.exe; build.rs only uses it when targeting Windows.
+# Icon + VERSIONINFO for acbrn-vector.exe; build.rs only uses it when targeting Windows.
 winresource = "0.1"
 
 [dev-dependencies]
@@ -127,5 +127,5 @@ socket2 = { workspace = true }
 zbus = "=5.19.0"
 
 [[bin]]
-name = "most-vector"
+name = "acbrn-vector"
 path = "src/main.rs"

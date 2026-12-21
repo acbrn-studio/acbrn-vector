@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! File dialogs shown off the UI thread (Linux, #592) or as sheets on the window (macOS, #867):
 //! what asked runs again with the answer, on the document it asked for; while a sheet is open
 //! nothing closes or quits; and nothing outside `picks` shows a dialog in line.
@@ -142,13 +142,13 @@ fn dialogs(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
     crate::dialogs::show(app, ui.ctx());
 }
 
-/// The active document written to `Poster.mostvector` in a folder of its own named after `tag`
+/// The active document written to `Poster.acbrnvector` in a folder of its own named after `tag`
 /// → (the folder, the file).
 fn saved_document(app: &mut VectorcraftApp, tag: &str) -> (std::path::PathBuf, String) {
     let b64 = app.run("document.serialize", json!({})).unwrap()["dataBase64"].as_str().unwrap().to_string();
     let dir = std::env::temp_dir().join(format!("vc-picks-{tag}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let file = dir.join("Poster.mostvector");
+    let file = dir.join("Poster.acbrnvector");
     std::fs::write(&file, vectorcraft_format::base64_decode(&b64).unwrap()).unwrap();
     (dir, file.to_string_lossy().into_owned())
 }
@@ -480,7 +480,7 @@ fn preset_dialogs_export_asks_off_the_ui_thread() {
 #[test]
 fn a_sheets_answer_given_its_extension_asks_before_replacing() {
     let (mut app, shown, written) = app();
-    app.services.exists = Some(Box::new(|p: &str| p == "/art/card.mostvector"));
+    app.services.exists = Some(Box::new(|p: &str| p == "/art/card.acbrnvector"));
     app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
     assert!(app.run("file.save", json!({})).is_err());
     shown.answer(&["/art/card"]);
@@ -490,7 +490,7 @@ fn a_sheets_answer_given_its_extension_asks_before_replacing() {
     poll(&mut app);
     assert_eq!(app.ui.status, "");
     crate::dialogs::confirm(&mut app).unwrap();
-    assert_eq!(*written.borrow(), ["/art/card.mostvector"]);
+    assert_eq!(*written.borrow(), ["/art/card.acbrnvector"]);
     assert!(shown.requests().is_empty(), "{:?}", shown.requests());
 }
 
@@ -755,7 +755,7 @@ fn save_changes_answers_for_its_own_document() {
     modified(&mut app);
     app.run("file.new", json!({"width": 100, "height": 80})).unwrap();
     modified(&mut app);
-    app.session.active_mut().unwrap().path = Some("/art/c.mostvector".into());
+    app.session.active_mut().unwrap().path = Some("/art/c.acbrnvector".into());
     let uids: Vec<u64> = app.session.documents().iter().map(|d| d.uid).collect();
     app.run("file.closeAll", json!({})).unwrap();
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.fields["uid"].clone()), Some(json!(uids[1])), "asks about A");
@@ -763,9 +763,9 @@ fn save_changes_answers_for_its_own_document() {
     assert!(crate::dialogs::confirm(&mut app).is_err());
     assert!(matches!(shown.requests().as_slice(), [PickRequest::Save(_)]));
     app.run("file.close", json!({"index": 0})).unwrap();
-    shown.answer(&["/art/a.mostvector"]);
+    shown.answer(&["/art/a.acbrnvector"]);
     poll(&mut app);
-    assert_eq!(*written.borrow(), ["/art/a.mostvector"], "{}", app.ui.status);
+    assert_eq!(*written.borrow(), ["/art/a.acbrnvector"], "{}", app.ui.status);
     assert_eq!(app.session.documents().iter().map(|d| d.uid).collect::<Vec<_>>(), [uids[2]], "A closed, C untouched");
     let d = app.ui.dialog.as_ref().expect("Save Changes asks about C next");
     assert_eq!((d.kind.as_str(), &d.fields["uid"]), (crate::unsaved::KIND, &json!(uids[2])));
@@ -1077,7 +1077,7 @@ fn missing_fonts_says_why_the_folder_picked_wasnt_searched() {
     let root = std::fs::canonicalize(vectorcraft_testkit::temp_dir("missing-fonts-refused")).unwrap();
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     app.run("text.create", json!({"x": 10, "y": 40, "text": "Type", "font": "Findme Sans 3"})).unwrap();
-    let doc = root.join("doc.mostvector");
+    let doc = root.join("doc.acbrnvector");
     app.run("document.save", json!({"path": doc.to_string_lossy()})).unwrap();
     app.session.execute("file.close", &json!({})).unwrap();
     crate::io::open_path(&mut app, &doc.to_string_lossy()).unwrap();
@@ -1102,6 +1102,6 @@ fn missing_fonts_says_why_the_folder_picked_wasnt_searched() {
     }
     assert_eq!(app.ui.dialog.as_ref().map(|d| d.str("state")).as_deref(), Some("failed"));
     let text = crate::tests_labels::painted_text(&mut app, |app, ui| crate::dialogs::show(app, ui.ctx()));
-    assert!(text.contains("Most Vector doesn't search other apps' or the system's folders"), "{text}");
+    assert!(text.contains("A.CBRN! Vector doesn't search other apps' or the system's folders"), "{text}");
     assert!(!text.contains("Not found"), "the folder wasn't searched: {text}");
 }

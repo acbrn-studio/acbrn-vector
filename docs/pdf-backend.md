@@ -1,4 +1,4 @@
-<!-- Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
 # PDF backend
 
 PDF writing uses `craft-pdf` from `storytold/craft-libs`, pinned to
@@ -10,9 +10,9 @@ PDF test fixtures enable `simple-text` through a dev dependency.
 The PDF crate explicitly retains the `flate2` `zlib-rs` feature previously supplied
 by the registry reader, preserving compressed export bytes and their derived document IDs.
 
-Most Vector owns document traversal, drawing, font selection and embedding policy, colour
+A.CBRN! Vector owns document traversal, drawing, font selection and embedding policy, colour
 conversion, presets, page boxes, layers, editing data, postprocessing and print composition.
-Editable import keeps its Most Vector adapter, layer routing, colour policy and text decisions.
+Editable import keeps its A.CBRN! Vector adapter, layer routing, colour policy and text decisions.
 Desktop printer submission remains in `craft-print`.
 
 The shared writer vendors Krilla 0.8.2 with an unwind-safe cleanup and poisoning patch.
@@ -26,10 +26,10 @@ its upstream provenance and authored patch are recorded in the shared repository
 
 Export and print construction, drawing and postprocessing run inside the shared native
 unwind guard. These guards do not catch WASM aborts or process-wide allocation failures.
-Most Vector retains its finite-coordinate checks and the existing behavior that omits art
+A.CBRN! Vector retains its finite-coordinate checks and the existing behavior that omits art
 outside the writer's supported coordinate range. Font preparation checks the shared
 512 MiB per-font copy limit and variation coordinates before allocation; failure preserves
-Most Vector's reported outline fallback. The writer is not a peak-memory or runtime budget.
+A.CBRN! Vector's reported outline fallback. The writer is not a peak-memory or runtime budget.
 
 PDF reading uses the same shared revision's patched Hayro syntax 0.7.2, interpreter 0.7.0
 and JBIG2 0.3.0. This snapshot also retains CCITT 0.3.0 and JPEG 2000 0.3.5.

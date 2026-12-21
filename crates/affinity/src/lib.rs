@@ -1,7 +1,7 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Reader for native Affinity documents (`.af`, and `.afdesign`/`.afphoto`/`.afpub` from
 //! Affinity 1 and 2): the archive container, the tagged object stream in `doc.dat`, and the
-//! subset of the document model Most Vector imports.
+//! subset of the document model A.CBRN! Vector imports.
 //!
 //! Layouts follow the MIT-licensed afread reference and were checked against public documents
 //! saved by Affinity 1.x to 3.x (container versions 8 to 12); see the crate README for provenance

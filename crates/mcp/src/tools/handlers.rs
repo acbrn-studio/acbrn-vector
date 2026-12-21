@@ -28,7 +28,7 @@ pub(super) fn need_ui(b: &dyn Backend, tool: &str) -> Result<(), String> {
         Ok(())
     } else {
         Err(format!(
-            "`{tool}` needs the desktop app: run `vectorcraft --control 7979` and start the server with `most-vector-cli mcp --connect 127.0.0.1:7979`"
+            "`{tool}` needs the desktop app: run `vectorcraft --control 7979` and start the server with `acbrn-vector-cli mcp --connect 127.0.0.1:7979`"
         ))
     }
 }

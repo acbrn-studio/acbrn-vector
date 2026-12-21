@@ -1,10 +1,10 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Brush libraries (Window → Brush Libraries, the Brushes panel's library button): read-only sets
 //! of brushes the library panel shows. A library is a document holding the brushes with the
 //! resources their art uses (patterns, symbols, swatches, graphic styles, images); saved, it is a
-//! native `.mostvector` file, which File › Open also opens. The built-in libraries are generated
-//! here ([`BUILTIN`]); User Defined ones are the `.mostvector` files in the user library folder
-//! ([`Libraries`]), and Other Library… loads the brushes of any document Most Vector opens.
+//! native `.acbrnvector` file, which File › Open also opens. The built-in libraries are generated
+//! here ([`BUILTIN`]); User Defined ones are the `.acbrnvector` files in the user library folder
+//! ([`Libraries`]), and Other Library… loads the brushes of any document A.CBRN! Vector opens.
 //! `brush.addFromLibrary` copies brushes into the document; `brush.saveLibrary` writes the
 //! document's.
 
@@ -28,10 +28,10 @@ use super::{CommandSpec, Result, Session, always, bad, bool_or, cmd, has_doc, st
 /// What a saved brush library is WRITTEN as: a native document, our extension.
 ///
 /// It used to be `vectorcraft_format::EXTENSION`, which is the original brand's. The remarking
-/// changed the command's own documentation —it promises "the .mostvector files in the user
+/// changed the command's own documentation —it promises "the .acbrnvector files in the user
 /// library folder"— but not this constant, so the panel scanned for one extension while the docs
 /// named another, and every library the user saved came out branded as theirs.
-pub const BRUSHES_EXT: &str = vectorcraft_format::EXTENSION_MOST;
+pub const BRUSHES_EXT: &str = vectorcraft_format::EXTENSION_ACBRN;
 
 /// What the user library folder is SCANNED for: ours, plus the original brand's, so the
 /// libraries an earlier build saved keep appearing in the panel.
@@ -44,7 +44,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Brush Libraries",
             [],
             None,
-            "{} → {libraries: [{id, name, category: \"builtIn\"|\"user\" (User Defined: the .mostvector files in the user library folder, rescanned now)|\"loaded\" (brush.loadLibrary), count, path?}], userFolder} every brush library the library panel opens, in menu order",
+            "{} → {libraries: [{id, name, category: \"builtIn\"|\"user\" (User Defined: the .acbrnvector files in the user library folder, rescanned now)|\"loaded\" (brush.loadLibrary), count, path?}], userFolder} every brush library the library panel opens, in menu order",
             always,
             list
         ),
@@ -71,7 +71,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Save Brush Library…",
             ["Window", "Brushes"],
             None,
-            "{path?, names?: [brush names] (default: all), name?: library name (default: the document's), user?: false (save into the user library folder, listed under User Defined)} save the document's brushes, with the resources their art uses, as a brush library: a .mostvector document holding only them → {path, count, library?: id when saved to the user folder}; without path or user → {dataBase64: the file's bytes, count}",
+            "{path?, names?: [brush names] (default: all), name?: library name (default: the document's), user?: false (save into the user library folder, listed under User Defined)} save the document's brushes, with the resources their art uses, as a brush library: a .acbrnvector document holding only them → {path, count, library?: id when saved to the user folder}; without path or user → {dataBase64: the file's bytes, count}",
             has_doc,
             save
         ),
@@ -80,7 +80,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Other Library…",
             ["Window", "Brush Libraries"],
             None,
-            "{path? | data?: file text | dataBase64?, name?: file name (default: the path's)} load the brushes of any document Most Vector opens (see document.formats; one without brushes of its own has the default ones), a saved brush library included, for the library panel (Window → Brush Libraries lists it until the app quits; a file of the user library folder, or a file with the same bytes as one there, opens as that User Defined library) → {library: id, name, count}",
+            "{path? | data?: file text | dataBase64?, name?: file name (default: the path's)} load the brushes of any document A.CBRN! Vector opens (see document.formats; one without brushes of its own has the default ones), a saved brush library included, for the library panel (Window → Brush Libraries lists it until the app quits; a file of the user library folder, or a file with the same bytes as one there, opens as that User Defined library) → {library: id, name, count}",
             always,
             load
         ),

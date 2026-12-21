@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Data Recovery: `file.recovery.save/list/restore/discard`, copies removed on save, revert and
 //! close, complex documents skipped, each app's own area (another running app's copies are never
 //! offered: locks, heartbeats, announcements; a paused app repairs its copies), and the folder
@@ -30,7 +30,7 @@ fn session() -> (Session, Arc<MemoryStore>) {
 /// The copies in the store, without their areas.
 fn copies(store: &dyn RecoveryStore) -> Vec<String> {
     let mut v: Vec<String> =
-        store.list().unwrap().iter().filter_map(|n| n.strip_suffix(".mostvector")).map(|n| n.split_once('/').unwrap().1.to_string()).collect();
+        store.list().unwrap().iter().filter_map(|n| n.strip_suffix(".acbrnvector")).map(|n| n.split_once('/').unwrap().1.to_string()).collect();
     v.sort();
     v
 }
@@ -69,8 +69,8 @@ fn recovery_save_writes_modified_documents_once() {
     assert_eq!(r["saved"].as_array().unwrap().len(), 1, "{r}");
     let area = s.recovery.own_area().unwrap().to_string();
     assert_eq!(r["saved"][0]["file"], format!("{area}/Untitled-1-1"));
-    assert_eq!(store.list().unwrap(), [format!("{area}/Untitled-1-1.json"), format!("{area}/Untitled-1-1.mostvector")]);
-    let doc = store.read(&format!("{area}/Untitled-1-1.mostvector")).unwrap();
+    assert_eq!(store.list().unwrap(), [format!("{area}/Untitled-1-1.json"), format!("{area}/Untitled-1-1.acbrnvector")]);
+    let doc = store.read(&format!("{area}/Untitled-1-1.acbrnvector")).unwrap();
     assert_eq!(vectorcraft_format::load(&doc).unwrap().node_count(), s.documents()[0].doc.node_count());
     // Unchanged since: nothing written again.
     let again = s.execute("file.recovery.save", &json!({})).unwrap();
@@ -363,21 +363,21 @@ fn folder_areas_are_locked_by_running_apps() {
     let mut a = app(true);
     a.execute("file.recovery.save", &json!({})).unwrap();
     let area = a.recovery.own_area().unwrap().to_string();
-    assert!(dir.join(&area).join(".lock").is_file() && dir.join(&area).join("Untitled-1-1.mostvector").is_file());
+    assert!(dir.join(&area).join(".lock").is_file() && dir.join(&area).join("Untitled-1-1.acbrnvector").is_file());
     // The lock file is held: another app (another handle) can't take it.
     let store = FolderStore::new(&dir);
     assert!(matches!(store.lock(&area), Ok(cmd::recovery::Lock::Busy)));
     let mut b = app(false);
     assert!(offered(&mut b).is_empty());
     assert!(b.execute("file.recovery.discard", &json!({})).unwrap()["discarded"].as_array().unwrap().is_empty());
-    assert!(dir.join(&area).join("Untitled-1-1.mostvector").is_file());
+    assert!(dir.join(&area).join("Untitled-1-1.acbrnvector").is_file());
     // A crashes (its handle closes): B offers its copy, and restoring it tidies A's folder away.
     drop(a);
     assert_eq!(offered(&mut b), ["Untitled-1"]);
     b.execute("file.recovery.restore", &json!({})).unwrap();
     assert!(!dir.join(&area).exists(), "the crashed app's folder is removed");
     let mine = b.recovery.own_area().unwrap().to_string();
-    assert!(dir.join(&mine).join("Untitled-1-1.mostvector").is_file());
+    assert!(dir.join(&mine).join("Untitled-1-1.acbrnvector").is_file());
     // An empty folder a crash left (no copies) is tidied by the next list.
     std::fs::create_dir_all(dir.join("123-1")).unwrap();
     std::fs::write(dir.join("123-1").join(".lock"), b"").unwrap();
@@ -403,7 +403,7 @@ fn the_folder_store_makes_owner_only_folders() {
     // A store folder that doesn't exist yet is made with the first copy, owner-only like its area.
     let new = base.join("new");
     let store = FolderStore::new(&new);
-    store.write("1-1/Untitled-1-1.mostvector", b"copy").unwrap();
+    store.write("1-1/Untitled-1-1.acbrnvector", b"copy").unwrap();
     assert_eq!(mode(&new), 0o700);
     assert_eq!(mode(&new.join("1-1")), 0o700);
     assert!(matches!(store.lock("1-2"), Ok(cmd::recovery::Lock::Held(_))));
@@ -412,7 +412,7 @@ fn the_folder_store_makes_owner_only_folders() {
     let picked = base.join("picked");
     std::fs::create_dir_all(&picked).unwrap();
     std::fs::set_permissions(&picked, std::fs::Permissions::from_mode(0o755)).unwrap();
-    FolderStore::new(&picked).write("2-1/Untitled-1-1.mostvector", b"copy").unwrap();
+    FolderStore::new(&picked).write("2-1/Untitled-1-1.acbrnvector", b"copy").unwrap();
     assert_eq!(mode(&picked), 0o755);
     assert_eq!(mode(&picked.join("2-1")), 0o700);
     let _ = std::fs::remove_dir_all(&base);
@@ -425,10 +425,10 @@ fn the_folder_store_reads_no_linked_entries() {
     let base = std::env::temp_dir().join(format!("vc-recovery-links-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&base);
     let store = FolderStore::new(&base);
-    store.write("1-1/Untitled-1-1.mostvector", b"copy").unwrap();
+    store.write("1-1/Untitled-1-1.acbrnvector", b"copy").unwrap();
     std::fs::write(base.join("outside"), b"private").unwrap();
     std::os::unix::fs::symlink(base.join("outside"), base.join("1-1").join("img")).unwrap();
-    assert_eq!(store.read("1-1/Untitled-1-1.mostvector").unwrap(), b"copy");
+    assert_eq!(store.read("1-1/Untitled-1-1.acbrnvector").unwrap(), b"copy");
     assert!(store.read("1-1/img").is_err());
     let _ = std::fs::remove_dir_all(&base);
 }
@@ -437,7 +437,7 @@ fn the_folder_store_reads_no_linked_entries() {
 fn saving_reverting_or_closing_removes_the_copy() {
     let dir = std::env::temp_dir().join(format!("vc-recovery-save-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    let path = dir.join("doc.mostvector").to_string_lossy().to_string();
+    let path = dir.join("doc.acbrnvector").to_string_lossy().to_string();
     // Save to a file.
     let (mut s, store) = session();
     s.execute("file.recovery.save", &json!({})).unwrap();
@@ -466,7 +466,7 @@ fn saving_reverting_or_closing_removes_the_copy() {
     assert!(copies(store.as_ref()).is_empty());
     let st = s2.doc().unwrap();
     assert!(!st.recovered && !st.is_dirty());
-    assert_eq!(st.title(), "doc.mostvector");
+    assert_eq!(st.title(), "doc.acbrnvector");
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -522,7 +522,7 @@ fn discard_deletes_copies_left_behind_only() {
     let r = s.execute("file.recovery.discard", &json!({})).unwrap();
     assert_eq!(r["discarded"], json!([format!("{crashed}/Untitled-1-1")]));
     let mine = s.recovery.own_area().unwrap();
-    assert_eq!(store.list().unwrap(), [format!("{mine}/Untitled-1-1.json"), format!("{mine}/Untitled-1-1.mostvector")]);
+    assert_eq!(store.list().unwrap(), [format!("{mine}/Untitled-1-1.json"), format!("{mine}/Untitled-1-1.acbrnvector")]);
 }
 
 #[test]
@@ -539,9 +539,9 @@ fn without_a_store_the_commands_say_where_to_set_one() {
     s.execute("shape.rectangle", &json!({"x": 0, "y": 0, "width": 5, "height": 5})).unwrap();
     s.execute("file.recovery.save", &json!({})).unwrap();
     let area = dir.join(s.recovery.own_area().unwrap());
-    assert!(area.join("Untitled-1-1.mostvector").is_file() && area.join("Untitled-1-1.json").is_file());
+    assert!(area.join("Untitled-1-1.acbrnvector").is_file() && area.join("Untitled-1-1.json").is_file());
     s.execute("file.close", &json!({})).unwrap();
-    assert!(!area.join("Untitled-1-1.mostvector").exists());
+    assert!(!area.join("Untitled-1-1.acbrnvector").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -611,7 +611,7 @@ fn images_are_kept_apart_and_written_again_only_when_they_change() {
     assert_eq!(store.images_written().len(), 1);
     let area = s.recovery.own_area().unwrap().to_string();
     // The document entry doesn't hold the image.
-    let doc = store.read(&format!("{area}/Untitled-1-1.mostvector")).unwrap();
+    let doc = store.read(&format!("{area}/Untitled-1-1.acbrnvector")).unwrap();
     assert!(vectorcraft_format::load(&doc).unwrap().images.is_empty());
     // An edit that leaves the image alone: the copy is written again, its image isn't.
     s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 50, "height": 20})).unwrap();
@@ -678,7 +678,7 @@ fn copies_from_before_images_were_kept_apart_still_restore() {
     let d = vectorcraft_doc::Document::clone(&s.doc().unwrap().doc);
     let images = images_of(&s);
     drop(s);
-    store.write("1-1/Old-1.mostvector", &vectorcraft_format::save_file(&d)).unwrap();
+    store.write("1-1/Old-1.acbrnvector", &vectorcraft_format::save_file(&d)).unwrap();
     store.write("1-1/Old-1.json", br#"{"title": "Old", "format": "vectorcraft", "saved": 5}"#).unwrap();
     let mut s = relaunch(&store);
     assert_eq!(restored(s.execute("file.recovery.restore", &json!({})).unwrap()), 1);
@@ -705,7 +705,7 @@ impl RecoveryStore for DiesAfterDocument {
             return Err("the app is gone".into());
         }
         self.inner.write(name, bytes)?;
-        if name.ends_with(".mostvector") {
+        if name.ends_with(".acbrnvector") {
             self.dead.store(true, std::sync::atomic::Ordering::Relaxed);
         }
         Ok(())

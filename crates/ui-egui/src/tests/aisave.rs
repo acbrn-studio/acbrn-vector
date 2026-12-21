@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Save As .ai in the app: the options dialog, then a PDF-compatible file, which reopens as the
 //! document and saves as .ai again (without asking); Save a Copy as .ai leaves the document's path
 //! alone.
@@ -35,7 +35,7 @@ fn save_as_ai_writes_a_pdf_that_reopens_editable() {
 #[test]
 fn save_a_copy_as_ai_keeps_the_path() {
     let (mut app, written) = app("/tmp/copy.ai");
-    app.session.doc_mut().unwrap().path = Some("/tmp/doc.mostvector".into());
+    app.session.doc_mut().unwrap().path = Some("/tmp/doc.acbrnvector".into());
     // Save a Copy asks for the .ai options like Save As (#3141), then writes.
     let r = app.run("file.saveCopy", json!({"compression": {"compressText": false}})).unwrap();
     assert_eq!(r["pending"], "saveOptions", "{r}");
@@ -43,7 +43,7 @@ fn save_a_copy_as_ai_keeps_the_path() {
     let w = written.borrow();
     assert_eq!(w[0].0, "/tmp/copy.ai");
     assert!(vectorcraft_pdf::editing(&w[0].1).is_some_and(|e| e.intact));
-    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.mostvector"));
+    assert_eq!(app.session.active().unwrap().path.as_deref(), Some("/tmp/doc.acbrnvector"));
 }
 
 /// A document last saved as legacy version 7 .ai: Save a Copy as .ai asks for the options (Version

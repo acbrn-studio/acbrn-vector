@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 /// With more tabs than fit, the strip starts late enough to show the active one (#746).
 #[test]
 fn the_active_tab_stays_in_view() {
@@ -323,7 +323,7 @@ fn background_activity_keeps_the_status_message_origin() {
     crate::background::run(
         &mut app,
         true,
-        "Saving test.mostvector".to_owned(),
+        "Saving test.acbrnvector".to_owned(),
         None,
         move |_| {
             rx.recv().unwrap();
@@ -336,11 +336,11 @@ fn background_activity_keeps_the_status_message_origin() {
     )
     .unwrap();
     let busy = status_readout_frame(&mut app, &ctx, 1400.0);
-    let message = status_text(&busy, "Saving test.mostvector");
+    let message = status_text(&busy, "Saving test.acbrnvector");
     assert_eq!((before.at, before.clip), (message.at, message.clip));
     crate::background::run(&mut app, true, "Exporting test.svg".to_owned(), None, |_| Ok(json!({})), |_, result| result).unwrap();
     let several = status_readout_frame(&mut app, &ctx, 1400.0);
-    let message = status_text(&several, "Saving test.mostvector");
+    let message = status_text(&several, "Saving test.acbrnvector");
     assert!(message.text.ends_with("(+1)"));
     assert_eq!((before.at, before.clip), (message.at, message.clip));
     let tree = crate::widgets::accessibility_tests::tree(|ui| super::status_bar(&mut app, ui));
@@ -498,7 +498,7 @@ fn the_artboard_navigator_goes_to_artboards_and_fitting_shows_the_current_one() 
     assert!(app.run("view.goToArtboard", json!({"index": "sideways"})).is_err());
 }
 
-/// mapachstudio/most-vector#2719: status-bar 100% matches Actual Size when Display Print Size is on.
+/// acbrn-studio/acbrn-vector#2719: status-bar 100% matches Actual Size when Display Print Size is on.
 #[test]
 fn set_zoom_100_matches_actual_size_with_display_print_size() {
     let mut app = crate::VectorcraftApp::new(Session::new(), Default::default());
@@ -1245,17 +1245,17 @@ fn without_the_preference_the_mark_stays() {
 
 #[test]
 fn window_title_with_no_document_is_the_app_name() {
-    assert_eq!(super::window_title(&title_test_app(true)), "Most Vector");
+    assert_eq!(super::window_title(&title_test_app(true)), "A.CBRN! Vector");
 }
 
 #[test]
 fn window_title_follows_the_active_file() {
     let mut app = title_test_app(true);
     app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
-    assert_eq!(super::window_title(&app), "foo.svg \u{2014} Most Vector");
+    assert_eq!(super::window_title(&app), "foo.svg \u{2014} A.CBRN! Vector");
     // Unsaved changes gain a `*` prefix, like the `*` in the document tabs.
     app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
-    assert_eq!(super::window_title(&app), "*foo.svg \u{2014} Most Vector");
+    assert_eq!(super::window_title(&app), "*foo.svg \u{2014} A.CBRN! Vector");
 }
 
 #[test]
@@ -1289,11 +1289,11 @@ fn sync_window_title_sends_only_on_change() {
     let ctx = egui::Context::default();
     crate::theme::install_fonts(&ctx);
     super::sync_window_title(&mut app, &ctx);
-    assert_eq!(app.last_window_title, "Most Vector");
+    assert_eq!(app.last_window_title, "A.CBRN! Vector");
     let mut out = ctx.run_ui(egui::RawInput::default(), |_| {});
     out.textures_delta.clear();
     let cmds = out.viewport_output.remove(&egui::ViewportId::ROOT).map(|v| v.commands).unwrap_or_default();
-    assert!(cmds.iter().any(|c| matches!(c, egui::ViewportCommand::Title(t) if t == "Most Vector")), "{cmds:?}");
+    assert!(cmds.iter().any(|c| matches!(c, egui::ViewportCommand::Title(t) if t == "A.CBRN! Vector")), "{cmds:?}");
     // Same document state again: the cached title stops a repeat command.
     super::sync_window_title(&mut app, &ctx);
     let mut out = ctx.run_ui(egui::RawInput::default(), |_| {});
@@ -1302,7 +1302,7 @@ fn sync_window_title_sends_only_on_change() {
     assert!(!cmds.iter().any(|c| matches!(c, egui::ViewportCommand::Title(_))), "repeat Title: {cmds:?}");
     app.run("file.new", json!({"width": 100, "height": 100, "name": "foo.svg"})).unwrap();
     super::sync_window_title(&mut app, &ctx);
-    assert_eq!(app.last_window_title, "foo.svg \u{2014} Most Vector");
+    assert_eq!(app.last_window_title, "foo.svg \u{2014} A.CBRN! Vector");
 }
 /// Draw actual tabs, including the same per-frame view synchronization as the app.
 fn artboard_document_tabs_frame(app: &mut crate::VectorcraftApp, ctx: &egui::Context, events: Vec<egui::Event>) -> Vec<egui::Rect> {

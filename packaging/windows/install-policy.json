@@ -1,38 +1,38 @@
 {
-  "id": "most-vector",
-  "name": "Most Vector",
+  "id": "acbrn-vector",
+  "name": "A.CBRN! Vector",
   "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
   "sources": [
-    "most-vector.wxs"
+    "acbrn-vector.wxs"
   ],
-  "icon": "assets/app-icon/most-vector.ico",
+  "icon": "assets/app-icon/acbrn-vector.ico",
   "localization": [
-    "most-vector.en-us.wxl"
+    "acbrn-vector.en-us.wxl"
   ],
   "extensions": [
     "UI",
     "Util"
   ],
   "payloads": [
-    "most-vector-cli.exe",
-    "most-vector.exe"
+    "acbrn-vector-cli.exe",
+    "acbrn-vector.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\most-vector.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\acbrn-vector.exe",
       "",
       "[#VectorcraftExe]"
     ],
     [
       "-1",
-      "Software\\Most Vector",
+      "Software\\A.CBRN! Vector",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\Most Vector",
+      "Software\\A.CBRN! Vector",
       "DesktopShortcut",
       "#1"
     ]

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! TIFF export (baseline TIFF 6.0): little-endian (`II`) or big-endian (`MM`), strips of about
 //! 8 KiB stored as they are, LZW-compressed (weezl, with TIFF's early code-size switch) or
 //! PackBits; black and white, grey, RGB or CMYK (separated, ink amounts) samples with an optional
@@ -224,7 +224,7 @@ pub fn write(img: &Image, l: &Layout) -> Result<Vec<u8>, String> {
         (284, Values::Short(vec![1])),
         // Inches.
         (296, Values::Short(vec![2])),
-        (305, Values::Ascii(b"Most Vector\0".to_vec())),
+        (305, Values::Ascii(b"A.CBRN! Vector\0".to_vec())),
     ];
     if img.photometric == Photometric::Separated {
         // InkSet: CMYK.

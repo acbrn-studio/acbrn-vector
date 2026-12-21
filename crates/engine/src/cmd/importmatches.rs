@@ -1,5 +1,5 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
-//! What names and codes in other apps' files stand for in Most Vector, as the user confirmed them on
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+//! What names and codes in other apps' files stand for in A.CBRN! Vector, as the user confirmed them on
 //! import: a shortcut set's entry names, and its key and modifier codes. They are kept with the
 //! preferences on the user's machine, so a later import proposes them and asks only about the rest
 //! (`importMatches.*`).
@@ -20,7 +20,7 @@ const MAX_TEXT: usize = 1024;
 /// modifier codes.
 pub const KINDS: &[&str] = &["name", "key", "modifiers"];
 
-/// A name or code in another app's file and what it stands for in Most Vector
+/// A name or code in another app's file and what it stands for in A.CBRN! Vector
 /// ([`crate::Prefs::import_matches`]). Missing fields read as empty, so a preferences file with a
 /// damaged match still loads.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -55,7 +55,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Remember Import Matches",
             [],
             None,
-            "{matches: [{kind: name|key|modifiers, name: as the file writes it (codes in decimal), target: a command id, tool:<id> or panel:<id> (name), a key as Edit › Keyboard Shortcuts writes it (key), modifiers as it writes them, such as Cmd+Shift (modifiers), \"\" for no equivalent (no modifiers for kind modifiers), or null to forget the match, label?}]} remember what names and codes in another app's file stand for in Most Vector, for later imports (at most 20,000 matches; names, targets and labels up to 1,024 bytes) → {count}",
+            "{matches: [{kind: name|key|modifiers, name: as the file writes it (codes in decimal), target: a command id, tool:<id> or panel:<id> (name), a key as Edit › Keyboard Shortcuts writes it (key), modifiers as it writes them, such as Cmd+Shift (modifiers), \"\" for no equivalent (no modifiers for kind modifiers), or null to forget the match, label?}]} remember what names and codes in another app's file stand for in A.CBRN! Vector, for later imports (at most 20,000 matches; names, targets and labels up to 1,024 bytes) → {count}",
             always,
             set
         ),

@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! The desktop app's logger: `log::` records go to standard error and to a log file.
 //!
 //! Without a logger every `log::warn!`/`log::error!` in the workspace (the graphics adapter, a
@@ -6,9 +6,9 @@
 //! has no terminal, so the file is what a bug report can attach: `<settings dir>/logs/vectorcraft.log`,
 //! next to the preferences (`prefs_path` in `main.rs`). Each start moves the previous log to
 //! `vectorcraft.1.log` (and that one to `.2`), so the log of a run that crashed survives the next
-//! launch. Runs without preferences (`MOST_VECTOR_NO_PREFS`) log to standard error only.
+//! launch. Runs without preferences (`ACBRN_VECTOR_NO_PREFS`) log to standard error only.
 //!
-//! Levels: `info` for Most Vector's own crates, `warn` for everything else (wgpu and naga are
+//! Levels: `info` for A.CBRN! Vector's own crates, `warn` for everything else (wgpu and naga are
 //! chatty). `RUST_LOG` replaces that with env_logger-style directives: `debug`,
 //! `warn,vectorcraft_render=trace`, `wgpu_core=info`. A directive ending in `*` matches every
 //! target that starts with it (`vectorcraft*=debug`).
@@ -17,7 +17,7 @@
 //! written once the file is attached. Writing never panics: a file that can't be created or
 //! written leaves standard error as the only sink.
 //!
-//! This is the desktop app's logger only. `most-vector-cli mcp` installs its own
+//! This is the desktop app's logger only. `acbrn-vector-cli mcp` installs its own
 //! (`vectorcraft_mcp::logging`, MCP `notifications/message`); the two never share a process.
 
 use std::fs::File;

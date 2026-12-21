@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! The interpreter: the operand and dictionary stacks, running objects and procedures, and the
 //! operators that don't draw (stack, arithmetic, control, composites, dictionaries).
 //!
@@ -1162,7 +1162,7 @@ impl<'a> Interp<'a> {
             Version => self.push(Obj::string(b"3010".to_vec()))?,
             Revision => self.push(Obj::Int(1))?,
             SerialNumber => self.push(Obj::Int(0))?,
-            Product => self.push(Obj::string(b"Most Vector".to_vec()))?,
+            Product => self.push(Obj::string(b"A.CBRN! Vector".to_vec()))?,
             RealTime | UserTime => self.push(Obj::Int(0))?,
             Print | EqPrint | EqEqPrint => {
                 self.pop()?;

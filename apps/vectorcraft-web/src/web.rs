@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! The browser shell: web `Services`, drag-and-drop, pasted pictures and files, the eframe web
 //! runner, and starting again with new graphics when the page loses them (#369).
 
@@ -115,7 +115,7 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                 let loss = GraphicsLoss::default();
                 watch_canvas(&page, &loss, ctx);
                 if let Some(rs) = &cc.wgpu_render_state {
-                    log::info!("most-vector-web: wgpu backend {:?}", rs.adapter.get_info().backend);
+                    log::info!("acbrn-vector-web: wgpu backend {:?}", rs.adapter.get_info().backend);
                     let (loss, ctx) = (loss.clone(), ctx.clone());
                     rs.device.set_device_lost_callback(move |reason, msg| loss.report(&ctx, format!("{reason:?}: {msg}")));
                 }
@@ -131,11 +131,11 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
                         app
                     }
                     None => {
-                        // `window.mostvector`: the page's control channel (crate::api).
+                        // `window.acbrnvector`: the page's control channel (crate::api).
                         let (control_tx, control_rx) = std::sync::mpsc::channel();
                         crate::api::connect(Some(control_tx), host.inbox.clone(), ctx.clone());
                         if let Err(e) = crate::api::install() {
-                            log::error!("most-vector-web: couldn't install window.mostvector: {}", js_err(e));
+                            log::error!("acbrn-vector-web: couldn't install window.acbrnvector: {}", js_err(e));
                         }
                         VectorcraftApp::new(Session::new(), services).with_control(control_rx)
                     }
@@ -147,15 +147,15 @@ async fn run(host: Host, canvas: web_sys::HtmlCanvasElement, moving: Option<Movi
     match (result, kept) {
         (Ok(()), _) => {
             if let Err(e) = crate::pencil::install(&runner, &pen_canvas, &pointers) {
-                log::error!("most-vector-web: no pen input: {}", js_err(e));
+                log::error!("acbrn-vector-web: no pen input: {}", js_err(e));
             }
             if let Some(el) = element(LOADING_ID) {
                 el.remove();
             }
         }
-        (Err(e), None) => notice(&[&format!("Most Vector failed to start: {}", js_err(e)), "A browser with WebGPU or WebGL2 is required."]),
+        (Err(e), None) => notice(&[&format!("A.CBRN! Vector failed to start: {}", js_err(e)), "A browser with WebGPU or WebGL2 is required."]),
         (Err(e), Some(kept)) => {
-            log::error!("most-vector-web: couldn't restart the graphics: {}", js_err(e));
+            log::error!("acbrn-vector-web: couldn't restart the graphics: {}", js_err(e));
             give_up(slot.borrow_mut().take(), kept);
         }
     }
@@ -172,7 +172,7 @@ fn web_options() -> eframe::WebOptions {
     options
 }
 
-/// Tell the UI the browser's languages (`?lang=es` in the address first, as `MOST_VECTOR_LOCALE`
+/// Tell the UI the browser's languages (`?lang=es` in the address first, as `ACBRN_VECTOR_LOCALE`
 /// does on the desktop) before the first frame, so the Automatic interface language follows the
 /// browser; and show the loading text in that language.
 fn detect_language() {
@@ -183,7 +183,7 @@ fn detect_language() {
     }
     i18n::set_system_locales(tags.as_slice());
     if let Some(el) = element(LOADING_ID) {
-        el.set_text_content(Some(i18n::message(i18n::system_lang(), "Loading Most Vector…").as_str()));
+        el.set_text_content(Some(i18n::message(i18n::system_lang(), "Loading A.CBRN! Vector…").as_str()));
     }
 }
 
@@ -355,7 +355,7 @@ impl WebShell {
         match canvas {
             Ok(canvas) => wasm_bindgen_futures::spawn_local(run(host, canvas, Some(Moving { app, kept }))),
             Err(e) => {
-                log::error!("most-vector-web: giving up on the graphics: {e}");
+                log::error!("acbrn-vector-web: giving up on the graphics: {e}");
                 let runner = host.runner;
                 wasm_bindgen_futures::spawn_local(async move { runner.destroy() });
                 give_up(Some(app), kept);

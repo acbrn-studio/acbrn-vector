@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Paths stored with linked files and SVG images are followed only on this computer or on the
 //! document's own share (`fileio::document_path`): opening a document, Link Info, watching linked
 //! files, and the images an SVG file links to.
@@ -25,7 +25,7 @@ fn far_reads(seen: &[String]) -> Vec<&String> {
     seen.iter().filter(|p| p.contains("192.0.2.1") || p.starts_with("//") || p.starts_with(r"\\")).collect()
 }
 
-/// A document saved at `dir/doc.mostvector` with one linked image per path in `paths`, each
+/// A document saved at `dir/doc.acbrnvector` with one linked image per path in `paths`, each
 /// showing `dir/pic.png` until its link is set → the document's path.
 fn save_linked(dir: &Folder, paths: &[String]) -> String {
     let pic = dir.file("pic.png");
@@ -37,7 +37,7 @@ fn save_linked(dir: &Folder, paths: &[String]) -> String {
         let Some(NodeKind::Image(im)) = doc.node_mut(*id).map(|n| &mut n.kind) else { panic!("not an image") };
         im.link = Some(vectorcraft_doc::LinkInfo::new(path.clone()));
     }
-    let path = dir.file("doc.mostvector");
+    let path = dir.file("doc.acbrnvector");
     std::fs::write(&path, vectorcraft_format::save(&doc, false)).unwrap();
     path
 }
@@ -99,8 +99,8 @@ fn a_document_on_a_mapped_drive_is_on_the_share_behind_it() {
     use crate::cmd::fileio::share_of;
     // craft-docpath refuses a link on the share when the document is given by its drive letter.
     let link = r"\\server\share\img\logo.png";
-    assert_eq!(craft_docpath::resolve(link, Some(std::path::Path::new(r"Z:\jobs\doc.mostvector"))), Err(craft_docpath::Refused::Network));
-    assert!(craft_docpath::resolve(link, Some(std::path::Path::new(r"\\server\share\jobs\doc.mostvector"))).is_ok());
+    assert_eq!(craft_docpath::resolve(link, Some(std::path::Path::new(r"Z:\jobs\doc.acbrnvector"))), Err(craft_docpath::Refused::Network));
+    assert!(craft_docpath::resolve(link, Some(std::path::Path::new(r"\\server\share\jobs\doc.acbrnvector"))).is_ok());
 
     // The document's path on the share, from its folder's final path.
     let mut asked = vec![];
@@ -108,26 +108,26 @@ fn a_document_on_a_mapped_drive_is_on_the_share_behind_it() {
         asked.push(folder.to_string());
         on_share(folder)
     };
-    assert_eq!(share_of(r"Z:\jobs\doc.mostvector", &mut ask).as_deref(), Some(r"\\server\share\jobs\doc.mostvector"));
-    assert_eq!(share_of(r"Z:\doc.mostvector", &mut ask).as_deref(), Some(r"\\server\share\doc.mostvector"));
-    assert_eq!(share_of("Z:/jobs/doc.mostvector", &mut ask).as_deref(), Some(r"\\server\share\jobs\doc.mostvector"));
+    assert_eq!(share_of(r"Z:\jobs\doc.acbrnvector", &mut ask).as_deref(), Some(r"\\server\share\jobs\doc.acbrnvector"));
+    assert_eq!(share_of(r"Z:\doc.acbrnvector", &mut ask).as_deref(), Some(r"\\server\share\doc.acbrnvector"));
+    assert_eq!(share_of("Z:/jobs/doc.acbrnvector", &mut ask).as_deref(), Some(r"\\server\share\jobs\doc.acbrnvector"));
     assert_eq!(asked, [r"Z:\jobs", r"Z:\", "Z:/jobs"]);
     let unc = |p: &'static str| move |_: &str| Some(std::path::PathBuf::from(p));
-    assert_eq!(share_of(r"Z:\doc.mostvector", unc(r"\\?\unc\server\share\")).as_deref(), Some(r"\\server\share\doc.mostvector"));
+    assert_eq!(share_of(r"Z:\doc.acbrnvector", unc(r"\\?\unc\server\share\")).as_deref(), Some(r"\\server\share\doc.acbrnvector"));
 
     // A folder on a local volume (also behind a `subst` drive), a folder that can't be opened,
     // and a final path without a share name give no path on a share.
-    assert_eq!(share_of(r"C:\art\doc.mostvector", unc(r"\\?\C:\art")), None);
-    assert_eq!(share_of(r"S:\doc.mostvector", unc(r"\\?\D:\real")), None);
-    assert_eq!(share_of(r"Z:\gone\doc.mostvector", |_| None), None);
-    assert_eq!(share_of(r"Z:\doc.mostvector", unc(r"\\?\UNC\server")), None);
+    assert_eq!(share_of(r"C:\art\doc.acbrnvector", unc(r"\\?\C:\art")), None);
+    assert_eq!(share_of(r"S:\doc.acbrnvector", unc(r"\\?\D:\real")), None);
+    assert_eq!(share_of(r"Z:\gone\doc.acbrnvector", |_| None), None);
+    assert_eq!(share_of(r"Z:\doc.acbrnvector", unc(r"\\?\UNC\server")), None);
     // A document given by its share, or not by a drive, is not looked up.
     for doc in [
-        r"\\server\share\doc.mostvector",
-        r"\\?\Z:\doc.mostvector",
-        "/Users/a/doc.mostvector",
-        "doc.mostvector",
-        "Z:doc.mostvector",
+        r"\\server\share\doc.acbrnvector",
+        r"\\?\Z:\doc.acbrnvector",
+        "/Users/a/doc.acbrnvector",
+        "doc.acbrnvector",
+        "Z:doc.acbrnvector",
         r"Z:\jobs\",
     ] {
         assert_eq!(share_of(doc, |f: &str| panic!("{doc}: looked up {f}")), None, "{doc}");
@@ -178,7 +178,7 @@ fn a_path_on_a_mapped_drive_is_on_the_share_behind_it() {
 #[test]
 fn links_on_a_mapped_drives_share_are_followed() {
     use crate::cmd::fileio::{document_path_with, share_of};
-    let doc = Some(r"Z:\jobs\doc.mostvector");
+    let doc = Some(r"Z:\jobs\doc.acbrnvector");
     let share = |d: &str| share_of(d, on_share);
     // A link on the share behind the drive is followed; one on another share still isn't.
     assert_eq!(document_path_with(r"\\server\share\img\logo.png", doc, share).as_deref(), Ok(r"\\server\share\img\logo.png"));
@@ -201,13 +201,13 @@ fn links_on_a_drive_mapped_to_another_share_are_not_followed() {
     let drive = |p: &str| drive_share_of(p, mapped);
     let refused = Err(craft_docpath::Refused::Network);
     // From a document on this computer, a drive mapped to any share is another computer.
-    let local = Some(r"C:\art\doc.mostvector");
+    let local = Some(r"C:\art\doc.acbrnvector");
     for link in [r"Y:\img\logo.png", r"Z:\logo.png", r"\\?\Y:\logo.png", "file:///Y:/logo.png", r"Y:\gone\logo.png"] {
         assert_eq!(document_path_on(link, local, share, drive), refused, "{link}");
     }
     // Links on a mapped drive are refused from a document on a third share, given by its drive or
     // by its share, and from a document without a path.
-    for doc in [Some(r"W:\jobs\doc.mostvector"), Some(r"\\far\jobs\doc.mostvector"), None] {
+    for doc in [Some(r"W:\jobs\doc.acbrnvector"), Some(r"\\far\jobs\doc.acbrnvector"), None] {
         assert_eq!(document_path_on(r"Y:\img\logo.png", doc, share, drive), refused, "{doc:?}");
         assert_eq!(document_path_on(r"Z:\img\logo.png", doc, share, drive), refused, "{doc:?}");
     }
@@ -221,19 +221,19 @@ fn links_on_the_documents_share_or_this_computer_are_followed() {
     let drive = |p: &str| drive_share_of(p, mapped);
     // Links on the document's share are followed: through another drive mapped to it, by the share's
     // own path, and from the document given by its share.
-    let doc = Some(r"Z:\jobs\doc.mostvector");
+    let doc = Some(r"Z:\jobs\doc.acbrnvector");
     assert_eq!(document_path_on(r"V:\img\logo.png", doc, share, drive).as_deref(), Ok(r"V:\img\logo.png"));
-    let by_share = Some(r"\\server\share\jobs\doc.mostvector");
+    let by_share = Some(r"\\server\share\jobs\doc.acbrnvector");
     assert_eq!(document_path_on(r"Z:\img\logo.png", by_share, share, drive).as_deref(), Ok(r"Z:\img\logo.png"));
     assert_eq!(document_path_on(r"\\server\share\logo.png", doc, share, drive).as_deref(), Ok(r"\\server\share\logo.png"));
     // A document written `\\?\Z:\…` is on the same share.
-    let verbatim = Some(r"\\?\Z:\jobs\doc.mostvector");
+    let verbatim = Some(r"\\?\Z:\jobs\doc.acbrnvector");
     assert_eq!(document_path_on(r"V:\img\logo.png", verbatim, share, drive).as_deref(), Ok(r"V:\img\logo.png"));
     assert_eq!(document_path_on(r"\\server\share\logo.png", verbatim, share, drive).as_deref(), Ok(r"\\server\share\logo.png"));
     assert_eq!(document_path_on(r"Y:\img\logo.png", verbatim, share, drive), Err(craft_docpath::Refused::Network));
     // Links on this computer and on a drive that can't be opened are followed, from a document
     // anywhere.
-    for doc in [Some(r"C:\art\doc.mostvector"), doc, Some(r"\\far\jobs\doc.mostvector"), None] {
+    for doc in [Some(r"C:\art\doc.acbrnvector"), doc, Some(r"\\far\jobs\doc.acbrnvector"), None] {
         assert_eq!(document_path_on(r"D:\art\logo.png", doc, share, drive).as_deref(), Ok(r"D:\art\logo.png"), "{doc:?}");
         assert_eq!(document_path_on(r"Q:\art\logo.png", doc, share, drive).as_deref(), Ok(r"Q:\art\logo.png"), "{doc:?}");
     }
@@ -241,7 +241,7 @@ fn links_on_the_documents_share_or_this_computer_are_followed() {
     let unasked = |p: &str| -> Option<String> { panic!("looked up {p}") };
     assert_eq!(document_path_on(r"img\logo.png", doc, share, unasked).as_deref(), Ok(r"Z:\jobs\img\logo.png"));
     assert_eq!(document_path_on(r"z:\logo.png", doc, share, unasked).as_deref(), Ok(r"z:\logo.png"));
-    assert_eq!(document_path_on(r"C:\x\logo.png", Some(r"C:\art\doc.mostvector"), share, unasked).as_deref(), Ok(r"C:\x\logo.png"));
+    assert_eq!(document_path_on(r"C:\x\logo.png", Some(r"C:\art\doc.acbrnvector"), share, unasked).as_deref(), Ok(r"C:\x\logo.png"));
 }
 
 #[test]
@@ -249,12 +249,12 @@ fn a_document_off_a_mapped_drive_keeps_its_path() {
     use crate::cmd::fileio::{drive_share_path, share_path};
     let dir = Folder::new("docpath-share");
     // A folder on this computer's own disk, and one that doesn't exist.
-    assert_eq!(share_path(&dir.file("doc.mostvector")), None);
-    assert_eq!(share_path(&dir.file("gone/doc.mostvector")), None);
+    assert_eq!(share_path(&dir.file("doc.acbrnvector")), None);
+    assert_eq!(share_path(&dir.file("gone/doc.acbrnvector")), None);
     assert_eq!(drive_share_path(&dir.file("gone/x.png")), None);
     // Elsewhere than Windows, no document or link is looked up.
     if cfg!(not(windows)) {
-        assert_eq!(share_path(r"Z:\jobs\doc.mostvector"), None);
+        assert_eq!(share_path(r"Z:\jobs\doc.acbrnvector"), None);
         assert_eq!(drive_share_path(r"Y:\img\logo.png"), None);
     }
 }

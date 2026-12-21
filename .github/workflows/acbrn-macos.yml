@@ -1,12 +1,12 @@
-# Compila Most Studio para macOS y publica el instalador.
+# Compila A.CBRN! Media para macOS y publica el instalador.
 #
-# Escrito por Grupo MOST. NO llama a workflows de terceros: ver
+# Escrito por A.CBRN! Creative Studio. NO llama a workflows de terceros: ver
 # tools/flujo-macos.mjs en el repositorio de la suite para el porqué.
 #
 # No usa ningún secreto. La firma es ad-hoc, que sirve para comprobar que
 # compila y para probar el .dmg en esta misma máquina; Gatekeeper lo
 # rechazará en otros Macs hasta que se firme con la identidad de Apple.
-name: Most Vector · macOS
+name: A.CBRN! Vector · macOS
 
 on:
   workflow_dispatch:
@@ -77,10 +77,10 @@ jobs:
       # de Linux declaran un tipo para CADA extensión que el programa abre.
       # Viven en el crate de la aplicación, no en el del motor, así que el paso
       # anterior no las ejecutaba — y llevaban roto desde el remarcado: el UTI
-      # declaraba la extensión como `most-vector`, con guion, que no existe. En
-      # macOS eso es un .mostvector que al doble clic no abre nada.
+      # declaraba la extensión como `acbrn-vector`, con guion, que no existe. En
+      # macOS eso es un .acbrnvector que al doble clic no abre nada.
       - name: El empaquetado abre todo lo que el programa lee
-        run: cargo test --release -p vectorcraft --bin most-vector -- tests::the_macos_bundle_opens_every_readable_format tests::the_linux_desktop_entry_opens_every_readable_format
+        run: cargo test --release -p vectorcraft --bin acbrn-vector -- tests::the_macos_bundle_opens_every_readable_format tests::the_linux_desktop_entry_opens_every_readable_format
 
       - name: Empaquetar
         run: packaging/macos/package.sh --arch "${{ inputs.arch || 'universal' }}"
@@ -153,6 +153,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: most-vector-macos
+          name: acbrn-vector-macos
           path: dist/release/*
           if-no-files-found: error

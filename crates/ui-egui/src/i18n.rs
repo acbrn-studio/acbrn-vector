@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! UI localisation. Strings in code stay English and are the default lookup keys; a per-language
 //! catalog (`*.tsv`, see `zh-hant.tsv` for the format) maps them to display text at render time.
 //! Command ids, menu paths used for logic, the control channel, the CLI and MCP never see
@@ -489,9 +489,9 @@ pub fn set_system_locales<S: AsRef<str>>(tags: &[S]) {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn detect_system_lang() -> Lang {
-    // `MOST_VECTOR_LOCALE` overrides everything (also handy for screenshots); then the POSIX
+    // `ACBRN_VECTOR_LOCALE` overrides everything (also handy for screenshots); then the POSIX
     // variables. `LANGUAGE` is a colon-separated priority list.
-    for var in ["MOST_VECTOR_LOCALE", "LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
+    for var in ["ACBRN_VECTOR_LOCALE", "LC_ALL", "LC_MESSAGES", "LANG", "LANGUAGE"] {
         let Some(v) = std::env::var(var).ok().filter(|v| !v.is_empty()) else { continue };
         // `C` / `POSIX` (and variants like `C.UTF-8`, `POSIX.UTF-8`) mean "no particular locale":
         // don't force English, fall through to the OS preferred-languages list below.

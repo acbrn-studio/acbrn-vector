@@ -1,6 +1,6 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Attributes in other applications' XML namespaces (https://www.w3.org/TR/xml-names/) survive a
-//! round trip through Most Vector: kept on import, written back on export with their namespaces
+//! round trip through A.CBRN! Vector: kept on import, written back on export with their namespaces
 //! declared on the root.
 use usvg::roxmltree;
 use vectorcraft_doc::{Document, ForeignAttribute, Node, NodeKind};

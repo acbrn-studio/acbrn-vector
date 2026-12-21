@@ -2,7 +2,7 @@
 # (empty context = a plain UI string; `@id` = a command id; `@plural` = "one|other" source, and a
 # single translated form: Hungarian uses the singular after a number, see `plural_none`).
 #
-# Clean-room: every entry was written from the meaning of Most Vector's English label, using the
+# Clean-room: every entry was written from the meaning of A.CBRN! Vector's English label, using the
 # general Hungarian vocabulary of vector illustration (rajztábla, útvonal, horgonypont, fogantyú,
 # körvonal, kitöltés, színátmenet, színminta, mintázat, réteg, vágómaszk, átlátszatlanság,
 # keverési mód, összemosás, Útvonalkezelő, előbeállítás, effektus). No proprietary localisation
@@ -145,7 +145,7 @@
 	[Press Quality]	[Nyomdai minőség]
 	[Smallest File Size]	[Legkisebb fájlméret]
 	[Unnamed]	[Névtelen]
-	[Most Vector Default]	[Most Vector alapértelmezés]
+	[A.CBRN! Vector Default]	[A.CBRN! Vector alapértelmezés]
 	A file dialog is open: choose there first	Egy fájlválasztó ablak nyitva van: előbb ott válassz
 	A File…	Fájlba…
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	Kisebb értéknél az útvonal szorosan követi a vonást, nagyobbnál kevesebb pont és simább görbék keletkeznek.
@@ -156,7 +156,7 @@
 	A5	A5
 	A6	A6
 	About	Névjegy
-	About Most Vector	A Most Vector névjegye
+	About A.CBRN! Vector	A A.CBRN! Vector névjegye
 	above	fölötte
 	Above Text	Szöveg fölött
 	Absolute	Abszolút
@@ -286,7 +286,7 @@ font-technology	Variable	Változó
 	Appearance of Black	A fekete megjelenése
 	Appearance panel	Megjelenés panel
 	Appearance Panel	Megjelenés panel
-	Applies the next time Most Vector starts.	A Most Vector következő indításakor lép életbe.
+	Applies the next time A.CBRN! Vector starts.	A A.CBRN! Vector következő indításakor lép életbe.
 	Applies when the linked file is relinked or updated.	A csatolt fájl újracsatolásakor vagy frissítésekor érvényes.
 	Apply	Alkalmaz
 	Apply Brush	Ecset alkalmazása
@@ -567,7 +567,7 @@ font-technology	Variable	Változó
 	Check Script	Szkript ellenőrzése
 	Check Script…	Szkript ellenőrzése…
 	Copy Report	Jelentés másolása
-	Most Vector read this script without running it.	A Most Vector futtatás nélkül olvasta be ezt a szkriptet.
+	A.CBRN! Vector read this script without running it.	A A.CBRN! Vector futtatás nélkül olvasta be ezt a szkriptet.
 	Needs nothing beyond plain JavaScript	Csak egyszerű JavaScript kell hozzá
 	Needs the script language's own objects or directives	A szkriptnyelv saját objektumai vagy direktívái kellenek hozzá
 	Needs the document model	A dokumentummodell kell hozzá
@@ -1020,7 +1020,7 @@ font-technology	Variable	Változó
 	Diamond (open)	Rombusz (nyitott)
 	Difference	Különbség
 	Differences from [Default]:	Eltérések az [Alapértelmezett] beállítástól:
-	Differences from Most Vector Default:	Eltérések a Most Vector alapértelmezésétől:
+	Differences from A.CBRN! Vector Default:	Eltérések a A.CBRN! Vector alapértelmezésétől:
 	Differences from {preset}:	Eltérések ettől: {preset}:
 	Diffuse Glow	Szórt ragyogás
 	Diffuse Glow…	Szórt ragyogás…
@@ -1525,7 +1525,7 @@ file-filter	Print presets	Nyomtatási előbeállítások
 file-filter	Export presets	Exportálási előbeállítások
 file-filter	SVG Compressed	Tömörített SVG
 file-filter	PDF-compatible .ai	PDF-kompatibilis .ai
-file-filter	Most Vector Template	Most Vector-sablon
+file-filter	A.CBRN! Vector Template	A.CBRN! Vector-sablon
 file-filter	Templates	Sablonok
 	Flattener Preview	Lapítás előnézete
 	Flip	Tükrözés
@@ -1821,7 +1821,7 @@ file-filter	Templates	Sablonok
 	Hide Thumbnail	Bélyegkép elrejtése
 	Hide Thumbnails	Bélyegképek elrejtése
 	Hide Transparency Grid	Átlátszósági rács elrejtése
-	Hide Most Vector	Most Vector elrejtése
+	Hide A.CBRN! Vector	A.CBRN! Vector elrejtése
 	High	Magas
 	High (300 ppi)	Magas (300 ppi)
 	High Contrast	Erős kontraszt
@@ -2098,7 +2098,7 @@ file-filter	Templates	Sablonok
 	Keep this row's colors (exclude)	A sor színeinek megtartása (kizárás)
 	Keep visible surfaces only when expanding	Kibontáskor csak a látható felületek megtartása
 	Keep:	Megtartás:
-	Keeps the document editable: Most Vector reopens the PDF with nothing lost. For files you'll edit again.	Szerkeszthető marad a dokumentum: a Most Vector veszteség nélkül nyitja meg újra a PDF-et. Azokhoz a fájlokhoz, amelyeket még szerkesztesz.
+	Keeps the document editable: A.CBRN! Vector reopens the PDF with nothing lost. For files you'll edit again.	Szerkeszthető marad a dokumentum: a A.CBRN! Vector veszteség nélkül nyitja meg újra a PDF-et. Azokhoz a fájlokhoz, amelyeket még szerkesztesz.
 	Key Color:	Kulcsszín:
 	Kerning	Alávágás
 	Keyboard Increment	Billentyűzetes lépésköz
@@ -2109,7 +2109,7 @@ file-filter	Templates	Sablonok
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	Billentyűparancs-készlet importálása
 	Import Shortcut Set…	Billentyűparancs-készlet importálása…
-	Each entry of the file is matched to a Most Vector tool, command or panel. Check the matches and answer what is left.	A Most Vector a fájl minden bejegyzését megfelelteti valamelyik eszközének, parancsának vagy paneljének. Ellenőrizd a megfeleltetéseket, és válaszolj a még nyitott kérdésekre.
+	Each entry of the file is matched to a A.CBRN! Vector tool, command or panel. Check the matches and answer what is left.	A A.CBRN! Vector a fájl minden bejegyzését megfelelteti valamelyik eszközének, parancsának vagy paneljének. Ellenőrizd a megfeleltetéseket, és válaszolj a még nyitott kérdésekre.
 	Keys	Billentyűk
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	A fájl a billentyűket és a módosítóbillentyűket kódként tárolja. Ellenőrizd a javasolt jelentéseket, és add meg a még ismeretlen kódok jelentését.
 	Click, then press the key this code stands for (Esc cancels)	Kattints, majd nyomd le azt a billentyűt, amelyet ez a kód jelöl (Esc: mégse)
@@ -2120,7 +2120,7 @@ file-filter	Templates	Sablonok
 	not known yet	még ismeretlen
 	Shortcuts	Billentyűparancsok
 	In the File	A fájlban
-	In Most Vector	A Most Vectorban
+	In A.CBRN! Vector	A A.CBRN! Vectorban
 	Needs Attention Only	Csak a figyelmet igénylő sorok
 	Ready	Kész
 	Needs a choice	Választás szükséges
@@ -2129,7 +2129,7 @@ file-filter	Templates	Sablonok
 	Tools take a single key (optionally with Shift)	Eszközhöz egyetlen billentyű rendelhető (Shifttel vagy anélkül)
 	A later row takes this shortcut	Ezt a billentyűparancsot egy későbbi sor kapja meg
 	Same item as a later row	Ugyanaz az elem, mint egy későbbi sorban
-	Start from Most Vector Defaults	Kiindulás a Most Vector-alapértékekből
+	Start from A.CBRN! Vector Defaults	Kiindulás a A.CBRN! Vector-alapértékekből
 	Add to the Current Shortcuts	Hozzáadás a jelenlegi billentyűparancsokhoz
 	Remember My Choices	Választásaim megjegyzése
 	{ready} of {total} ready	Kész: {ready}/{total}
@@ -2143,7 +2143,7 @@ file-filter	Templates	Sablonok
 	Forget Import Matches	Importálási megfeleltetések elfelejtése
 @plural	agrees with {n} default shortcut|agrees with {n} default shortcuts	{n} alapértelmezett billentyűparanccsal egyezik
 @plural	{n} part of the file wasn't read|{n} parts of the file weren't read	Be nem olvasott fájlrész: {n}
-@msg	This shortcut file is in a form Most Vector can't read.	Ez a billentyűparancsfájl olyan formátumú, amelyet a Most Vector nem tud beolvasni.
+@msg	This shortcut file is in a form A.CBRN! Vector can't read.	Ez a billentyűparancsfájl olyan formátumú, amelyet a A.CBRN! Vector nem tud beolvasni.
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	nem billentyűparancs-készlet: a szöveg nem perjeles névvel és nyitó kapcsos zárójellel kezdődik
 	Keywords:	Kulcsszavak:
 	Kind	Típus
@@ -2754,9 +2754,9 @@ file-filter	Templates	Sablonok
 	Open Recent Files	Legutóbbi fájlok megnyitása
 	Open Swatch Library	Színminta-könyvtár megnyitása
 	Open the URL in the web browser	URL megnyitása a böngészőben
-	Opening it left out what Most Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Megnyitáskor kimaradt, amit a Most Vector még nem tud beolvasni ({what}), ezért a fájl felülírásával ez végleg elvész. A megtartásához mentsd más néven.
+	Opening it left out what A.CBRN! Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Megnyitáskor kimaradt, amit a A.CBRN! Vector még nem tud beolvasni ({what}), ezért a fájl felülírásával ez végleg elvész. A megtartásához mentsd más néven.
 	“{name}” already exists. Replace it?	„{name}” már létezik. Felülírod?
-	The name in the save panel was “{typed}”; Most Vector added the file type's extension. Replacing the file overwrites its contents.	A mentési panelen megadott név ez volt: „{typed}”, a Most Vector pedig hozzáadta a fájltípus kiterjesztését. A fájl felülírásakor a tartalma elvész.
+	The name in the save panel was “{typed}”; A.CBRN! Vector added the file type's extension. Replacing the file overwrites its contents.	A mentési panelen megadott név ez volt: „{typed}”, a A.CBRN! Vector pedig hozzáadta a fájltípus kiterjesztését. A fájl felülírásakor a tartalma elvész.
 	Open…	Megnyitás…
 	Optical	Optikai
 	Optical Margin Alignment	Optikai margóigazítás
@@ -2845,8 +2845,8 @@ file-filter	Templates	Sablonok
 	Paragraph Style Options	Bekezdésstílus beállításai
 	Paragraph Styles	Bekezdésstílusok
 	Paragraph Symbol	Bekezdésjel
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + Most Vector.	Az ArtCraft része. MIT OR Apache-2.0. Betűtípusok: Source Sans 3, Inter, JetBrains Mono (OFL). Ikonok: Lucide (ISC) + Most Vector.
-	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + Most Vector.	Az ArtCraft része. MIT OR Apache-2.0. Betűtípusok: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Ikonok: Lucide (ISC) + Most Vector.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono (OFL). Icons: Lucide (ISC) + A.CBRN! Vector.	Az ArtCraft része. MIT OR Apache-2.0. Betűtípusok: Source Sans 3, Inter, JetBrains Mono (OFL). Ikonok: Lucide (ISC) + A.CBRN! Vector.
+	Part of ArtCraft. MIT OR Apache-2.0. Fonts: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Icons: Lucide (ISC) + A.CBRN! Vector.	Az ArtCraft része. MIT OR Apache-2.0. Betűtípusok: Source Sans 3, Inter, JetBrains Mono, Noto Sans SC (OFL). Ikonok: Lucide (ISC) + A.CBRN! Vector.
 	Password	Jelszó
 	Paste	Beillesztés
 	Paste in Back	Beillesztés mögé
@@ -3080,7 +3080,7 @@ mark-style	Japanese	Japán
 	Quarter Space	Negyedkvirt-szóköz
 	Quick Actions	Gyorsműveletek
 	Quickly start a new file	Új fájl gyors létrehozása
-	Quit Most Vector	Kilépés a Most Vectorból
+	Quit A.CBRN! Vector	Kilépés a A.CBRN! Vectorból
 	Radar Graph Tool	Sugárdiagram
 	Radial	Körkörös
 	Radial Blur	Körkörös elmosás
@@ -3522,7 +3522,7 @@ mark-style	Japanese	Japán
 	Saves the current bars, toolbar and panel layout.	Menti a sávok, az eszköztár és a panelek aktuális elrendezését.
 	Save…	Mentés…
 	Saving	Mentés
-	Saving Poster.mostvector	Mentés: Poster.mostvector
+	Saving Poster.acbrnvector	Mentés: Poster.acbrnvector
 	Saving recovery data for {}	Helyreállítási adatok mentése: {}
 	Saving {}	Mentés: {}
 	Scale	Méretezés
@@ -4373,16 +4373,16 @@ mark-style	Japanese	Japán
 	Vector Halftone	Vektoros rácspontos raszter
 	Vector Halftone…	Vektoros rácspontos raszter…
 	Vector illustration — fast, open, scriptable.	Vektoros illusztráció – gyors, nyílt, szkriptelhető.
-	Most Vector copies the fonts to {folder}.	A Most Vector ide másolja a betűtípusokat: {folder}.
-	Most Vector Default	Most Vector alapértelmezés
-	Most Vector Defaults	Most Vector-alapértékek
-	Most Vector didn't quit normally last time. These documents had unsaved changes:	A Most Vector legutóbb nem szabályosan lépett ki. Ezekben a dokumentumokban mentetlen módosítások voltak:
-	Most Vector documents: one locked object, updated when the file changes.	Most Vector-dokumentumok: egyetlen zárolt objektum, amely a fájl változásakor frissül.
-	Most Vector Generic CMYK (SWOP-like)	Most Vector általános CMYK (SWOP-szerű)
-	Most Vector Help…	Most Vector súgó…
-	Most Vector on getartcraft.com	A Most Vector a getartcraft.com oldalon
-	Most Vector on GitHub	A Most Vector a GitHubon
-	Most Vector Swatches (.vcswatches)	Most Vector-színminták (.vcswatches)
+	A.CBRN! Vector copies the fonts to {folder}.	A A.CBRN! Vector ide másolja a betűtípusokat: {folder}.
+	A.CBRN! Vector Default	A.CBRN! Vector alapértelmezés
+	A.CBRN! Vector Defaults	A.CBRN! Vector-alapértékek
+	A.CBRN! Vector didn't quit normally last time. These documents had unsaved changes:	A A.CBRN! Vector legutóbb nem szabályosan lépett ki. Ezekben a dokumentumokban mentetlen módosítások voltak:
+	A.CBRN! Vector documents: one locked object, updated when the file changes.	A.CBRN! Vector-dokumentumok: egyetlen zárolt objektum, amely a fájl változásakor frissül.
+	A.CBRN! Vector Generic CMYK (SWOP-like)	A.CBRN! Vector általános CMYK (SWOP-szerű)
+	A.CBRN! Vector Help…	A.CBRN! Vector súgó…
+	A.CBRN! Vector on getartcraft.com	A A.CBRN! Vector a getartcraft.com oldalon
+	A.CBRN! Vector on GitHub	A A.CBRN! Vector a GitHubon
+	A.CBRN! Vector Swatches (.vcswatches)	A.CBRN! Vector-színminták (.vcswatches)
 	Vectors	Vektorok
 	Version	Verzió
 	Version {version} — open-source vector illustration in pure Rust.	Verzió: {version} – nyílt forráskódú vektoros illusztráció, tisztán Rustban.
@@ -4448,7 +4448,7 @@ mark-style	Japanese	Japán
 	WebP	WebP
 	Weight	Vastagság
 	Weight:	Vastagság:
-	Welcome to Most Vector	Üdvözöl a Most Vector
+	Welcome to A.CBRN! Vector	Üdvözöl a A.CBRN! Vector
 	When pasting text	Szöveg beillesztésekor
 	White	Fehér
 	White Intensity	Fehér erőssége
@@ -4687,11 +4687,11 @@ imageTrace	Outline	Körvonal
 @msg	action is required	az action kötelező
 @msg	add a format to export	adj meg egy exportálási formátumot
 @msg	already editing a pattern	már folyik egy mintázat szerkesztése
-@msg	an image Most Vector can't read was left out	kimaradt egy kép, amelyet a Most Vector nem tud olvasni
+@msg	an image A.CBRN! Vector can't read was left out	kimaradt egy kép, amelyet a A.CBRN! Vector nem tud olvasni
 @msg	graphs come in as plain art, without their data or settings	a diagramok egyszerű grafikaként kerülnek be, adataik és beállításaik nélkül
 @msg	an image whose data is cut short was left out	kimaradt egy csonka adatú kép
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	a csatolt képek a fájlban mentett kis felbontású előnézetet mutatják, amíg a fájljaik elő nem kerülnek: csatold őket újra a Csatolások panelen
-@msg	linked type areas past Most Vector's limits were left out	a Most Vector korlátain túli csatolt szövegterületek kimaradtak
+@msg	linked type areas past A.CBRN! Vector's limits were left out	a A.CBRN! Vector korlátain túli csatolt szövegterületek kimaradtak
 @msg	type used as a mask in linked areas, wraparound text or a compound path doesn't clip	a csatolt területeken, körbefuttatott szövegben vagy összetett útvonalban maszkként használt szöveg nem vág ki
 @msg	linked pictures with no preview in the file show a placeholder until their files are found: relink them in the Links panel	a fájlban előnézet nélküli csatolt képek helyőrzőt mutatnak, amíg a fájljaik elő nem kerülnek: csatold őket újra a Csatolások panelen
 @msg	area type in frames too short for a line of the font it shows in got taller frames ({_1}): their type wouldn't show otherwise	a túl alacsony keretben lévő területszöveg, amelybe a megjelenítő betűtípus egy sora sem fér el, magasabb keretet kapott ({_1}): különben nem látszana
@@ -4736,7 +4736,7 @@ imageTrace	Outline	Körvonal
 @msg	can't encode the document: {0}	a dokumentum nem kódolható: {0}
 @msg	can't parse shortcut `{c}`	a billentyűparancs nem értelmezhető: `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	a billentyűparancs nem értelmezhető: `{s}` (ehhez: `{k}`)
-@msg	can't save version {0}: Most Vector writes versions {MIN_VERSION} to {VERSION}	ez a verzió nem menthető: {0}; a Most Vector ezeket a verziókat írja: {MIN_VERSION}–{VERSION}
+@msg	can't save version {0}: A.CBRN! Vector writes versions {MIN_VERSION} to {VERSION}	ez a verzió nem menthető: {0}; a A.CBRN! Vector ezeket a verziókat írja: {MIN_VERSION}–{VERSION}
 @msg	can't write .{ext} images	ilyen kép nem írható: .{ext}
 @msg	cannot distort a zero-size bounding box	nulla méretű befoglaló keret nem torzítható
 @msg	cannot read PDF: {0}	a PDF nem olvasható: {0}
@@ -4807,7 +4807,7 @@ imageTrace	Outline	Körvonal
 @msg	Packaging {_1}	Csomagolás: {_1}
 @msg	Placing {_1}	Elhelyezés: {_1}
 @msg	Pasting	Beillesztés
-@msg	file version {0} is newer than this Most Vector supports ({VERSION})	a fájl verziója újabb, mint amit ez a Most Vector támogat: {0} (támogatott: {VERSION})
+@msg	file version {0} is newer than this A.CBRN! Vector supports ({VERSION})	a fájl verziója újabb, mint amit ez a A.CBRN! Vector támogat: {0} (támogatott: {VERSION})
 @msg	Flatten Transparency: select objects to flatten	Átlátszóság lapítása: jelöld ki a lapítandó objektumokat
 @msg	Flatten Transparency: {e}	Átlátszóság lapítása: {e}
 @msg	freeform line {i} must be an array of point indices	a szabad formájú vonal pontindexek tömbje kell legyen: {i}
@@ -4848,7 +4848,7 @@ imageTrace	Outline	Körvonal
 @msg	invalid parameters for `{cmd}`: {msg}	érvénytelen paraméterek (`{cmd}`): {msg}
 @msg	invalid PDF setting: {0}	érvénytelen PDF-beállítás: {0}
 @msg	invalid restored panel group	érvénytelen visszaállított panelcsoport
-@msg	is not an image Most Vector reads	nem olyan kép, amelyet a Most Vector olvas
+@msg	is not an image A.CBRN! Vector reads	nem olyan kép, amelyet a A.CBRN! Vector olvas
 @msg	it ends inside a group or compound path	egy csoporton vagy összetett útvonalon belül ér véget
 @msg	it ends inside a layer	egy rétegen belül ér véget
 @msg	it ends inside a multi-layer mask	egy többrétegű maszkon belül ér véget
@@ -4863,9 +4863,9 @@ imageTrace	Outline	Körvonal
 @msg	it has too many text objects	túl sok szövegobjektumot tartalmaz
 @msg	it has too many values in a row	túl sok érték áll benne egymás után
 @msg	it has too much text	túl sok szöveget tartalmaz
-@msg	it has {_1}, which Most Vector doesn't read from it yet	olyat tartalmaz, amelyet a Most Vector még nem olvas be belőle: {_1}
-@msg	it uses `{at}`, which Most Vector's PostScript reader doesn't know	olyan elemet használ, amelyet a Most Vector PostScript-olvasója nem ismer: `{at}`
-@msg	it uses `{at}`, which Most Vector's PostScript reader doesn't know, in {procs}	olyan elemet használ, amelyet a Most Vector PostScript-olvasója nem ismer: `{at}` (itt: {procs})
+@msg	it has {_1}, which A.CBRN! Vector doesn't read from it yet	olyat tartalmaz, amelyet a A.CBRN! Vector még nem olvas be belőle: {_1}
+@msg	it uses `{at}`, which A.CBRN! Vector's PostScript reader doesn't know	olyan elemet használ, amelyet a A.CBRN! Vector PostScript-olvasója nem ismer: `{at}`
+@msg	it uses `{at}`, which A.CBRN! Vector's PostScript reader doesn't know, in {procs}	olyan elemet használ, amelyet a A.CBRN! Vector PostScript-olvasója nem ismer: `{at}` (itt: {procs})
 @msg	its editing data doesn't say where its art is	a szerkesztési adataiból nem derül ki, hol van a grafikája
 @msg	its editing data doesn't say where its artboard is	a szerkesztési adataiból nem derül ki, hol van a rajztáblája
 @msg	its editing data has no layers	a szerkesztési adataiban nincsenek rétegek
@@ -4893,7 +4893,7 @@ imageTrace	Outline	Körvonal
 @msg	Live Paint takes paths and compound paths: convert type, images and other objects to paths first	Az élő festés útvonalakat és összetett útvonalakat fogad: előbb alakítsd útvonallá a szöveget, a képeket és a többi objektumot
 @msg	Live Paint: select paths or compound paths	Élő festés: jelölj ki útvonalakat vagy összetett útvonalakat
 @msg	Live Paint: these paths are too degenerate to paint	Élő festés: ezek az útvonalak túlságosan elfajultak a festéshez
-@msg	Loading Most Vector…	A Most Vector betöltése…
+@msg	Loading A.CBRN! Vector…	A A.CBRN! Vector betöltése…
 @msg	Make Guides: select paths	Segédvonalak létrehozása: jelölj ki útvonalakat
 @msg	missing `folder`	hiányzik: `folder`
 @msg	missing `id` (see plugin.list)	hiányzik: `id` (lásd: plugin.list)
@@ -4945,7 +4945,7 @@ imageTrace	Outline	Körvonal
 @msg	no file system here	itt nincs fájlrendszer
 @msg	no file writer	nincs fájlíró
 @msg	no files to place	nincs elhelyezendő fájl
-@msg	`{file}` isn't a Most Vector document, a PDF or a PDF-compatible .ai file	nem Most Vector-dokumentum, PDF- vagy PDF-kompatibilis .ai-fájl: `{file}`
+@msg	`{file}` isn't a A.CBRN! Vector document, a PDF or a PDF-compatible .ai file	nem A.CBRN! Vector-dokumentum, PDF- vagy PDF-kompatibilis .ai-fájl: `{file}`
 @msg	No fonts are missing in this document	Ebből a dokumentumból nem hiányzik betűtípus
 @msg	no format to export to	nincs exportálási formátum
 @msg	no free recovery area	nincs szabad helyreállítási terület
@@ -4994,7 +4994,7 @@ imageTrace	Outline	Körvonal
 @msg	not an action set file	nem műveletkészlet-fájl
 @msg	the action set file is larger than 8 MiB	a műveletkészlet-fájl nagyobb 8 MiB-nál
 @msg	the action set file holds more than 1,000 actions	a műveletkészlet-fájl több mint 1000 műveletet tartalmaz
-@msg	the action set file needs a later version of Most Vector	a műveletkészlet-fájlhoz a Most Vector újabb verziója kell
+@msg	the action set file needs a later version of A.CBRN! Vector	a műveletkészlet-fájlhoz a A.CBRN! Vector újabb verziója kell
 @msg	an action in the action set file has more than 10,000 steps	a műveletkészlet-fájl egyik műveletében több mint 10 000 lépés van
 @msg	no such anchor	nincs ilyen horgonypont
 @msg	no such artboard	nincs ilyen rajztábla
@@ -5030,8 +5030,8 @@ imageTrace	Outline	Körvonal
 @msg	not a PSD file	nem PSD-fájl
 @msg	not a stored central record	nem tárolt központi rekord
 @msg	not a valid plug-in module: {0}	nem érvényes bővítménymodul: {0}
-@msg	not a Most Vector file: {0}	nem Most Vector-fájl: {0}
-@msg	not a Most Vector shortcut set (missing `overrides`)	nem Most Vector-billentyűparancskészlet (hiányzik: `overrides`)
+@msg	not a A.CBRN! Vector file: {0}	nem A.CBRN! Vector-fájl: {0}
+@msg	not a A.CBRN! Vector shortcut set (missing `overrides`)	nem A.CBRN! Vector-billentyűparancskészlet (hiányzik: `overrides`)
 @msg	not a blend	nem összemosás
 @msg	not an EMF or WMF file	nem EMF- vagy WMF-fájl
 @msg	not found	nem található
@@ -5060,7 +5060,7 @@ imageTrace	Outline	Körvonal
 @msg	object {0} cannot have children	ennek az objektumnak nem lehetnek gyermekei: {0}
 @msg	object {id} is not a path	az objektum nem útvonal: {id}
 @msg	object {id} is not a selected top-level object	az objektum nem kijelölt legfelső szintű objektum: {id}
-@msg	brushes Most Vector can't read yet were left out of the Brushes panel ({_1})	a Most Vector által még nem olvasható ecsetek kimaradtak az Ecsetek panelről ({_1})
+@msg	brushes A.CBRN! Vector can't read yet were left out of the Brushes panel ({_1})	a A.CBRN! Vector által még nem olvasható ecsetek kimaradtak az Ecsetek panelről ({_1})
 @msg	objects with several fills or strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	a több kitöltésű vagy körvonalú, effektusos vagy ecsetes objektumok a megrajzolt kinézetükkel kerültek be ({_1}): a megjelenésük még nem szerkeszthető
 @msg	Offset Path: select paths	Útvonal eltolása: jelölj ki útvonalakat
 @msg	Offset Path: the offset leaves nothing of the selected paths (an inset larger than the shapes)	Útvonal eltolása: az eltolás után semmi sem marad a kijelölt útvonalakból (a befelé eltolás nagyobb az alakzatoknál)
@@ -5243,9 +5243,9 @@ imageTrace	Outline	Körvonal
 @msg	the file was read up to an error ({why}): what follows it was left out	a fájl beolvasása egy hibáig jutott ({why}): az utána következő rész kimaradt
 @msg	the file's preview header points outside the file	a fájl előnézeti fejléce a fájlon kívülre mutat
 @msg	the files come to more than 1 GB: add fewer at a time	a fájlok együtt nagyobbak 1 GB-nál: egyszerre kevesebbet adj hozzá
-@msg	The graphics processor tried first couldn't show the window, so Most Vector started again on {summary}	Az először kipróbált grafikus processzor nem tudta megjeleníteni az ablakot, ezért a Most Vector újraindult ezen: {summary}
-@msg	The last start of Most Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A Most Vector legutóbbi indítása még az ablak megjelenése előtt véget ért ezen: {name}, ezért most ezen indult el: {summary}. Ha újra ki szeretnéd próbálni ezt a grafikus processzort, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
-@msg	The last start of Most Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A Most Vector legutóbbi indítása a grafikus processzorok listázása közben ért véget, ezért most csak OpenGL-lel indult el ezen: {summary}. Ha újra ki szeretnéd próbálni a többi grafikus felületet, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
+@msg	The graphics processor tried first couldn't show the window, so A.CBRN! Vector started again on {summary}	Az először kipróbált grafikus processzor nem tudta megjeleníteni az ablakot, ezért a A.CBRN! Vector újraindult ezen: {summary}
+@msg	The last start of A.CBRN! Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A A.CBRN! Vector legutóbbi indítása még az ablak megjelenése előtt véget ért ezen: {name}, ezért most ezen indult el: {summary}. Ha újra ki szeretnéd próbálni ezt a grafikus processzort, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
+@msg	The last start of A.CBRN! Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A A.CBRN! Vector legutóbbi indítása a grafikus processzorok listázása közben ért véget, ezért most csak OpenGL-lel indult el ezen: {summary}. Ha újra ki szeretnéd próbálni a többi grafikus felületet, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
 @msg	The graphics were lost and couldn't be restarted.	A grafikus megjelenítés megszakadt, és nem sikerült újraindítani.
 @msg	The graphics were lost and have been restarted	A grafikus megjelenítés megszakadt, és újraindult
 @msg	the guide is on a hidden or locked layer	a segédvonal rejtett vagy zárolt rétegen van
@@ -5350,10 +5350,10 @@ imageTrace	Outline	Körvonal
 @msg	a new document won't read these variables back with their kind: {names}	egy új dokumentum nem a fajtájukkal olvassa vissza ezeket a változókat: {names}
 @msg	a new document refuses this file because of these variables: {names}	egy új dokumentum ezen változók miatt elutasítja ezt a fájlt: {names}
 @msg	the header `{header}` for `{name}` would read back as the variable `{other}`: rename one of them	a(z) `{name}` változó `{header}` fejléce a(z) `{other}` változóként olvasódna vissza: nevezze át az egyiket
-@msg	Most Vector doesn't search other apps' or the system's folders: {path}	a Most Vector nem keres más alkalmazások és a rendszer mappáiban: {path}
-@msg	Most Vector doesn't search the Shared or Public folder in Users: {path}	a Most Vector nem keres a Users alatti Shared és Public mappában: {path}
-@msg	Most Vector failed to start: {e}	A Most Vector nem tudott elindulni: {e}
-@msg	Most Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	a Most Vector Fonts mappája itt nincs beállítva: az asztali alkalmazás és a vectorcraft-cli állítja be
+@msg	A.CBRN! Vector doesn't search other apps' or the system's folders: {path}	a A.CBRN! Vector nem keres más alkalmazások és a rendszer mappáiban: {path}
+@msg	A.CBRN! Vector doesn't search the Shared or Public folder in Users: {path}	a A.CBRN! Vector nem keres a Users alatti Shared és Public mappában: {path}
+@msg	A.CBRN! Vector failed to start: {e}	A A.CBRN! Vector nem tudott elindulni: {e}
+@msg	A.CBRN! Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	a A.CBRN! Vector Fonts mappája itt nincs beállítva: az asztali alkalmazás és a vectorcraft-cli állítja be
 @msg	`{key}: {top}` and `options.{key}: {inner}` disagree: give the option once	`{key}: {top}` és `options.{key}: {inner}` ellentmond egymásnak: a beállítást csak egyszer adja meg
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	ilyen verziójú fájl nem tömöríthető: {0}; tömörített fájlt csak ez a verzió és az újabbak nyitnak meg: {COMPRESSED_SINCE}
 @msg	width and height are at least 1 pixel	a szélesség és a magasság legalább 1 pixel
@@ -5397,7 +5397,7 @@ imageTrace	Outline	Körvonal
 @msg	{path}: {e}	{path}: {e}
 @msg	{status} ({e})	{status} ({e})
 @msg	{tool} isn't in a toolbar group of several tools	az eszköz nincs többeszközös eszköztár-csoportban: {tool}
-@msg	the compressed file unpacks to more than Most Vector reads ({_1} MB of document, {_2} MB per image)	a tömörített fájl kicsomagolva nagyobb lenne, mint amennyit a Most Vector beolvas ({_1} MB dokumentum, képenként {_2} MB)
+@msg	the compressed file unpacks to more than A.CBRN! Vector reads ({_1} MB of document, {_2} MB per image)	a tömörített fájl kicsomagolva nagyobb lenne, mint amennyit a A.CBRN! Vector beolvas ({_1} MB dokumentum, képenként {_2} MB)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	a dokumentum túl nagy a tömörített mentéshez ({0}): mentsd a Tömörítés használata beállítás kikapcsolásával
 @msg	the file stopped being read (please report this bug)	a fájl beolvasása megszakadt (kérjük, jelentsd ezt a hibát)
 	Concentric Dividers:	Koncentrikus osztók:
@@ -6267,7 +6267,7 @@ breakText	Glyphs	Glifák
 	Malayalam	Malajálam
 	Odia	Odia
 	Urdu	Urdu
-	Most Vector {release} and later (version {n})	Most Vector {release} és újabb (verzió: {n})
+	A.CBRN! Vector {release} and later (version {n})	A.CBRN! Vector {release} és újabb (verzió: {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Az összes megnyitott dokumentum exportálása PDF-ként
 	Export All Open Documents as SVG	Az összes megnyitott dokumentum exportálása SVG-ként

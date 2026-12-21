@@ -1,11 +1,11 @@
-<!-- Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
-# Typography and Custom Lettering in Most Vector
+<!-- Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0. -->
+# Typography and Custom Lettering in A.CBRN! Vector
 
 ## What you can do
 
 - **Typesetting:** use an available font to create editable text, then adjust its size, style and spacing.
 - **Custom lettering:** convert text to vector outlines and reshape the letters for a title or logo.
-- **Reusable font files:** Most Vector does not currently create or export installable TTF or OTF fonts.
+- **Reusable font files:** A.CBRN! Vector does not currently create or export installable TTF or OTF fonts.
 
 This guide covers the first two workflows. The steps apply to the v0.13.1 release; the desktop app
 can use installed system fonts, while the web app uses the fonts supplied by its deployment.
@@ -29,20 +29,20 @@ can use installed system fonts, while the web app uses the fonts supplied by its
 7. To change only part of the text, select **Type Tool**, click into the text and drag across the
    characters before using the Character panel. Press **Escape** when finished. Keep the text
    editable until its wording, font and spacing are settled.
-8. Choose **File → Save As…**, select the **Most Vector** format, and save the document as
-   `lettering-editable.mostvector`.
+8. Choose **File → Save As…**, select the **A.CBRN! Vector** format, and save the document as
+   `lettering-editable.acbrnvector`.
 
 The desktop app scans system fonts and loads faces as needed. If you install a font while it is
 open, use **Refresh Font List** in the Character panel's menu. On the web, installing a font on your
-computer does not add it to Most Vector's font menu; the available fonts depend on the hosted build.
+computer does not add it to A.CBRN! Vector's font menu; the available fonts depend on the hosted build.
 
 ## Turning text into editable outlines
 
 Create Outlines replaces text with vector paths. You can reshape those paths, but you can no longer
 edit the words or choose a different font for them with the Type Tool.
 
-1. Keep the editable file saved above. Choose **File → Save As…** again, select **Most Vector**,
-   and save as `lettering-outlines.mostvector`. Continue in this second file so later saves do not
+1. Keep the editable file saved above. Choose **File → Save As…** again, select **A.CBRN! Vector**,
+   and save as `lettering-outlines.acbrnvector`. Continue in this second file so later saves do not
    overwrite your editable original.
 2. With **Selection Tool** (**V**), select the text object you want to convert.
 3. Choose **Type → Create Outlines**. The default shortcut is **Ctrl+Shift+O** on Windows and Linux,
@@ -76,8 +76,8 @@ a ligature, which becomes a single glyph outline.
 
 ## Saving and exporting your artwork
 
-- **Keep the project:** use **File → Save** to save `lettering-outlines.mostvector`. Retain
-  `lettering-editable.mostvector` separately for future wording or font changes. A native file keeps
+- **Keep the project:** use **File → Save** to save `lettering-outlines.acbrnvector`. Retain
+  `lettering-editable.acbrnvector` separately for future wording or font changes. A native file keeps
   editable text only where you have left text objects unconverted.
 - **Export vector artwork:** choose **File → Export → Export As…**, select **SVG** or **PDF**, and
   continue through the export options. The outlined letters are vector shapes in the output, not
@@ -86,15 +86,15 @@ a ligature, which becomes a single glyph outline.
 - **Create an installable font:** SVG and PDF exports are artwork, not TTF/OTF files. Renaming their
   extension does not turn them into fonts.
 
-## Can Most Vector create a font file?
+## Can A.CBRN! Vector create a font file?
 
-No. Most Vector does not currently provide a complete font-authoring workflow or TTF/OTF export.
+No. A.CBRN! Vector does not currently provide a complete font-authoring workflow or TTF/OTF export.
 It does not turn your letter paths into a reusable font with character encoding, glyph metrics and
 font-wide kerning definitions. Character panel spacing changes format the text in your drawing;
 they do not edit a font's kerning tables.
 
 To make an installable typeface, use a dedicated font editor to assign glyphs to characters, set
-metrics and spacing, and generate the font file. Most Vector's outline tools are useful for custom
+metrics and spacing, and generate the font file. A.CBRN! Vector's outline tools are useful for custom
 lettering artwork, but exporting that artwork is only one part of making a font.
 
 ## Troubleshooting
@@ -108,8 +108,8 @@ lettering artwork, but exporting that artwork is only one part of making a font.
 - **I cannot change the words after Create Outlines.** The result is paths, not text. Use
   **Edit → Undo** if the conversion is still in the undo history, or reopen your editable original.
 - **I cannot install my modified letters as a font.** They are drawing objects. SVG/PDF export
-  does not add the structure required by an installable font; see [Can Most Vector create a font
+  does not add the structure required by an installable font; see [Can A.CBRN! Vector create a font
   file?](#can-vectorcraft-create-a-font-file).
-- **How do I keep text editable?** Save the text in a native `.mostvector` file before outlining,
+- **How do I keep text editable?** Save the text in a native `.acbrnvector` file before outlining,
   then use a different file name for the outlined version. Saving paths in the native format does
   not turn them back into text.

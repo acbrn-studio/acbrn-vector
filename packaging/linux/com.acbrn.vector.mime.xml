@@ -3,16 +3,17 @@
      MimeType line. The desktop entry lists these types with the shared ones; a test in
      apps/vectorcraft/src/main.rs checks both files. -->
 <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
-  <mime-type type="application/x-most-vector">
-    <comment>Most Vector document</comment>
-    <icon name="com.grupomostmexico.mostvector"/>
+  <mime-type type="application/x-acbrn-vector">
+    <comment>A.CBRN! Vector document</comment>
+    <icon name="com.acbrn.vector"/>
+    <glob pattern="*.acbrnvector"/>
     <glob pattern="*.mostvector"/>
     <glob pattern="*.vectorcraft"/>
     <glob pattern="*.drawcraft"/>
   </mime-type>
-  <mime-type type="application/x-most-vector-template">
-    <comment>Most Vector template</comment>
-    <sub-class-of type="application/x-most-vector"/>
+  <mime-type type="application/x-acbrn-vector-template">
+    <comment>A.CBRN! Vector template</comment>
+    <sub-class-of type="application/x-acbrn-vector"/>
     <glob pattern="*.vctemplate"/>
   </mime-type>
   <mime-type type="application/x-ai-template">

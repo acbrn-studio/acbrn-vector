@@ -1,11 +1,11 @@
 <#
 .SYNOPSIS
-  Build, sign and package Most Vector for Windows.
+  Build, sign and package A.CBRN! Vector for Windows.
 
 .DESCRIPTION
   Produces, in $env:DIST (default: dist/release):
-    most-vector-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
-    most-vector-<version>-windows-<arch>-portable.zip   most-vector.exe + most-vector-cli.exe + portable.txt
+    acbrn-vector-<version>-windows-<arch>.msi            per-machine installer (WiX v5)
+    acbrn-vector-<version>-windows-<arch>-portable.zip   acbrn-vector.exe + acbrn-vector-cli.exe + portable.txt
 
   The binaries link the C runtime statically (+crt-static), so neither the MSI nor the portable
   zip needs the Visual C++ redistributable. Signing is delegated to sign.ps1 (skipped with a
@@ -34,7 +34,7 @@ function Invoke-Native([string] $What, [scriptblock] $Block) {
 }
 
 # The version lives in one place: [workspace.package] version in the root Cargo.toml.
-$Version = $env:MOST_VECTOR_VERSION
+$Version = $env:ACBRN_VECTOR_VERSION
 if (-not $Version) {
   $inPkg = $false
   foreach ($line in Get-Content (Join-Path $Root 'Cargo.toml')) {
@@ -51,10 +51,10 @@ $Dist = if ($env:DIST) { $env:DIST } else { Join-Path $Root 'dist\release' }
 $TargetDir = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { Join-Path $Root 'target' }
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 
-if (-not $env:MOST_VECTOR_BUILD_SHA) { $env:MOST_VECTOR_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
-if (-not $env:MOST_VECTOR_BUILD_DATE) { $env:MOST_VECTOR_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
+if (-not $env:ACBRN_VECTOR_BUILD_SHA) { $env:ACBRN_VECTOR_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
+if (-not $env:ACBRN_VECTOR_BUILD_DATE) { $env:ACBRN_VECTOR_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
 
-Write-Output "Most Vector $Version for Windows $Arch ($Target)"
+Write-Output "A.CBRN! Vector $Version for Windows $Arch ($Target)"
 
 if (-not $SkipBuild) {
   # Static CRT: no VC++ redistributable needed. Scoped to the target so host build scripts and
@@ -62,7 +62,7 @@ if (-not $SkipBuild) {
   $flagVar = 'CARGO_TARGET_' + ($Target.ToUpper() -replace '-', '_') + '_RUSTFLAGS'
   [Environment]::SetEnvironmentVariable($flagVar, '-C target-feature=+crt-static')
   # Fail the build (rather than warn) if the icon/VERSIONINFO can't be embedded.
-  $env:MOST_VECTOR_REQUIRE_WINRES = '1'
+  $env:ACBRN_VECTOR_REQUIRE_WINRES = '1'
   Invoke-Native "cargo build ($Target)" { cargo build --release --locked -p vectorcraft -p vectorcraft-cli --target $Target }
 }
 
@@ -78,7 +78,7 @@ function Get-PeHeader([string] $Path) {
   return @{ Machine = [BitConverter]::ToUInt16($bytes, $pe + 4); Subsystem = [BitConverter]::ToUInt16($bytes, $pe + 0x5C) }
 }
 $Machine = switch ($Arch) { 'x64' { 0x8664 } 'x86' { 0x14C } 'arm64' { 0xAA64 } }
-foreach ($check in @(@('most-vector.exe', 2), @('most-vector-cli.exe', 3))) {
+foreach ($check in @(@('acbrn-vector.exe', 2), @('acbrn-vector-cli.exe', 3))) {
   $h = Get-PeHeader (Join-Path $Bin $check[0])
   if ($h.Machine -ne $Machine) { throw "$($check[0]) is for machine 0x$('{0:X}' -f $h.Machine), expected 0x$('{0:X}' -f $Machine) ($Arch)" }
   if ($h.Subsystem -ne $check[1]) { throw "$($check[0]) has PE subsystem $($h.Subsystem), expected $($check[1])" }
@@ -87,9 +87,9 @@ foreach ($check in @(@('most-vector.exe', 2), @('most-vector-cli.exe', 3))) {
 $Stage = Join-Path $TargetDir "windows-package\$Arch"
 Remove-Item -Recurse -Force $Stage -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Stage | Out-Null
-Copy-Item (Join-Path $Bin 'most-vector.exe'), (Join-Path $Bin 'most-vector-cli.exe') $Stage
+Copy-Item (Join-Path $Bin 'acbrn-vector.exe'), (Join-Path $Bin 'acbrn-vector-cli.exe') $Stage
 
-& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'most-vector.exe') (Join-Path $Stage 'most-vector-cli.exe')
+& (Join-Path $PSScriptRoot 'sign.ps1') (Join-Path $Stage 'acbrn-vector.exe') (Join-Path $Stage 'acbrn-vector-cli.exe')
 
 # Documentation and dependency licences shared by the MSI and portable ZIP.
 $Docs = Join-Path $Stage 'docs'
@@ -109,7 +109,7 @@ if (Test-Path (Join-Path $Root 'licenses')) {
 }
 
 # ---- MSI ---------------------------------------------------------------------------------------
-# The setup wizard's art, drawn here from the app icon so the MSI shows Most Vector rather than
+# The setup wizard's art, drawn here from the app icon so the MSI shows A.CBRN! Vector rather than
 # WiX's stock bitmaps: a 493x58 banner across the top of the inner pages (the page title is drawn
 # over its left side, so that stays white) and a 493x312 backdrop for the Welcome and Finish pages
 # (their text sits on the right; the left 164 px are ours). Both must be 24-bit BMPs.
@@ -144,14 +144,14 @@ function New-InstallerArt([string] $IconPng, [string] $BannerOut, [string] $Dial
 }
 $Banner = Join-Path $Stage 'installer-banner.bmp'
 $Dialog = Join-Path $Stage 'installer-dialog.bmp'
-New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\com.grupomostmexico.mostvector.png') $Banner $Dialog
+New-InstallerArt (Join-Path $Root 'assets\app-icon\hicolor\256x256\apps\com.acbrn.vector.png') $Banner $Dialog
 
-$Msi = Join-Path $Dist "most-vector-$Version-windows-$Arch.msi"
+$Msi = Join-Path $Dist "acbrn-vector-$Version-windows-$Arch.msi"
 Invoke-Native 'wix build' {
-  wix build (Join-Path $PSScriptRoot 'most-vector.wxs') -arch $Arch `
+  wix build (Join-Path $PSScriptRoot 'acbrn-vector.wxs') -arch $Arch `
     -ext WixToolset.UI.wixext -ext WixToolset.Util.wixext `
-    -culture en-US -loc (Join-Path $PSScriptRoot 'most-vector.en-us.wxl') `
-    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\most-vector.ico')" `
+    -culture en-US -loc (Join-Path $PSScriptRoot 'acbrn-vector.en-us.wxl') `
+    -d "Version=$MsiVersion" -d "DisplayVersion=$Version" -d "BinDir=$Stage" -d "IconPath=$(Join-Path $Root 'assets\app-icon\acbrn-vector.ico')" `
     -d "DocsDir=$Docs" -d "BannerBmp=$Banner" -d "DialogBmp=$Dialog" `
     -o $Msi
 }
@@ -162,15 +162,15 @@ Remove-Item -Force -ErrorAction SilentlyContinue ([IO.Path]::ChangeExtension($Ms
 & (Join-Path $PSScriptRoot 'sign.ps1') $Msi
 
 # ---- portable zip ------------------------------------------------------------------------------
-$Portable = Join-Path $TargetDir "windows-package\most-vector-$Version-windows-$Arch-portable"
+$Portable = Join-Path $TargetDir "windows-package\acbrn-vector-$Version-windows-$Arch-portable"
 Remove-Item -Recurse -Force $Portable -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force -Path $Portable | Out-Null
 Copy-Item (Join-Path $Stage '*.exe') $Portable
 Copy-Item -Recurse (Join-Path $Docs '*') $Portable
-# portable.txt beside most-vector.exe switches on portable mode: settings, libraries, recovery
-# files and logs go to Most VectorData\ next to the exe instead of %APPDATA% (#1366; see profile.rs).
+# portable.txt beside acbrn-vector.exe switches on portable mode: settings, libraries, recovery
+# files and logs go to A.CBRN! VectorData\ next to the exe instead of %APPDATA% (#1366; see profile.rs).
 Copy-Item (Join-Path $PSScriptRoot 'portable.txt') $Portable
-$Zip = Join-Path $Dist "most-vector-$Version-windows-$Arch-portable.zip"
+$Zip = Join-Path $Dist "acbrn-vector-$Version-windows-$Arch-portable.zip"
 Remove-Item -Force $Zip -ErrorAction SilentlyContinue
 Compress-Archive -Path $Portable -DestinationPath $Zip
 
@@ -178,8 +178,8 @@ Compress-Archive -Path $Portable -DestinationPath $Zip
 # here; .github/workflows/windows-arm64.yml installs and runs it on ARM64 instead.
 $HostArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
 if ($Arch -ne 'arm64' -or $HostArch -eq 'arm64') {
-  Invoke-Native 'most-vector-cli --version' { & (Join-Path $Stage 'most-vector-cli.exe') --version }
+  Invoke-Native 'acbrn-vector-cli --version' { & (Join-Path $Stage 'acbrn-vector-cli.exe') --version }
 } else {
-  Write-Output "skipping most-vector-cli --version: an $Arch build doesn't run on this $HostArch machine"
+  Write-Output "skipping acbrn-vector-cli --version: an $Arch build doesn't run on this $HostArch machine"
 }
 Get-Item $Msi, $Zip | Format-Table Name, Length

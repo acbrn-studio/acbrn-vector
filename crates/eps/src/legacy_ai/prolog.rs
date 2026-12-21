@@ -1,4 +1,4 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 use super::{Write, latin};
 
 /// The setup's fonts (§3.1, §3.3): `%%IncludeFont` for each, the encoding strings are in (`TE`),
@@ -27,9 +27,9 @@ pub(super) fn fonts(s: &mut String, fonts: &[(String, bool)]) {
 
 /// The prolog's procedure set, as `%%DocumentSuppliedResources` names it: a file that has it is
 /// read from its program when its layers are asked for ([`crate::import_with`]).
-pub(crate) const PROCSET: &str = "Most Vector_Legacy 1 0";
+pub(crate) const PROCSET: &str = "A.CBRN! Vector_Legacy 1 0";
 
-/// The prolog: a procedure set of this writer's own (`Most Vector_Legacy 1 0`), in a dictionary
+/// The prolog: a procedure set of this writer's own (`A.CBRN! Vector_Legacy 1 0`), in a dictionary
 /// (`VCLegacy`) the setup begins and the trailer ends (§1.2: the prolog holds definitions only,
 /// the setup activates them, the trailer deactivates them). It gives each operator the script
 /// uses its meaning in PostScript, so that the file prints and previews as a PostScript program,
@@ -40,7 +40,7 @@ pub(crate) const PROCSET: &str = "Most Vector_Legacy 1 0";
 /// that follow `XI`. Gradients fill with the colour set before them (the writer sets the first
 /// stop's), and type marks nothing: apps that read the format draw both. The page trailer's
 /// `annotatepage` (§3, Script Setup: `gsave annotatepage grestore showpage`) marks nothing.
-pub(super) const PROLOG: &str = "%%BeginResource: procset Most Vector_Legacy 1 0
+pub(super) const PROLOG: &str = "%%BeginResource: procset A.CBRN! Vector_Legacy 1 0
 /VCLegacy 96 dict def
 VCLegacy begin
 /bd {bind def} bind def

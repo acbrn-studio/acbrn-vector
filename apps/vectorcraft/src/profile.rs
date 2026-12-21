@@ -1,18 +1,18 @@
-// Modificado por Grupo MOST para Most Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
+// Modificado por A.CBRN! Creative Studio para A.CBRN! Vector. Obra original: VectorCraft del equipo ArtCraft (https://github.com/storytold/vectorcraft), Apache-2.0.
 //! Native profile paths. Isolated profiles never migrate preferences from a user's old profile.
 //!
 //! In order:
-//! 1. `MOST_VECTOR_CONFIG_DIR`, when set (tests, agents, custom setups).
-//! 2. **Portable mode** (#1366), as in Most Image: a marker file ([`PORTABLE_MARKERS`]) in the
-//!    install folder puts the settings in `Most VectorData` beside it, so a portable copy leaves
+//! 1. `ACBRN_VECTOR_CONFIG_DIR`, when set (tests, agents, custom setups).
+//! 2. **Portable mode** (#1366), as in A.CBRN! Image: a marker file ([`PORTABLE_MARKERS`]) in the
+//!    install folder puts the settings in `A.CBRN! VectorData` beside it, so a portable copy leaves
 //!    nothing in `%APPDATA%`. The install folder is the executable's; on macOS the one holding
-//!    `Most Vector.app` (nothing is written inside a signed bundle), for an AppImage the one holding
+//!    `A.CBRN! Vector.app` (nothing is written inside a signed bundle), for an AppImage the one holding
 //!    the `.AppImage` file (`$APPIMAGE`; the executable runs from a read-only mount). The Windows
-//!    portable zip ships with `portable.txt`; the MSI doesn't. The first time `Most VectorData` is
+//!    portable zip ships with `portable.txt`; the MSI doesn't. The first time `A.CBRN! VectorData` is
 //!    created, the settings in the user's profile are copied into it, so a portable zip that gains
 //!    the marker keeps its users' settings. If the folder can't be written (read-only medium,
 //!    Program Files), a warning is logged and the platform folder is used. A portable copy never
-//!    reads the old DrawCraft profile, and a run without preferences (`MOST_VECTOR_NO_PREFS`) never
+//!    reads the old DrawCraft profile, and a run without preferences (`ACBRN_VECTOR_NO_PREFS`) never
 //!    looks for the marker.
 //! 3. The platform convention.
 
@@ -21,9 +21,9 @@ use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 /// Files in the install folder that switch on portable mode (either one; contents are ignored).
-pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "Most Vector.portable"];
+pub const PORTABLE_MARKERS: [&str; 2] = ["portable.txt", "A.CBRN! Vector.portable"];
 /// The settings folder created in the install folder in portable mode.
-pub const PORTABLE_DATA_DIR: &str = "Most VectorData";
+pub const PORTABLE_DATA_DIR: &str = "A.CBRN! VectorData";
 
 pub fn prefs_path(legacy: bool) -> Option<PathBuf> {
     prefs_path_with(std::env::consts::OS, legacy, |key| std::env::var_os(key), portable_dir)
@@ -32,12 +32,12 @@ pub fn prefs_path(legacy: bool) -> Option<PathBuf> {
 /// `portable` is the portable settings folder, if any: only asked for when no override is set and
 /// preferences are in use.
 fn prefs_path_with(os: &str, legacy: bool, env: impl Fn(&str) -> Option<OsString>, portable: impl FnOnce() -> Option<PathBuf>) -> Option<PathBuf> {
-    if let Some(root) = env("MOST_VECTOR_CONFIG_DIR") {
+    if let Some(root) = env("ACBRN_VECTOR_CONFIG_DIR") {
         // Never fall back to DrawCraft's real profile when the isolated file does not exist.
         return (!legacy && !root.is_empty()).then(|| PathBuf::from(root).join("ui.json"));
     }
     // A run without preferences reads and writes nothing, so it must not create the portable folder.
-    if env("MOST_VECTOR_NO_PREFS").is_none()
+    if env("ACBRN_VECTOR_NO_PREFS").is_none()
         && let Some(dir) = portable()
     {
         // A portable copy is self-contained: DrawCraft's old profile is not read into it.
@@ -46,9 +46,9 @@ fn prefs_path_with(os: &str, legacy: bool, env: impl Fn(&str) -> Option<OsString
     platform_dir(os, legacy, &env).map(|p| p.join("ui.json"))
 }
 
-/// The platform's settings folder of Most Vector, or of DrawCraft (`legacy`).
+/// The platform's settings folder of A.CBRN! Vector, or of DrawCraft (`legacy`).
 fn platform_dir(os: &str, legacy: bool, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
-    let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("Most Vector", "vectorcraft") };
+    let (name, lower) = if legacy { ("DrawCraft", "drawcraft") } else { ("A.CBRN! Vector", "vectorcraft") };
     match os {
         "macos" => env("HOME").map(|p| PathBuf::from(p).join("Library/Application Support").join(name)),
         "windows" => env("APPDATA").map(|p| PathBuf::from(p).join(name)),
@@ -75,7 +75,7 @@ fn portable_dir() -> Option<PathBuf> {
 }
 
 /// The folder the user sees the app in, where the portable marker is looked for: the executable's;
-/// on macOS the one holding `Most Vector.app` when the executable sits in its `Contents/MacOS` (a
+/// on macOS the one holding `A.CBRN! Vector.app` when the executable sits in its `Contents/MacOS` (a
 /// signed bundle is never written into); on Linux the one holding the `.AppImage` file when
 /// `$APPIMAGE` names it (the executable itself runs from a read-only mount).
 fn install_dir(os: &str, exe: &Path, env: &impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
@@ -99,7 +99,7 @@ fn app_bundle_parent(exe_dir: &Path) -> Option<&Path> {
     bundle.extension().filter(|ext| *ext == "app").and(bundle.parent())
 }
 
-/// `<install_dir>/Most VectorData` when a portable marker sits in `install_dir`, created if missing;
+/// `<install_dir>/A.CBRN! VectorData` when a portable marker sits in `install_dir`, created if missing;
 /// `None` without a marker, and the warning to log when there is one but that folder can't be
 /// written. The first time the folder is created, the settings in `previous` (the user's profile
 /// folder, when it exists) are copied into it, so a portable zip that gains the marker keeps its
@@ -228,7 +228,7 @@ mod tests {
     fn isolated_profile_has_no_legacy_fallback_on_any_platform() {
         for os in ["macos", "windows", "linux"] {
             let env = |key: &str| {
-                if key == "MOST_VECTOR_CONFIG_DIR" { Some("/isolated".into()) } else { environment(key) }
+                if key == "ACBRN_VECTOR_CONFIG_DIR" { Some("/isolated".into()) } else { environment(key) }
             };
             assert_eq!(prefs_path_with(os, false, env, installed), Some("/isolated/ui.json".into()));
             assert_eq!(prefs_path_with(os, true, env, installed), None);
@@ -237,16 +237,16 @@ mod tests {
 
     #[test]
     fn empty_override_does_not_fall_back_to_user_files() {
-        let env = |key: &str| if key == "MOST_VECTOR_CONFIG_DIR" { Some(OsString::new()) } else { environment(key) };
+        let env = |key: &str| if key == "ACBRN_VECTOR_CONFIG_DIR" { Some(OsString::new()) } else { environment(key) };
         assert_eq!(prefs_path_with("macos", false, env, installed), None);
         assert_eq!(prefs_path_with("macos", true, env, installed), None);
     }
 
     #[test]
     fn unset_override_keeps_platform_paths_and_legacy_migration() {
-        assert_eq!(prefs_path_with("macos", false, environment, installed), Some("/user/Library/Application Support/Most Vector/ui.json".into()));
+        assert_eq!(prefs_path_with("macos", false, environment, installed), Some("/user/Library/Application Support/A.CBRN! Vector/ui.json".into()));
         assert_eq!(prefs_path_with("macos", true, environment, installed), Some("/user/Library/Application Support/DrawCraft/ui.json".into()));
-        assert_eq!(prefs_path_with("windows", false, environment, installed), Some("/roaming/Most Vector/ui.json".into()));
+        assert_eq!(prefs_path_with("windows", false, environment, installed), Some("/roaming/A.CBRN! Vector/ui.json".into()));
         assert_eq!(prefs_path_with("linux", false, environment, installed), Some("/xdg-config/vectorcraft/ui.json".into()));
         assert_eq!(
             prefs_path_with("linux", true, |key| if key == "HOME" { environment(key) } else { None }, installed),
@@ -256,9 +256,9 @@ mod tests {
 
     #[test]
     fn portable_mode_keeps_the_settings_beside_the_executable_and_skips_the_drawcraft_profile() {
-        let portable = || Some(PathBuf::from("/usb/Most Vector/Most VectorData"));
+        let portable = || Some(PathBuf::from("/usb/A.CBRN! Vector/A.CBRN! VectorData"));
         for os in ["macos", "windows", "linux"] {
-            assert_eq!(prefs_path_with(os, false, environment, portable), Some("/usb/Most Vector/Most VectorData/ui.json".into()), "{os}");
+            assert_eq!(prefs_path_with(os, false, environment, portable), Some("/usb/A.CBRN! Vector/A.CBRN! VectorData/ui.json".into()), "{os}");
             // A portable copy is self-contained: the one-time read of DrawCraft's old settings is skipped.
             assert_eq!(prefs_path_with(os, true, environment, portable), None, "{os}");
         }
@@ -266,34 +266,34 @@ mod tests {
 
     #[test]
     fn the_config_dir_override_wins_over_portable_mode_without_probing_it() {
-        let env = |key: &str| if key == "MOST_VECTOR_CONFIG_DIR" { Some("/isolated".into()) } else { environment(key) };
-        let portable = || -> Option<PathBuf> { panic!("the portable folder is not looked for under MOST_VECTOR_CONFIG_DIR") };
+        let env = |key: &str| if key == "ACBRN_VECTOR_CONFIG_DIR" { Some("/isolated".into()) } else { environment(key) };
+        let portable = || -> Option<PathBuf> { panic!("the portable folder is not looked for under ACBRN_VECTOR_CONFIG_DIR") };
         assert_eq!(prefs_path_with("windows", false, env, portable), Some("/isolated/ui.json".into()));
         assert_eq!(prefs_path_with("windows", true, env, portable), None);
     }
 
     #[test]
     fn a_run_without_preferences_never_looks_for_the_portable_folder() {
-        let env = |key: &str| if key == "MOST_VECTOR_NO_PREFS" { Some("1".into()) } else { environment(key) };
-        let portable = || -> Option<PathBuf> { panic!("the portable folder is not looked for under MOST_VECTOR_NO_PREFS") };
-        assert_eq!(prefs_path_with("windows", false, env, portable), Some("/roaming/Most Vector/ui.json".into()));
+        let env = |key: &str| if key == "ACBRN_VECTOR_NO_PREFS" { Some("1".into()) } else { environment(key) };
+        let portable = || -> Option<PathBuf> { panic!("the portable folder is not looked for under ACBRN_VECTOR_NO_PREFS") };
+        assert_eq!(prefs_path_with("windows", false, env, portable), Some("/roaming/A.CBRN! Vector/ui.json".into()));
         assert_eq!(prefs_path_with("windows", true, env, portable), Some("/roaming/DrawCraft/ui.json".into()));
     }
 
     #[test]
     fn on_macos_the_marker_is_looked_for_beside_the_app_bundle() {
-        let bundled = Path::new("/Apps/Most Vector.app/Contents/MacOS/most-vector");
+        let bundled = Path::new("/Apps/A.CBRN! Vector.app/Contents/MacOS/acbrn-vector");
         assert_eq!(install_dir("macos", bundled, &environment), Some("/Apps".into()));
         // A bare executable (the CLI zip) and other platforms: the executable's own folder.
         assert_eq!(install_dir("macos", Path::new("/Apps/vectorcraft-cli"), &environment), Some("/Apps".into()));
-        assert_eq!(install_dir("windows", bundled, &environment), Some("/Apps/Most Vector.app/Contents/MacOS".into()));
-        assert_eq!(install_dir("linux", bundled, &environment), Some("/Apps/Most Vector.app/Contents/MacOS".into()));
+        assert_eq!(install_dir("windows", bundled, &environment), Some("/Apps/A.CBRN! Vector.app/Contents/MacOS".into()));
+        assert_eq!(install_dir("linux", bundled, &environment), Some("/Apps/A.CBRN! Vector.app/Contents/MacOS".into()));
     }
 
     #[test]
     fn an_appimage_looks_for_the_marker_beside_the_appimage_file() {
-        let mounted = Path::new("/tmp/.mount_vc/usr/bin/most-vector");
-        let appimage = |key: &str| if key == "APPIMAGE" { Some("/home/user/Apps/Most Vector.AppImage".into()) } else { environment(key) };
+        let mounted = Path::new("/tmp/.mount_vc/usr/bin/acbrn-vector");
+        let appimage = |key: &str| if key == "APPIMAGE" { Some("/home/user/Apps/A.CBRN! Vector.AppImage".into()) } else { environment(key) };
         assert_eq!(install_dir("linux", mounted, &appimage), Some("/home/user/Apps".into()));
         assert_eq!(install_dir("linux", mounted, &environment), Some("/tmp/.mount_vc/usr/bin".into()));
         let empty = |key: &str| if key == "APPIMAGE" { Some(OsString::new()) } else { environment(key) };
@@ -323,7 +323,7 @@ mod tests {
     #[test]
     fn a_fake_app_bundle_keeps_the_marker_and_the_data_outside_the_bundle() {
         let folder = temp("bundle");
-        let exe = folder.join("Most Vector.app/Contents/MacOS/most-vector");
+        let exe = folder.join("A.CBRN! Vector.app/Contents/MacOS/acbrn-vector");
         std::fs::create_dir_all(exe.parent().unwrap()).unwrap();
         std::fs::write(folder.join("portable.txt"), b"").unwrap();
         let install = install_dir("macos", &exe, &environment).unwrap();
@@ -421,7 +421,7 @@ mod tests {
         let from = temp("copy-mode-from");
         let to = temp("copy-mode-to");
         std::fs::create_dir_all(from.join("recovery")).unwrap();
-        std::fs::write(from.join("recovery/copy.mostvector"), b"unsaved").unwrap();
+        std::fs::write(from.join("recovery/copy.acbrnvector"), b"unsaved").unwrap();
         std::fs::set_permissions(from.join("recovery"), std::fs::Permissions::from_mode(0o700)).unwrap();
         copy_dir(&from, &to).unwrap();
         assert_eq!(std::fs::metadata(to.join("recovery")).unwrap().permissions().mode() & 0o777, 0o700);
